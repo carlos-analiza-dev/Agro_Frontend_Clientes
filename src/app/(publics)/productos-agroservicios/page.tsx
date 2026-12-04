@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Productos Agropecuarios | El Sembrador",
     description: "Descubre productos disponibles para ganadería y agricultura.",
-    url: "https://www.clientes.interactivecore.app/productos-agroservicios",
+    url: "https://elsembrador.app/productos-agroservicios",
     type: "website",
   },
 };

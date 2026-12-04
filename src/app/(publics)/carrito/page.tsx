@@ -218,6 +218,12 @@ const CarritoPage = () => {
             </h2>
 
             <p className="text-gray-600 mb-8">{t("empty.description")}</p>
+            <Button
+              onClick={() => router.push("/productos-agroservicios")}
+              className="mt-6"
+            >
+              {t("empty.exploreProducts")}
+            </Button>
           </div>
         </div>
       </div>

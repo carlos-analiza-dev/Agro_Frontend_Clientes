@@ -1,7 +1,6 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import React from "react";
 import { useTranslations } from "next-intl";
 
 interface Props {
@@ -24,7 +23,7 @@ const CardTasaReproduccion = ({
       </CardHeader>
 
       <CardContent>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div>
             <div className="text-3xl font-bold text-blue-600">
               {porcentajeNacidos.toFixed(1)}%
@@ -32,19 +31,10 @@ const CardTasaReproduccion = ({
 
             <p className="text-sm text-blue-600">
               {t("bornDescription", {
+                percentage: porcentajeNacidos.toFixed(1),
                 born: totalNacidos,
                 total: totalOrigen,
               })}
-            </p>
-          </div>
-
-          <div className="text-right">
-            <div className="text-lg font-semibold text-blue-800">
-              {t("selfSufficiency")}
-            </div>
-
-            <p className="text-sm text-blue-600">
-              {t(porcentajeNacidos >= 50 ? "highCapacity" : "lowCapacity")}
             </p>
           </div>
         </div>

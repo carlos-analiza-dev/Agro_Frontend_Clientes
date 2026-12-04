@@ -3,7 +3,7 @@ import { LocationPermissionBanner } from "@/components/location/LocationPermissi
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.clientes.interactivecore.app"),
+  metadataBase: new URL("https://elsembrador.app"),
   title: {
     default: "El Sembrador | Agroservicios y Veterinaria",
     template: "%s | El Sembrador",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "El Sembrador | Sistema Agropecuario",
     description:
       "Plataforma para gestión de ganado, celos, reproducción, razas y control agrícola.",
-    url: "https://www.clientes.interactivecore.app",
+    url: "https://elsembrador.app",
     siteName: "El Sembrador",
     locale: "es_ES",
     type: "website",

@@ -49,11 +49,15 @@ const CardPastelEstados = ({
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ name, percent }) =>
-                  `${t(
-                    name.toLowerCase() === "vivos" ? "alive" : "dead",
-                  )} (${((percent ?? 0) * 100).toFixed(0)}%)`
-                }
+                label={({ name, percent }) => {
+                  const estado = String(name).trim().toLowerCase();
+
+                  const traduccion = ["vivos", "alive"].includes(estado)
+                    ? t("alive")
+                    : t("dead");
+
+                  return `${traduccion} (${((percent ?? 0) * 100).toFixed(0)}%)`;
+                }}
                 outerRadius={80}
                 fill="#8884d8"
                 dataKey="value"
@@ -72,15 +76,20 @@ const CardPastelEstados = ({
                   t("quantity"),
                 ]}
               />
-
               <Legend
-                formatter={(value) =>
-                  value.toLowerCase() === "vivos"
-                    ? t("alive")
-                    : value.toLowerCase() === "muertos"
-                      ? t("dead")
-                      : value
-                }
+                formatter={(value) => {
+                  const estado = String(value).trim().toLowerCase();
+
+                  if (["vivos", "alive"].includes(estado)) {
+                    return t("alive");
+                  }
+
+                  if (["muertos", "dead"].includes(estado)) {
+                    return t("dead");
+                  }
+
+                  return value;
+                }}
               />
             </PieChart>
           </ResponsiveContainer>

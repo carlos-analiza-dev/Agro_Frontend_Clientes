@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Contacto | El Sembrador",
     description:
       "Contáctanos para consultas sobre productos agropecuarios y servicios veterinarios.",
-    url: "https://www.clientes.interactivecore.app/contacto",
+    url: "https://elsembrador.app/contacto",
     type: "website",
   },
 };

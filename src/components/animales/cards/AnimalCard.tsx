@@ -196,6 +196,7 @@ const AnimalCard = ({ animal, onEdit, onUpdateProfileImage }: Props) => {
               <CardTitle className="text-lg">
                 {animal.identificador.toUpperCase()}
               </CardTitle>
+
               <p className="text-sm text-muted-foreground">
                 {animal.especie.nombre} -{" "}
                 {animal.razas.length === 1
@@ -203,8 +204,14 @@ const AnimalCard = ({ animal, onEdit, onUpdateProfileImage }: Props) => {
                   : animal.razas.length > 1
                     ? t("labels.crossbreed")
                     : t("labels.noBreed")}{" "}
-                - {animal.sexo}
+                -{" "}
+                {animal.sexo === "Macho"
+                  ? t("labels.male")
+                  : animal.sexo === "Hembra"
+                    ? t("labels.female")
+                    : animal.sexo}
               </p>
+
               {animal.nombre_animal && (
                 <p className="text-sm text-muted-foreground">
                   {animal.nombre_animal}

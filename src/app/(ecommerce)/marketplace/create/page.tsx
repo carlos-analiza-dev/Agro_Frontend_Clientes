@@ -27,6 +27,9 @@ type CategoriaType =
 
 const CrearPublicacionPage = () => {
   const t = useTranslations("marketPlaceCreatePublicationPage");
+  const tCategories = useTranslations(
+    "marketPlaceCreatePublicationPage.categories",
+  );
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<CategoriaType>(null);
   const [isHovered, setIsHovered] = useState<string | null>(null);
@@ -92,11 +95,10 @@ const CrearPublicacionPage = () => {
                       </div>
                     )}
                   </div>
-                  <CardTitle className="text-2xl mt-4">
-                    {categoria.titulo}
-                  </CardTitle>
-                  <CardDescription className="text-sm">
-                    {categoria.descripcion}
+                  <CardTitle>{tCategories(`${categoria.id}.title`)}</CardTitle>
+
+                  <CardDescription>
+                    {tCategories(`${categoria.id}.description`)}
                   </CardDescription>
                 </CardHeader>
 
@@ -107,12 +109,8 @@ const CrearPublicacionPage = () => {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {categoria.ejemplos.map((ejemplo, idx) => (
-                        <Badge
-                          key={idx}
-                          variant="secondary"
-                          className="text-xs"
-                        >
-                          {ejemplo}
+                        <Badge key={idx}>
+                          {tCategories(`${categoria.id}.examples.${idx}`)}
                         </Badge>
                       ))}
                     </div>
@@ -152,12 +150,12 @@ const CrearPublicacionPage = () => {
               <div className="px-4 py-2">
                 <p className="text-sm text-gray-600">
                   {t("selection.selectedCategory")}{" "}
-                  <span className="font-bold text-gray-900">
-                    {
-                      categorias_publish.find((c) => c.id === selectedCategory)
-                        ?.titulo
-                    }
-                  </span>
+                  {selectedCategory && (
+                    <span>
+                      {t("selection.selectedCategory")}{" "}
+                      {tCategories(`${selectedCategory}.title`)}
+                    </span>
+                  )}
                 </p>
               </div>
               <Button

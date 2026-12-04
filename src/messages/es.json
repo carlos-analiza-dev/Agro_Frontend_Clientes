@@ -682,7 +682,8 @@
 "cartPage": {
   "empty": {
     "title": "Tu carrito está vacío",
-    "description": "Agrega algunos productos para comenzar a comprar"
+    "description": "Agrega algunos productos para comenzar a comprar",
+    "exploreProducts": "Explorar Productos"
   },
   "title": "Carrito de Compras",
   "description": "Revisa y gestiona los productos en tu carrito",
@@ -1603,12 +1604,9 @@
   "quantity": "Cantidad"
 },
 "cardTasaReproduccion": {
-  "title": "Tasa de Reproducción",
-  "bornDescription": "{born} de {total} animales son nacidos en la finca",
-  "selfSufficiency": "Autosuficiencia",
-  "highCapacity": "Alta capacidad de reproducción",
-  "lowCapacity": "Baja capacidad de reproducción"
-},
+    "title": "Animales nacidos en esta finca",
+    "bornDescription": "El {percentage}% de los animales registrados nació en esta finca ({born} de {total} animales)."
+  },
 "resumenCultivos": {
   "empty": {
     "title": "No hay cultivos registrados actualmente",
@@ -4587,7 +4585,9 @@
       "noBreed": "Sin raza",
       "fatherData": "Datos del Padre",
       "motherData": "Datos de la Madre",
-      "notAvailable": "N/D"
+      "notAvailable": "N/D",
+      "male": "Macho",
+"female": "Hembra"
     },
     "tooltips": {
       "discardAnimal": "Descartar Animal",
@@ -4905,7 +4905,9 @@
       "father": "Padre",
       "mother": "Madre",
       "calvings": "Partos",
-      "observations": "Observaciones:"
+      "observations": "Observaciones:",
+      "male": "Macho",
+      "female": "Hembra"
     },
     "tooltips": {
       "discardAnimal": "Descartar Animal",
@@ -8660,6 +8662,7 @@
       "climate": "Clima",
       "observedProblems": "Problemas observados"
     },
+    
     "placeholders": {
       "crop": "Ej: Maíz, Tomate, Papa, Rosa, etc.",
       "soilType": "Selecciona el tipo de suelo",
@@ -8690,8 +8693,23 @@
       "generateConsultation": "Error al generar consulta agrícola",
       "connection": "Error al conectar con el servicio de consulta agrícola"
     },
-    "soilTypes": {},
-    "climateTypes": {}
+  "soilTypes": {
+  "1": "Arcilloso",
+  "2": "Franco",
+  "3": "Arenoso",
+  "4": "Limoso",
+  "5": "Orgánico"
+},
+"climateTypes": {
+  "tropical": "Tropical",
+  "subtropical": "Subtropical",
+  "templado": "Templado",
+  "mediterraneo": "Mediterráneo",
+  "continental": "Continental",
+  "arido": "Árido",
+  "semiarido": "Semiárido",
+  "frio": "Frío"
+}
   },
   "siembraInteligentePage": {
     "title": "Calculadora de Densidad de Siembra",
@@ -13354,7 +13372,53 @@
       "termsAndConditions": "Términos y Condiciones",
       "and": "y",
       "publicationPolicies": "Políticas de Publicación"
+    },
+    "categories": {
+  "animales": {
+    "title": "Animales",
+    "description": "Venta de animales vivos: bovinos, porcinos, equinos, caprinos, aves y más.",
+    "examples": {
+      "0": "Bovinos",
+      "1": "Porcinos",
+      "2": "Equinos",
+      "3": "Aves",
+      "4": "Caprinos"
     }
+  },
+  "productos_ganaderos": {
+    "title": "Productos Ganaderos",
+    "description": "Equipos, herramientas, suplementos, medicamentos y accesorios para ganadería.",
+    "examples": {
+      "0": "Bebederos",
+      "1": "Comederos",
+      "2": "Cercas",
+      "3": "Suplementos",
+      "4": "Medicamentos"
+    }
+  },
+  "productos_agricolas": {
+    "title": "Productos Agrícolas",
+    "description": "Semillas, fertilizantes, maquinaria, herramientas y productos para cultivos.",
+    "examples": {
+      "0": "Semillas",
+      "1": "Fertilizantes",
+      "2": "Tractores",
+      "3": "Riego",
+      "4": "Herramientas"
+    }
+  },
+  "alquileres": {
+    "title": "Alquileres",
+    "description": "Alquiler de maquinaria agrícola, equipos ganaderos, herramientas, terrenos y otros recursos del sector.",
+    "examples": {
+      "0": "Tractores",
+      "1": "Retroexcavadoras",
+      "2": "Terrenos",
+      "3": "Corrales",
+      "4": "Equipos de Riego"
+    }
+  }
+}
   },
    "marketPlaceCreatePublicacionPage": {
     "title": "Crear nueva publicación",
@@ -13978,6 +14042,60 @@
     "buttons": {
       "back": "Volver",
       "goHome": "Volver al inicio"
+    }
+  },
+  "miPlanPage": {
+    "empty": {
+      "title": "Sin Plan Activo",
+      "description": "Aún no tienes un plan activo. Adquiere uno para acceder a todos los beneficios."
+    },
+    "header": {
+      "title": "Mi Plan Actual",
+      "description": "Aquí puedes ver los detalles de tu plan y su estado actual"
+    },
+    "alerts": {
+      "expired": {
+        "title": "Plan Vencido",
+        "description": "Tu plan ha vencido. Renueva para seguir usando el sistema y no perder beneficios."
+      },
+      "expiring": {
+        "title": "Plan por vencer",
+        "description": "Tu plan vencerá en {days} días. Renueva pronto para no perder acceso a las funcionalidades."
+      }
+    },
+    "dates": {
+      "start": "Desde el {date}",
+      "expires": "Vence: {date}"
+    },
+    "status": {
+      "active": "Plan Activo",
+      "inactive": "Plan Inactivo"
+    },
+    "progress": {
+      "title": "Progreso del plan",
+      "days": "{elapsed} / {total} días",
+      "start": "Inicio: {date}",
+      "end": "Fin: {date}"
+    },
+    "features": {
+      "title": "Características incluidas",
+      "farms": "Fincas",
+      "animals": "Animales",
+      "workers": "Trabajadores",
+      "upTo": "Hasta {count}"
+    },
+    "nextSteps": {
+      "title": "Próximos Pasos",
+      "description": "Recomendaciones para aprovechar tu plan",
+      "registerFarm": "Registrar tu primera finca",
+      "addAnimals": "Agregar animales"
+    },
+    "benefits": {
+      "title": "Beneficios Exclusivos",
+      "prioritySupport": "Soporte prioritario 24/7",
+      "advancedReports": "Reportes avanzados",
+      "integrationApi": "API de integración",
+      "multipleUsers": "Múltiples usuarios por finca"
     }
   }
 }

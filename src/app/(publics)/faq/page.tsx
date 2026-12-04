@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Preguntas Frecuentes | El Sembrador",
     description:
       "Encuentra respuestas a las preguntas más comunes sobre pedidos, envíos, pagos, productos y cuenta.",
-    url: "https://www.clientes.interactivecore.app/faq",
+    url: "https://elsembrador.app/faq",
     type: "website",
     images: [
       {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     images: ["/images/faqs.jpg"],
   },
   alternates: {
-    canonical: "https://www.clientes.interactivecore.app/faq",
+    canonical: "https://elsembrador.app/faq",
   },
 };
 

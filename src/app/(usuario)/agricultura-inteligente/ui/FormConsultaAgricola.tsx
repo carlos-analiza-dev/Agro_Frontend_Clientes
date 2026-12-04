@@ -202,7 +202,6 @@ const FormConsultaAgricola = ({
     setProblemasInput("");
   };
 
-  // Traduce las etiquetas mediante el ID, conservando el valor original.
   const getSoilLabel = (id: string | number, fallback: string) => {
     const key = `soilTypes.${id}`;
     return t.has(key) ? t(key) : fallback;

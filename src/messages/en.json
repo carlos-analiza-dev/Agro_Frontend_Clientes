@@ -682,7 +682,8 @@
 "cartPage": {
   "empty": {
     "title": "Your cart is empty",
-    "description": "Add some products to start shopping"
+    "description": "Add some products to start shopping",
+    "exploreProducts": "Explore Products"
   },
   "title": "Shopping Cart",
   "description": "Review and manage the products in your cart",
@@ -1572,7 +1573,7 @@
 "gananciasPesoByFinca": {
   "title": "Weight Gain by Farm",
   "description": "Search for a farm and select a year to view the average monthly weight gain",
-  "searchPlaceholder": "Search farm by name...",
+  "searchPlaceholder": "Search for a farm by name…",
   "yearPlaceholder": "Year",
   "noFarmsFound": "No farms found",
   "selectedFarm": "Selected farm",
@@ -1603,13 +1604,10 @@
   "animals": "animals",
   "quantity": "Quantity"
 },
-"cardTasaReproduccion": {
-  "title": "Reproduction Rate",
-  "bornDescription": "{born} out of {total} animals were born on the farm",
-  "selfSufficiency": "Self-Sufficiency",
-  "highCapacity": "High reproductive capacity",
-  "lowCapacity": "Low reproductive capacity"
-},
+ "cardTasaReproduccion": {
+    "title": "Animals Born on This Farm",
+    "bornDescription": "{percentage}% of registered animals were born on this farm ({born} out of {total} animals)."
+  },
 "resumenCultivos": {
   "empty": {
     "title": "No crops are currently registered",
@@ -1760,7 +1758,7 @@
     }
   },
   "fincasPageGanaderos": {
-    "searchPlaceholder": "Search farm by name...",
+    "searchPlaceholder": "Search for a farm by name…",
     "empty": {
       "title": "No Farms",
       "description": "No farms are currently available"
@@ -4586,7 +4584,9 @@
       "noBreed": "No breed",
       "fatherData": "Father's Data",
       "motherData": "Mother's Data",
-      "notAvailable": "N/A"
+      "notAvailable": "N/A",
+      "male": "Male",
+"female": "Female"
     },
     "tooltips": {
       "discardAnimal": "Discard Animal",
@@ -4904,7 +4904,9 @@
       "father": "Father",
       "mother": "Mother",
       "calvings": "Calvings",
-      "observations": "Observations:"
+      "observations": "Observations:",
+      "male": "Male",
+      "female": "Female"
     },
     "tooltips": {
       "discardAnimal": "Discard Animal",
@@ -8689,8 +8691,23 @@
       "generateConsultation": "Error generating agricultural consultation",
       "connection": "Error connecting to the agricultural consultation service"
     },
-    "soilTypes": {},
-    "climateTypes": {}
+"soilTypes": {
+  "1": "Clay",
+  "2": "Loam",
+  "3": "Sandy",
+  "4": "Silty",
+  "5": "Organic"
+},
+"climateTypes": {
+  "tropical": "Tropical",
+  "subtropical": "Subtropical",
+  "templado": "Temperate",
+  "mediterraneo": "Mediterranean",
+  "continental": "Continental",
+  "arido": "Arid",
+  "semiarido": "Semi-arid",
+  "frio": "Cold"
+}
   },
    "siembraInteligentePage": {
     "title": "Planting Density Calculator",
@@ -13368,7 +13385,53 @@
       "termsAndConditions": "Terms and Conditions",
       "and": "and",
       "publicationPolicies": "Publication Policies"
+    },
+    "categories": {
+  "animales": {
+    "title": "Animals",
+    "description": "Sale of live animals: cattle, pigs, horses, goats, poultry, and more.",
+    "examples": {
+      "0": "Cattle",
+      "1": "Pigs",
+      "2": "Horses",
+      "3": "Poultry",
+      "4": "Goats"
     }
+  },
+  "productos_ganaderos": {
+    "title": "Livestock Products",
+    "description": "Equipment, tools, supplements, medicines, and accessories for livestock farming.",
+    "examples": {
+      "0": "Water Troughs",
+      "1": "Feeders",
+      "2": "Fencing",
+      "3": "Supplements",
+      "4": "Medications"
+    }
+  },
+  "productos_agricolas": {
+    "title": "Agricultural Products",
+    "description": "Seeds, fertilizers, machinery, tools, and products for crops.",
+    "examples": {
+      "0": "Seeds",
+      "1": "Fertilizers",
+      "2": "Tractors",
+      "3": "Irrigation",
+      "4": "Tools"
+    }
+  },
+  "alquileres": {
+    "title": "Rentals",
+    "description": "Rental of agricultural machinery, livestock equipment, tools, land, and other resources for the agricultural sector.",
+    "examples": {
+      "0": "Tractors",
+      "1": "Backhoe Loaders",
+      "2": "Land",
+      "3": "Livestock Pens",
+      "4": "Irrigation Equipment"
+    }
+  }
+}
   },
   "marketPlaceCreatePublicacionPage": {
     "title": "Create a new listing",
@@ -13992,6 +14055,60 @@
     "buttons": {
       "back": "Go back",
       "goHome": "Back to home"
+    }
+  },
+  "miPlanPage": {
+    "empty": {
+      "title": "No Active Plan",
+      "description": "You don't have an active plan yet. Purchase one to access all the benefits."
+    },
+    "header": {
+      "title": "My Current Plan",
+      "description": "Here you can view your plan details and its current status"
+    },
+    "alerts": {
+      "expired": {
+        "title": "Expired Plan",
+        "description": "Your plan has expired. Renew it to continue using the system and keep your benefits."
+      },
+      "expiring": {
+        "title": "Plan Expiring Soon",
+        "description": "Your plan will expire in {days} days. Renew soon to avoid losing access to the features."
+      }
+    },
+    "dates": {
+      "start": "Starting on {date}",
+      "expires": "Expires: {date}"
+    },
+    "status": {
+      "active": "Active Plan",
+      "inactive": "Inactive Plan"
+    },
+    "progress": {
+      "title": "Plan Progress",
+      "days": "{elapsed} / {total} days",
+      "start": "Start: {date}",
+      "end": "End: {date}"
+    },
+    "features": {
+      "title": "Included Features",
+      "farms": "Farms",
+      "animals": "Animals",
+      "workers": "Workers",
+      "upTo": "Up to {count}"
+    },
+    "nextSteps": {
+      "title": "Next Steps",
+      "description": "Recommendations to get the most out of your plan",
+      "registerFarm": "Register your first farm",
+      "addAnimals": "Add animals"
+    },
+    "benefits": {
+      "title": "Exclusive Benefits",
+      "prioritySupport": "24/7 priority support",
+      "advancedReports": "Advanced reports",
+      "integrationApi": "Integration API",
+      "multipleUsers": "Multiple users per farm"
     }
   }
 }

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Política de Privacidad | El Sembrador",
     description:
       "Conoce cómo protegemos tus datos personales en El Sembrador. Transparencia y seguridad en el manejo de tu información.",
-    url: "https://www.clientes.interactivecore.app/privacidad",
+    url: "https://elsembrador.app/privacidad",
     type: "website",
     images: [
       {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     images: ["/images/privacidad-og-image.jpg"],
   },
   alternates: {
-    canonical: "https://www.clientes.interactivecore.app/privacidad",
+    canonical: "https://elsembrador.app/privacidad",
   },
 };
 

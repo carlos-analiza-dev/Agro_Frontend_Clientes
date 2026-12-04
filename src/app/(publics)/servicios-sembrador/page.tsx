@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Servicios Agropecuarios | El Sembrador",
     description:
       "Explora servicios disponibles para mejorar la productividad en agricultura y ganadería.",
-    url: "https://www.clientes.interactivecore.app/servicios-sembrador",
+    url: "https://elsembrador.app/servicios-sembrador",
     type: "website",
   },
 };

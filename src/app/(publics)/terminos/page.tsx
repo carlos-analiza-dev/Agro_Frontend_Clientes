@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Términos y Condiciones | El Sembrador",
     description:
       "Conoce los términos y condiciones de uso de nuestros servicios agropecuarios y veterinarios. Información legal importante para nuestros usuarios.",
-    url: "https://www.clientes.interactivecore.app/terminos",
+    url: "https://elsembrador.app/terminos",
     type: "website",
     images: [
       {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     images: ["/images/terminos.jpg"],
   },
   alternates: {
-    canonical: "https://www.clientes.interactivecore.app/terminos",
+    canonical: "https://elsembrador.app/terminos",
   },
 };
 
