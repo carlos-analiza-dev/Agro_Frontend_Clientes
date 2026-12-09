@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { CrearContactoNotificacion } from "@/api/notificaciones/accions/crear-contacto";
 import { NotificationType } from "@/interfaces/enums/notificaciones.enum";
+import { toast } from "react-toastify";
 
 export default function ContactoClient() {
   const t = useTranslations("contact");
@@ -123,7 +124,7 @@ export default function ContactoClient() {
 
       setTimeout(() => setIsSubmitted(false), 5000);
     } catch (error) {
-      console.error("Error al enviar el mensaje de contacto:", error);
+      toast.error("Error al enviar el mensaje de contacto");
     } finally {
       setIsSubmitting(false);
     }

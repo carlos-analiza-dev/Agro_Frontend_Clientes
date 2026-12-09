@@ -802,6 +802,35 @@
     "notFoundTitle": "The selected product was not found",
     "notFoundDescription": "The product you are looking for is not available"
   },
+  "ratingSummary": {
+  "title": "Rating Summary",
+  "average": "Average rating: {average}",
+  "totalRatings": "{total} reviews",
+  "stars": "{count, plural, one {# star} other {# stars}}"
+},
+"opinionCard": {
+  "you": "You",
+  "verified": "Verified purchase",
+  "rating": "{count, plural, one {# star} other {# stars}}",
+  "edit": "Edit review",
+  "cancel": "Cancel",
+  "save": "Save changes",
+  "titlePlaceholder": "Write your review title",
+  "commentPlaceholder": "Share your experience with this product",
+  "characters": "{count} of {max} characters",
+  "editing": "Editing review...",
+  "edited": "Edited",
+  "saving": "Saving changes...",
+  "success": "Your review was successfully updated",
+  "validation": {
+    "rating": "You must select a rating",
+    "title": "The title is required",
+    "comment": "The comment is required"
+  },
+  "errors": {
+    "update": "Could not update your review. Please try again."
+  }
+},
   "share": {
     "button": "Share",
     "whatsapp": "WhatsApp",

@@ -809,6 +809,35 @@
     "twitter": "Twitter/X",
     "copyLink": "Copiar enlace"
   },
+  "ratingSummary": {
+  "title": "Resumen de opiniones",
+  "average": "Calificación promedio: {average}",
+  "totalRatings": "{total} opiniones",
+  "stars": "{count, plural, one {# estrella} other {# estrellas}}"
+},
+"opinionCard": {
+  "you": "Tú",
+  "verified": "Compra verificada",
+  "rating": "{count, plural, one {# estrella} other {# estrellas}}",
+  "edit": "Editar opinión",
+  "cancel": "Cancelar",
+  "save": "Guardar cambios",
+  "titlePlaceholder": "Escribe el título de tu opinión",
+  "commentPlaceholder": "Comparte tu experiencia con este producto",
+  "characters": "{count} de {max} caracteres",
+  "editing": "Editando opinión...",
+  "edited": "Editada",
+  "saving": "Guardando cambios...",
+  "success": "Tu opinión se actualizó correctamente",
+  "validation": {
+    "rating": "Debes seleccionar una calificación",
+    "title": "El título es obligatorio",
+    "comment": "El comentario es obligatorio"
+  },
+  "errors": {
+    "update": "No se pudo actualizar tu opinión. Inténtalo nuevamente."
+  }
+},
   "reviews": {
     "title": "Opiniones Destacadas",
     "cancel": "Cancelar",

@@ -1,3 +1,4 @@
+import { Animal } from "@/api/animales/interfaces/response-animales.interface";
 import { Especie } from "@/api/dashboard/interfaces/response-especies-fincas.interface";
 import { Marca } from "@/api/marcas/interface/response-marcas.interface";
 import { Raza } from "@/api/peso-promedio-animal/interfaces/obtener-pesos-by-raza.interface";
@@ -51,18 +52,6 @@ export interface ProductoAnimal {
   tiempo_estimado_minutos: number;
   distancia_linea_recta_km: number;
   ubicacion_producto: UbicacionProducto;
-}
-
-export interface Animal {
-  id: string;
-  identificador: string;
-  sexo: string;
-  color: string;
-  edad_promedio: number;
-  tipo_produccion: string;
-  produccion: string;
-  especie: Especie;
-  razas: Raza[];
 }
 
 export interface Categoria {
