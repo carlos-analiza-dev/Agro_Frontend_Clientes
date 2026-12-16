@@ -1,6 +1,7 @@
 import { EstadoPedido } from "@/api/pedidos/interface/crear-pedido.interface";
 import { TipoPublicacion } from "@/interfaces/enums/market/tipo_publicacion.enum";
 import { TipoAgroservicio } from "@/interfaces/enums/paquetes/paquetes.enum";
+import { EstadoPotrero } from "@/interfaces/enums/potreros/estado-potrero.enum";
 
 export interface PaginationInterface {
   limit?: number;
@@ -32,6 +33,8 @@ export interface PaginationInterface {
   priceMin?: number;
 
   estado?: EstadoPedido;
+
+  estadoPotrero?: EstadoPotrero;
 
   insumo?: string;
   sucursal?: string;

@@ -3,7 +3,6 @@ import "./globals.css";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
 import { Raleway } from "next/font/google";
 import TanStackProvider from "@/providers/TanStackProvider";
 import { AuthProvider } from "@/providers/AuthProvider";

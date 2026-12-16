@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Clock,
   DollarSign,
+  Fence,
   FileText,
   Fish,
   FlaskConical,
@@ -90,6 +91,7 @@ export const generateNavItems = (especies: { nombre: string }[] = []) => {
       category: "Finca",
       items: [
         { name: "Fincas", href: "/fincas", icon: Building2 },
+        { name: "Potreros", href: "/potreros", icon: Fence },
         { name: "Cultivos", href: "/cultivos", icon: Sprout },
         { name: "Producción", href: "/produccion", icon: FlaskConical },
         { name: "Trabajadores", href: "/trabajadores", icon: UserCog },

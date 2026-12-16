@@ -317,11 +317,12 @@ const SidebarAdmin: React.FC<Props> = ({ handleLogout }) => {
             <div className="flex justify-center mb-4">
               <Image
                 unoptimized
+                priority
                 src="/images/interactive_logo.png"
                 alt="Logo"
                 width={120}
                 height={40}
-                className="object-contain"
+                className="object-contain w-auto h-auto"
               />
             </div>
           </div>

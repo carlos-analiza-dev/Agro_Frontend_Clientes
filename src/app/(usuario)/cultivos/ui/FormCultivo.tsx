@@ -80,7 +80,6 @@ const FormCultivo = ({ fincas, cultivo, onSuccess, moneda }: Props) => {
   const queryClient = useQueryClient();
   const isEditing = !!cultivo;
 
-  // Traduce la etiqueta visible sin modificar el valor enviado al backend.
   const traducirOpcion = (
     grupo: string,
     key: string,

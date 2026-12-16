@@ -17,7 +17,6 @@ import { TipoCliente } from "@/interfaces/enums/clientes.enums";
 import useGetPermisosByClientePaquete from "@/hooks/permisos/useGetPermisosByClientePaquete";
 import useGetPermisosByCliente from "@/hooks/permisos/useGetPermisosByCliente";
 import { useTranslations } from "next-intl";
-
 export default function AdminLayout({
   children,
 }: Readonly<{
