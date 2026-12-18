@@ -48,23 +48,15 @@ import {
 } from "@/helpers/funciones/partos/estilos";
 import Modal from "@/components/generics/Modal";
 import FormPotreros from "@/components/potreros/FormPotreros";
-
-const rotaciones = [
-  {
-    nombre: "Rotación Potrero Norte",
-    potrero: "Potrero Norte",
-    fechaInicio: "15/12/2026",
-    fechaFin: "22/12/2026",
-    estado: "EN_CURSO",
-  },
-  {
-    nombre: "Descanso Potrero Sur",
-    potrero: "Potrero Sur",
-    fechaInicio: "10/12/2026",
-    fechaFin: "25/12/2026",
-    estado: "PROGRAMADA",
-  },
-];
+import { Potrero } from "@/api/potreros/interfaces/obtener-potreros.interface";
+import dynamic from "next/dynamic";
+import { useMediaQuery } from "@/hooks/media_query/useMediaQuery";
+import useGetAsignacionPotreros from "@/hooks/asignacion-potreros/useGetAsignacionPotreros";
+import ResultsAsignacionesPotreros from "@/components/asignaciones-potreros/ResultsAsignacionesPotreros";
+import { PotreroAsignacion } from "@/api/potreros-asignaciones/interface/response-asignacion-potreros.interfaces";
+import FormPotrerosAsignacion from "@/components/asignaciones-potreros/FormPotrerosAsignacion";
+import useGetPotrerosRotaciones from "@/hooks/potreros-rotaciones/useGetPotrerosRotaciones";
+import RotacionesResults from "@/components/potreros-rotaciones/RotacionesResults";
 
 const historial = [
   {
@@ -87,25 +79,72 @@ const historial = [
   },
 ];
 
+const MapaPotreros = dynamic(
+  () => import("@/components/potreros/MapaPotreros"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[520px] animate-pulse rounded-xl bg-muted" />
+    ),
+  },
+);
+
 export default function PotrerosPage() {
   const [offset, setOffset] = useState(1);
   const [limit] = useState(10);
+  const [rotacionesOffset, setRotacionesOffset] = useState(1);
+  const [rotacionesLimit] = useState(10);
   const [openModalPotero, setOpenModalPotero] = useState(false);
   const [busqueda, setBusqueda] = useState("");
   const [finca, setFinca] = useState("todas");
   const [estado, setEstado] = useState<EstadoPotrero | "todos">("todos");
-
+  const [selectedPotrero, setSelectedPotrero] = useState<Potrero | undefined>(
+    undefined,
+  );
+  const [potreroMapaId, setPotreroMapaId] = useState<string | null>(null);
+  const [tabActiva, setTabActiva] = useState("resumen");
+  const isMobile = useMediaQuery("(max-width: 768px)");
+  const [isEdit, setIsEdit] = useState(false);
   const { cliente } = useAuthStore();
   const propietarioId = cliente?.id ?? "";
-
+  const [potreroSeleccionado, setPotreroSeleccionado] = useState("todos");
+  const [openModalAsignacion, setOpenModalAsignacion] = useState(false);
+  const [isEditAsignacion, setIsEditAsignacion] = useState(false);
+  const [selectAsignacion, setSelectAsignacion] = useState<
+    PotreroAsignacion | undefined
+  >(undefined);
+  const [asignacionesOffset, setAsignacionesOffset] = useState(1);
+  const [asignacionesLimit] = useState(10);
   const { data: fincas } = useFincasPropietarios(propietarioId);
+  const { data: asignaciones } = useGetAsignacionPotreros({
+    limit: asignacionesLimit,
+    offset: asignacionesOffset,
+    potreroId:
+      potreroSeleccionado === "todos" ? undefined : potreroSeleccionado,
+  });
+  const { data: rotaciones } = useGetPotrerosRotaciones({
+    offset: rotacionesOffset,
+    limit: rotacionesLimit,
+  });
 
-  const { data: potrerosData } = useGetPotreros({
+  const { data: potrerosMapaData } = useGetPotreros({
     fincaId: finca === "todas" ? undefined : finca,
     limit,
     offset,
     estadoPotrero: estado === "todos" ? undefined : estado,
   });
+
+  const potrerosParaAsignaciones = (potrerosMapaData?.data ?? []).filter(
+    (potrero) => finca === "todas" || potrero.fincaId === finca,
+  );
+
+  const fincaSeleccionada = fincas?.data.fincas.find(
+    (item) => item.id === finca,
+  );
+
+  const potrerosMapa = (potrerosMapaData?.data ?? []).filter((potrero) =>
+    potrero.nombre.toLowerCase().includes(busqueda.toLowerCase().trim()),
+  );
 
   const { data: estadosData } = useGetEstadoPotrerosEstadisticas();
 
@@ -124,7 +163,24 @@ export default function PotrerosPage() {
     setOffset(1);
   };
 
-  const potrerosFiltrados = (potrerosData?.data ?? []).filter((potrero) =>
+  const handleEditPotrero = (potrero: Potrero) => {
+    setOpenModalPotero(true);
+    setSelectedPotrero(potrero);
+    setIsEdit(true);
+  };
+
+  const handelEditAsignacion = (asignacion: PotreroAsignacion) => {
+    setOpenModalAsignacion(true);
+    setIsEditAsignacion(true);
+    setSelectAsignacion(asignacion);
+  };
+
+  const handlePotreroAsignacionesChange = (value: string) => {
+    setPotreroSeleccionado(value);
+    setAsignacionesOffset(1);
+  };
+
+  const potrerosFiltrados = (potrerosMapaData?.data ?? []).filter((potrero) =>
     potrero.nombre.toLowerCase().includes(busqueda.toLowerCase().trim()),
   );
 
@@ -160,7 +216,11 @@ export default function PotrerosPage() {
         })}
       </div>
 
-      <Tabs defaultValue="resumen" className="space-y-5">
+      <Tabs
+        value={tabActiva}
+        onValueChange={setTabActiva}
+        className="space-y-5"
+      >
         <div className="overflow-x-auto">
           <TabsList className="h-auto w-max justify-start">
             <TabsTrigger value="resumen">
@@ -199,7 +259,7 @@ export default function PotrerosPage() {
           <div className="grid gap-5 lg:grid-cols-2">
             <PotrerosStatusCard estados={estadosData} />
 
-            <ProximasRotacionesPotrerosCard rotaciones={rotaciones} />
+            <ProximasRotacionesPotrerosCard rotaciones={rotaciones?.data} />
           </div>
 
           <Card>
@@ -212,7 +272,7 @@ export default function PotrerosPage() {
 
             <CardContent>
               <div className="space-y-3">
-                {potrerosData?.data.slice(0, 3).map((potrero) => (
+                {potrerosMapaData?.data.slice(0, 3).map((potrero) => (
                   <div
                     key={potrero.id}
                     className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3"
@@ -297,21 +357,25 @@ export default function PotrerosPage() {
 
               <div className="space-y-4">
                 <div className="overflow-x-auto rounded-md border">
-                  <TablePotreros potreros={potrerosFiltrados} />
+                  <TablePotreros
+                    potreros={potrerosFiltrados}
+                    handleEditPotrero={handleEditPotrero}
+                    isMobile={isMobile}
+                  />
                 </div>
 
                 {potrerosFiltrados.length > 0 && (
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm text-muted-foreground">
-                      Página {potrerosData?.offset ?? 1} de{" "}
-                      {potrerosData?.totalPages ?? 1}
+                      Página {potrerosMapaData?.offset ?? 1} de{" "}
+                      {potrerosMapaData?.totalPages ?? 1}
                       {" · "}
-                      {potrerosData?.total ?? 0} potreros registrados
+                      {potrerosMapaData?.total ?? 0} potreros registrados
                     </p>
 
                     <Paginacion
                       currentPage={offset}
-                      totalPages={potrerosData?.totalPages ?? 1}
+                      totalPages={potrerosMapaData?.totalPages ?? 1}
                       onPageChange={setOffset}
                     />
                   </div>
@@ -324,118 +388,146 @@ export default function PotrerosPage() {
         <TabsContent value="mapa">
           <Card>
             <CardHeader>
-              <CardTitle>Mapa de potreros</CardTitle>
-              <CardDescription>
-                Visualiza las áreas delimitadas de tus fincas.
-              </CardDescription>
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <CardTitle>Mapa de potreros</CardTitle>
+                  <CardDescription>
+                    Visualiza las áreas delimitadas de tus fincas.
+                  </CardDescription>
+                </div>
+
+                <Select value={finca} onValueChange={handleFincaChange}>
+                  <SelectTrigger className="w-full lg:w-64">
+                    <SelectValue placeholder="Filtrar por finca" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="todas">Todas las fincas</SelectItem>
+                    {fincas?.data.fincas.map((item) => (
+                      <SelectItem key={item.id} value={item.id}>
+                        {item.nombre_finca}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </CardHeader>
 
             <CardContent>
-              <div className="flex min-h-[400px] flex-col items-center justify-center rounded-xl border border-dashed bg-muted/30 p-6 text-center">
-                <MapPinned className="mb-4 h-12 w-12 text-muted-foreground" />
-
-                <h3 className="font-semibold">Mapa geográfico de potreros</h3>
-
-                <p className="mt-2 max-w-md text-sm text-muted-foreground">
-                  Aquí podrás visualizar los polígonos de cada potrero,
-                  consultar su superficie y conocer qué animales están
-                  asignados.
-                </p>
-
-                <Button variant="outline" className="mt-5">
-                  <Map className="mr-2 h-4 w-4" />
-                  Configurar mapa
-                </Button>
-              </div>
+              <MapaPotreros
+                potreros={potrerosMapa}
+                potreroSeleccionadoId={potreroMapaId}
+                onSeleccionarPotrero={(p) => setPotreroMapaId(p.id)}
+                onEditarPotrero={handleEditPotrero}
+              />
             </CardContent>
           </Card>
         </TabsContent>
 
         {/* ROTACIONES */}
         <TabsContent value="rotaciones" className="space-y-4">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="font-semibold">Rotaciones de pastoreo</h2>
-              <p className="text-sm text-muted-foreground">
-                Planifica períodos de ocupación y recuperación.
-              </p>
-            </div>
+          <Card>
+            <CardHeader>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <CardTitle>Rotaciones de potreros</CardTitle>
+                  <CardDescription>
+                    Consulta las rotaciones de tus potreros
+                  </CardDescription>
+                </div>
 
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Nueva rotación
-            </Button>
-          </div>
+                <Button onClick={() => setOpenModalAsignacion(true)}>
+                  <Plus className="mr-2 h-4 w-4" />
+                  Asignar rotacion
+                </Button>
+              </div>
+            </CardHeader>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            {rotaciones.map((rotacion) => (
-              <Card key={rotacion.nombre}>
-                <CardHeader>
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <CardTitle className="text-base">
-                        {rotacion.nombre}
-                      </CardTitle>
-                      <CardDescription>{rotacion.potrero}</CardDescription>
-                    </div>
-                    {rotacion.estado}
-                  </div>
-                </CardHeader>
-
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <p className="text-xs text-muted-foreground">
-                        Fecha de inicio
-                      </p>
-                      <p className="text-sm font-medium">
-                        {rotacion.fechaInicio}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground">
-                        Fecha de finalización
-                      </p>
-                      <p className="text-sm font-medium">{rotacion.fechaFin}</p>
-                    </div>
-                  </div>
-
-                  <Button variant="outline" className="w-full">
-                    Ver rotación
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+            <CardContent className="space-y-5">
+              <RotacionesResults
+                rotaciones={rotaciones}
+                isMobile={isMobile}
+                currentPage={rotacionesOffset}
+                onPageChange={setRotacionesOffset}
+              />
+            </CardContent>
+          </Card>
         </TabsContent>
 
-        {/* ASIGNACIONES */}
         <TabsContent value="asignaciones">
           <Card>
             <CardHeader>
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <CardTitle>Asignación de animales</CardTitle>
                   <CardDescription>
                     Consulta los animales que ocupan cada potrero.
                   </CardDescription>
                 </div>
-                <Button>
+
+                <Button onClick={() => setOpenModalAsignacion(true)}>
                   <Plus className="mr-2 h-4 w-4" />
                   Asignar animales
                 </Button>
               </div>
             </CardHeader>
 
-            <CardContent>
-              <div className="rounded-lg border border-dashed p-8 text-center">
-                <PawPrint className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-                <h3 className="font-semibold">Gestión de asignaciones</h3>
-                <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-                  Aquí podrás consultar y administrar los animales asignados,
-                  registrar ingresos y traslados entre potreros.
-                </p>
+            <CardContent className="space-y-5">
+              {finca !== "todas" && fincaSeleccionada && (
+                <div className="flex items-start gap-3 rounded-lg border border-teal-200 bg-teal-50 p-3">
+                  <Fence className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" />
+
+                  <div>
+                    <p className="text-sm font-semibold text-teal-900">
+                      Mostrando potreros de la finca seleccionada
+                    </p>
+
+                    <p className="text-sm text-teal-800">
+                      {fincaSeleccionada.nombre_finca}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {finca === "todas" && (
+                <div className="rounded-lg border bg-muted/30 p-3">
+                  <p className="text-sm text-muted-foreground">
+                    Mostrando asignaciones de todas tus fincas.
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-col gap-2 sm:max-w-sm">
+                <label className="text-sm font-medium">
+                  Filtrar por potrero
+                </label>
+
+                <Select
+                  value={potreroSeleccionado}
+                  onValueChange={handlePotreroAsignacionesChange}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecciona un potrero" />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    <SelectItem value="todos">Todos los potreros</SelectItem>
+
+                    {potrerosParaAsignaciones.map((potrero) => (
+                      <SelectItem key={potrero.id} value={potrero.id}>
+                        {potrero.nombre}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
+
+              <ResultsAsignacionesPotreros
+                asignaciones={asignaciones}
+                isMobile={isMobile}
+                currentPage={asignacionesOffset}
+                onPageChange={setAsignacionesOffset}
+                handelEditAsignacion={handelEditAsignacion}
+              />
             </CardContent>
           </Card>
         </TabsContent>
@@ -479,14 +571,54 @@ export default function PotrerosPage() {
       <Modal
         open={openModalPotero}
         onOpenChange={setOpenModalPotero}
-        title="Agregar Nuevo Potrero"
-        description="Aqui podras ingresar un nuveo potrero para tus fincas."
+        title={isEdit ? "Editar Potrero" : "Agregar Nuevo Potrero"}
+        description={
+          isEdit
+            ? "Aqui podras editar el potrero seleccionado"
+            : "Aqui podras ingresar un nuevo potrero para tus fincas."
+        }
         size="2xl"
         height="auto"
+        showCloseButton={false}
       >
         <FormPotreros
           fincas={fincas?.data.fincas}
           onSuccess={() => setOpenModalPotero(false)}
+          potrero={selectedPotrero}
+          onClose={() => {
+            setOpenModalPotero(false);
+            setSelectedPotrero(undefined);
+            setIsEdit(false);
+          }}
+          isEdit={isEdit}
+        />
+      </Modal>
+
+      <Modal
+        open={openModalAsignacion}
+        onOpenChange={setOpenModalAsignacion}
+        title={
+          isEditAsignacion ? "Editar Asignacion" : "Agregar Nueva Asignacion"
+        }
+        description={
+          isEditAsignacion
+            ? "Aqui podras editar la asignacion seleccionado"
+            : "Aqui podras ingresar una nueva para tus potreros."
+        }
+        size="2xl"
+        height="auto"
+        showCloseButton={false}
+      >
+        <FormPotrerosAsignacion
+          propietarioId={propietarioId}
+          onClose={() => {
+            setOpenModalAsignacion(false);
+            setSelectAsignacion(undefined);
+            setIsEditAsignacion(false);
+          }}
+          asignacion={selectAsignacion}
+          onSuccess={() => setOpenModalAsignacion(false)}
+          isEdit={isEditAsignacion}
         />
       </Modal>
     </div>

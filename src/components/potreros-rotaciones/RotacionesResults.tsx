@@ -1,0 +1,251 @@
+import { Rotacione } from "@/api/potreros-rotaciones/interfaces/response-potreros-rotaciones.interface";
+import Paginacion from "@/components/generics/Paginacion";
+
+import { Badge } from "../ui/badge";
+import { Card, CardContent } from "../ui/card";
+
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
+
+import { CalendarDays, Clock, Fence, PawPrint, CalendarX } from "lucide-react";
+
+interface Props {
+  rotaciones:
+    | {
+        data: Rotacione[];
+        meta: {
+          total: number;
+          offset: number;
+          limit: number;
+          totalPages: number;
+        };
+      }
+    | undefined;
+  isMobile: boolean;
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}
+
+const estadosRotacion: Record<string, { label: string; className: string }> = {
+  PROGRAMADA: {
+    label: "Programada",
+    className: "border-blue-200 bg-blue-50 text-blue-700",
+  },
+  EN_CURSO: {
+    label: "En curso",
+    className: "border-teal-200 bg-teal-50 text-teal-700",
+  },
+  COMPLETADA: {
+    label: "Completada",
+    className: "border-green-200 bg-green-50 text-green-700",
+  },
+  CANCELADA: {
+    label: "Cancelada",
+    className: "border-red-200 bg-red-50 text-red-700",
+  },
+};
+
+const formatoFecha = (fecha: string) => {
+  if (!fecha) return "—";
+
+  const [year, month, day] = fecha.slice(0, 10).split("-");
+
+  return new Intl.DateTimeFormat("es-HN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(Number(year), Number(month) - 1, Number(day)));
+};
+
+const RotacionesResults = ({
+  rotaciones,
+  isMobile,
+  currentPage,
+  onPageChange,
+}: Props) => {
+  const listaRotaciones = rotaciones?.data ?? [];
+  const meta = rotaciones?.meta;
+
+  const obtenerEstado = (estado: string) =>
+    estadosRotacion[estado] ?? {
+      label: estado,
+      className: "border-gray-200 bg-gray-50 text-gray-700",
+    };
+
+  if (!listaRotaciones.length) {
+    return (
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-12 text-center">
+        <CalendarX className="mb-3 h-10 w-10 text-muted-foreground" />
+        <p className="text-sm font-semibold">No hay rotaciones registradas</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Cuando registres una rotación, aparecerá en este listado.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {isMobile ? (
+        <div className="space-y-3">
+          {listaRotaciones.map((rotacion) => {
+            const estado = obtenerEstado(rotacion.estado);
+
+            return (
+              <Card key={rotacion.id} className="overflow-hidden">
+                <CardContent className="space-y-4 p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="rounded-lg bg-teal-50 p-2.5 text-teal-700">
+                        <Fence className="h-5 w-5" />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold">
+                          {rotacion.potrero?.nombre ?? "Potrero sin nombre"}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {rotacion.dias_descanso} días de descanso
+                        </p>
+                      </div>
+                    </div>
+
+                    <Badge className={estado.className}>{estado.label}</Badge>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 rounded-lg bg-muted/40 p-3">
+                    <div className="space-y-1">
+                      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <CalendarDays className="h-3.5 w-3.5" />
+                        Fecha de inicio
+                      </p>
+                      <p className="text-sm font-medium">
+                        {formatoFecha(rotacion.fecha_inicio)}
+                      </p>
+                    </div>
+
+                    <div className="space-y-1">
+                      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <CalendarDays className="h-3.5 w-3.5" />
+                        Fecha de finalización
+                      </p>
+                      <p className="text-sm font-medium">
+                        {formatoFecha(rotacion.fecha_fin)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 border-t pt-3">
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <PawPrint className="h-4 w-4" />
+                      {rotacion.cantidad_animales} animales
+                    </span>
+
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <Clock className="h-4 w-4" />
+                      {rotacion.dias_descanso} días
+                    </span>
+                  </div>
+
+                  {rotacion.observaciones && (
+                    <p className="text-xs text-muted-foreground">
+                      {rotacion.observaciones}
+                    </p>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="overflow-x-auto rounded-lg border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Potrero</TableHead>
+                <TableHead>Fecha de inicio</TableHead>
+                <TableHead>Fecha de finalización</TableHead>
+                <TableHead>Descanso</TableHead>
+                <TableHead>Animales</TableHead>
+                <TableHead>Estado</TableHead>
+              </TableRow>
+            </TableHeader>
+
+            <TableBody>
+              {listaRotaciones.map((rotacion) => {
+                const estado = obtenerEstado(rotacion.estado);
+
+                return (
+                  <TableRow key={rotacion.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <div className="rounded-md bg-teal-50 p-2 text-teal-700">
+                          <Fence className="h-4 w-4" />
+                        </div>
+
+                        <div>
+                          <p className="font-medium">
+                            {rotacion.potrero?.nombre ?? "Potrero sin nombre"}
+                          </p>
+                          <p className="max-w-52 truncate text-xs text-muted-foreground">
+                            {rotacion.observaciones || "Sin observaciones"}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+
+                    <TableCell>{formatoFecha(rotacion.fecha_inicio)}</TableCell>
+
+                    <TableCell>{formatoFecha(rotacion.fecha_fin)}</TableCell>
+
+                    <TableCell>
+                      <span className="flex items-center gap-1.5">
+                        <Clock className="h-4 w-4 text-muted-foreground" />
+                        {rotacion.dias_descanso} días
+                      </span>
+                    </TableCell>
+
+                    <TableCell>
+                      <span className="flex items-center gap-1.5">
+                        <PawPrint className="h-4 w-4 text-muted-foreground" />
+                        {rotacion.cantidad_animales}
+                      </span>
+                    </TableCell>
+
+                    <TableCell>
+                      <Badge className={estado.className}>{estado.label}</Badge>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+
+      {meta && meta.totalPages > 0 && (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            Página {meta.offset} de {meta.totalPages}
+            {" · "}
+            {meta.total} rotaciones registradas
+          </p>
+
+          <Paginacion
+            currentPage={currentPage}
+            totalPages={meta.totalPages}
+            onPageChange={onPageChange}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default RotacionesResults;

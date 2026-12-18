@@ -9,15 +9,33 @@ import {
 } from "../ui/table";
 import EstadosPotrerosBadge from "./EstadosPotrerosBadge";
 import { Button } from "../ui/button";
-import { MoreHorizontal } from "lucide-react";
+import { Eye, MoreHorizontal, Pencil } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { Potrero } from "@/api/potreros/interfaces/obtener-potreros.interface";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu";
+import CardsPotreros from "./CardsPotreros";
 
 interface Props {
   potreros: Potrero[] | undefined;
+  handleEditPotrero: (potrero: Potrero) => void;
+  isMobile: boolean;
 }
 
-const TablePotreros = ({ potreros }: Props) => {
+const TablePotreros = ({ potreros, handleEditPotrero, isMobile }: Props) => {
+  if (isMobile) {
+    return (
+      <CardsPotreros
+        potreros={potreros}
+        handleEditPotrero={handleEditPotrero}
+      />
+    );
+  }
+
   const potrerosFiltrados = potreros ?? [];
 
   return (
@@ -81,9 +99,24 @@ const TablePotreros = ({ potreros }: Props) => {
               <TableCell>{EstadosPotrerosBadge(potrero.estado)}</TableCell>
 
               <TableCell className="text-right">
-                <Button variant="ghost" size="icon">
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <MoreHorizontal className="h-4 w-4" />
+                      <span className="sr-only">Abrir acciones</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                      onClick={() => handleEditPotrero(potrero)}
+                      className="cursor-pointer"
+                    >
+                      <Pencil className="mr-2 h-4 w-4" />
+                      Editar potrero
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </TableCell>
             </TableRow>
           ))

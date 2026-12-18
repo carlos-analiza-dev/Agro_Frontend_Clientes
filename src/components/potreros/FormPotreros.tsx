@@ -32,6 +32,8 @@ interface Props {
   fincas: Finca[] | undefined;
   potrero?: Potrero;
   onSuccess?: () => void;
+  onClose: () => void;
+  isEdit: boolean;
 }
 
 const PotreroMapa = dynamic(() => import("@/components/potreros/PotreroMapa"), {
@@ -43,7 +45,13 @@ const PotreroMapa = dynamic(() => import("@/components/potreros/PotreroMapa"), {
   ),
 });
 
-const FormPotreros = ({ fincas, potrero, onSuccess }: Props) => {
+const FormPotreros = ({
+  fincas,
+  potrero,
+  onSuccess,
+  onClose,
+  isEdit,
+}: Props) => {
   const queryClient = useQueryClient();
 
   const esEdicion = Boolean(potrero?.id);
@@ -141,6 +149,10 @@ const FormPotreros = ({ fincas, potrero, onSuccess }: Props) => {
       });
 
       queryClient.invalidateQueries({
+        queryKey: ["asignacion-potreros"],
+      });
+
+      queryClient.invalidateQueries({
         queryKey: ["estadisticas-potreros"],
       });
 
@@ -200,36 +212,38 @@ const FormPotreros = ({ fincas, potrero, onSuccess }: Props) => {
             )}
           </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Finca *</label>
+          {!isEdit && (
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Finca *</label>
 
-            <Controller
-              name="fincaId"
-              control={control}
-              rules={{ required: "Debes seleccionar una finca." }}
-              render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Seleccionar finca" />
-                  </SelectTrigger>
+              <Controller
+                name="fincaId"
+                control={control}
+                rules={{ required: "Debes seleccionar una finca." }}
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Seleccionar finca" />
+                    </SelectTrigger>
 
-                  <SelectContent>
-                    {fincas?.map((finca) => (
-                      <SelectItem key={finca.id} value={finca.id}>
-                        {finca.nombre_finca}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                    <SelectContent>
+                      {fincas?.map((finca) => (
+                        <SelectItem key={finca.id} value={finca.id}>
+                          {finca.nombre_finca}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
+
+              {errors.fincaId && (
+                <p className="text-xs text-destructive">
+                  {errors.fincaId.message}
+                </p>
               )}
-            />
-
-            {errors.fincaId && (
-              <p className="text-xs text-destructive">
-                {errors.fincaId.message}
-              </p>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -463,6 +477,7 @@ const FormPotreros = ({ fincas, potrero, onSuccess }: Props) => {
               ? "Actualizar potrero"
               : "Registrar potrero"}
         </Button>
+        <Button onClick={() => onClose()}>Cancelar</Button>
       </div>
 
       {mutation.isError && (

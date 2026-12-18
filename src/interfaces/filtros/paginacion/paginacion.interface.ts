@@ -52,6 +52,7 @@ export interface PaginationInterface {
   pais?: string;
 
   fincaId?: string;
+  potreroId?: string;
   fincaNombre?: string;
 
   especieId?: string;
