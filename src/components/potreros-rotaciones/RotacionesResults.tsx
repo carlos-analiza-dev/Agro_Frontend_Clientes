@@ -13,7 +13,15 @@ import {
   TableRow,
 } from "../ui/table";
 
-import { CalendarDays, Clock, Fence, PawPrint, CalendarX } from "lucide-react";
+import {
+  CalendarDays,
+  Clock,
+  Fence,
+  PawPrint,
+  CalendarX,
+  Pencil,
+} from "lucide-react";
+import { Button } from "../ui/button";
 
 interface Props {
   rotaciones:
@@ -30,6 +38,7 @@ interface Props {
   isMobile: boolean;
   currentPage: number;
   onPageChange: (page: number) => void;
+  handelEditRotaciones: (rotacion: Rotacione) => void;
 }
 
 const estadosRotacion: Record<string, { label: string; className: string }> = {
@@ -68,6 +77,7 @@ const RotacionesResults = ({
   isMobile,
   currentPage,
   onPageChange,
+  handelEditRotaciones,
 }: Props) => {
   const listaRotaciones = rotaciones?.data ?? [];
   const meta = rotaciones?.meta;
@@ -100,7 +110,7 @@ const RotacionesResults = ({
             return (
               <Card key={rotacion.id} className="overflow-hidden">
                 <CardContent className="space-y-4 p-4">
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="rounded-lg bg-teal-50 p-2.5 text-teal-700">
                         <Fence className="h-5 w-5" />
@@ -116,9 +126,21 @@ const RotacionesResults = ({
                       </div>
                     </div>
 
-                    <Badge className={estado.className}>{estado.label}</Badge>
-                  </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <Badge className={estado.className}>{estado.label}</Badge>
 
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => handelEditRotaciones(rotacion)}
+                        title="Editar rotación"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
                   <div className="grid grid-cols-2 gap-3 rounded-lg bg-muted/40 p-3">
                     <div className="space-y-1">
                       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -174,6 +196,7 @@ const RotacionesResults = ({
                 <TableHead>Descanso</TableHead>
                 <TableHead>Animales</TableHead>
                 <TableHead>Estado</TableHead>
+                <TableHead className="text-right">Acciones</TableHead>
               </TableRow>
             </TableHeader>
 
@@ -220,6 +243,19 @@ const RotacionesResults = ({
 
                     <TableCell>
                       <Badge className={estado.className}>{estado.label}</Badge>
+                    </TableCell>
+
+                    <TableCell className="text-right">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => handelEditRotaciones(rotacion)}
+                        title="Editar rotación"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
                     </TableCell>
                   </TableRow>
                 );

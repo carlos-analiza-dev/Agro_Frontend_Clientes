@@ -46,7 +46,7 @@ interface Props {
   asignacion?: PotreroAsignacion;
   onClose: () => void;
   onSuccess: () => void;
-  isEdit: boolean;
+  isEdit?: boolean;
 }
 
 interface FormValues {

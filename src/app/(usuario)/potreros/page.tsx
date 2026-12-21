@@ -3,14 +3,10 @@ import { useState } from "react";
 import {
   Activity,
   CalendarDays,
-  Clock3,
   Fence,
   Map,
-  MapPinned,
-  PawPrint,
   Plus,
   Search,
-  TrendingUp,
   Users,
 } from "lucide-react";
 
@@ -57,27 +53,9 @@ import { PotreroAsignacion } from "@/api/potreros-asignaciones/interface/respons
 import FormPotrerosAsignacion from "@/components/asignaciones-potreros/FormPotrerosAsignacion";
 import useGetPotrerosRotaciones from "@/hooks/potreros-rotaciones/useGetPotrerosRotaciones";
 import RotacionesResults from "@/components/potreros-rotaciones/RotacionesResults";
-
-const historial = [
-  {
-    evento: "Ingreso de animales",
-    potrero: "Potrero Norte",
-    detalle: "15 bovinos asignados",
-    fecha: "15/12/2026",
-  },
-  {
-    evento: "Inicio de descanso",
-    potrero: "Potrero Sur",
-    detalle: "Potrero liberado",
-    fecha: "14/12/2026",
-  },
-  {
-    evento: "Salida de animales",
-    potrero: "Potrero Este",
-    detalle: "10 ovinos trasladados",
-    fecha: "12/12/2026",
-  },
-];
+import { Rotacione } from "@/api/potreros-rotaciones/interfaces/response-potreros-rotaciones.interface";
+import FormPotrerosRotacion from "@/components/potreros-rotaciones/FormPotrerosRotacion";
+import { useRouter } from "next/navigation";
 
 const MapaPotreros = dynamic(
   () => import("@/components/potreros/MapaPotreros"),
@@ -90,6 +68,9 @@ const MapaPotreros = dynamic(
 );
 
 export default function PotrerosPage() {
+  const { cliente } = useAuthStore();
+  const propietarioId = cliente?.id ?? "";
+  const router = useRouter();
   const [offset, setOffset] = useState(1);
   const [limit] = useState(10);
   const [rotacionesOffset, setRotacionesOffset] = useState(1);
@@ -105,14 +86,17 @@ export default function PotrerosPage() {
   const [tabActiva, setTabActiva] = useState("resumen");
   const isMobile = useMediaQuery("(max-width: 768px)");
   const [isEdit, setIsEdit] = useState(false);
-  const { cliente } = useAuthStore();
-  const propietarioId = cliente?.id ?? "";
   const [potreroSeleccionado, setPotreroSeleccionado] = useState("todos");
   const [openModalAsignacion, setOpenModalAsignacion] = useState(false);
   const [isEditAsignacion, setIsEditAsignacion] = useState(false);
   const [selectAsignacion, setSelectAsignacion] = useState<
     PotreroAsignacion | undefined
   >(undefined);
+  const [selectedRotacion, setSelectedRotacion] = useState<
+    Rotacione | undefined
+  >(undefined);
+  const [isEditRotacion, setIsEditRotacion] = useState(false);
+  const [isOpenRotacion, setIsOpenRotacion] = useState(false);
   const [asignacionesOffset, setAsignacionesOffset] = useState(1);
   const [asignacionesLimit] = useState(10);
   const { data: fincas } = useFincasPropietarios(propietarioId);
@@ -164,15 +148,33 @@ export default function PotrerosPage() {
   };
 
   const handleEditPotrero = (potrero: Potrero) => {
-    setOpenModalPotero(true);
-    setSelectedPotrero(potrero);
-    setIsEdit(true);
+    if (isMobile) {
+      router.push(`/potreros/editar-potrero?id=${potrero.id}`);
+    } else {
+      setOpenModalPotero(true);
+      setSelectedPotrero(potrero);
+      setIsEdit(true);
+    }
   };
 
   const handelEditAsignacion = (asignacion: PotreroAsignacion) => {
-    setOpenModalAsignacion(true);
-    setIsEditAsignacion(true);
-    setSelectAsignacion(asignacion);
+    if (isMobile) {
+      router.push(`/potreros/editar-asignacion?id=${asignacion.id}`);
+    } else {
+      setOpenModalAsignacion(true);
+      setIsEditAsignacion(true);
+      setSelectAsignacion(asignacion);
+    }
+  };
+
+  const handelEditRotaciones = (rotacion: Rotacione) => {
+    if (isMobile) {
+      router.push(`/potreros/editar-rotacion?id=${rotacion.id}`);
+    } else {
+      setIsOpenRotacion(true);
+      setSelectedRotacion(rotacion);
+      setIsEditRotacion(true);
+    }
   };
 
   const handlePotreroAsignacionesChange = (value: string) => {
@@ -180,12 +182,36 @@ export default function PotrerosPage() {
     setAsignacionesOffset(1);
   };
 
+  const handleAddPotrero = () => {
+    if (isMobile) {
+      router.push("/potreros/crear-potrero");
+    } else {
+      setOpenModalPotero(true);
+    }
+  };
+
+  const handleAddAsignacion = () => {
+    if (isMobile) {
+      router.push("/potreros/crear-asignacion");
+    } else {
+      setOpenModalAsignacion(true);
+    }
+  };
+
+  const handleAddRotacion = () => {
+    if (isMobile) {
+      router.push("/potreros/crear-rotacion");
+    } else {
+      setIsOpenRotacion(true);
+    }
+  };
+
   const potrerosFiltrados = (potrerosMapaData?.data ?? []).filter((potrero) =>
     potrero.nombre.toLowerCase().includes(busqueda.toLowerCase().trim()),
   );
 
   return (
-    <div className="space-y-6 pb-10">
+    <div className="container mx-auto p-4 md:p-6 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight">
@@ -247,11 +273,6 @@ export default function PotrerosPage() {
               <Users className="mr-2 h-4 w-4" />
               Asignaciones
             </TabsTrigger>
-
-            <TabsTrigger value="historial">
-              <Clock3 className="mr-2 h-4 w-4" />
-              Historial
-            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -302,7 +323,7 @@ export default function PotrerosPage() {
                   </CardDescription>
                 </div>
 
-                <Button onClick={() => setOpenModalPotero(true)}>
+                <Button onClick={() => handleAddPotrero()}>
                   <Plus className="mr-2 h-4 w-4" />
                   Registrar potrero
                 </Button>
@@ -423,7 +444,6 @@ export default function PotrerosPage() {
           </Card>
         </TabsContent>
 
-        {/* ROTACIONES */}
         <TabsContent value="rotaciones" className="space-y-4">
           <Card>
             <CardHeader>
@@ -435,7 +455,7 @@ export default function PotrerosPage() {
                   </CardDescription>
                 </div>
 
-                <Button onClick={() => setOpenModalAsignacion(true)}>
+                <Button onClick={() => handleAddRotacion()}>
                   <Plus className="mr-2 h-4 w-4" />
                   Asignar rotacion
                 </Button>
@@ -448,6 +468,7 @@ export default function PotrerosPage() {
                 isMobile={isMobile}
                 currentPage={rotacionesOffset}
                 onPageChange={setRotacionesOffset}
+                handelEditRotaciones={handelEditRotaciones}
               />
             </CardContent>
           </Card>
@@ -464,7 +485,7 @@ export default function PotrerosPage() {
                   </CardDescription>
                 </div>
 
-                <Button onClick={() => setOpenModalAsignacion(true)}>
+                <Button onClick={() => handleAddAsignacion()}>
                   <Plus className="mr-2 h-4 w-4" />
                   Asignar animales
                 </Button>
@@ -531,42 +552,6 @@ export default function PotrerosPage() {
             </CardContent>
           </Card>
         </TabsContent>
-
-        {/* HISTORIAL */}
-        <TabsContent value="historial">
-          <Card>
-            <CardHeader>
-              <CardTitle>Historial de movimientos</CardTitle>
-              <CardDescription>
-                Registro de eventos y actividades de tus potreros.
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent className="space-y-5">
-              {historial.map((item, index) => (
-                <div key={index} className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50">
-                    <TrendingUp className="h-5 w-5 text-teal-700" />
-                  </div>
-
-                  <div className="flex-1 space-y-1 border-b pb-4 last:border-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-sm font-semibold">{item.evento}</p>
-                      <span className="text-xs text-muted-foreground">
-                        {item.fecha}
-                      </span>
-                    </div>
-
-                    <p className="text-sm">{item.potrero}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {item.detalle}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        </TabsContent>
       </Tabs>
       <Modal
         open={openModalPotero}
@@ -603,7 +588,7 @@ export default function PotrerosPage() {
         description={
           isEditAsignacion
             ? "Aqui podras editar la asignacion seleccionado"
-            : "Aqui podras ingresar una nueva para tus potreros."
+            : "Aqui podras ingresar una nueva asignacion para tus potreros."
         }
         size="2xl"
         height="auto"
@@ -619,6 +604,31 @@ export default function PotrerosPage() {
           asignacion={selectAsignacion}
           onSuccess={() => setOpenModalAsignacion(false)}
           isEdit={isEditAsignacion}
+        />
+      </Modal>
+
+      <Modal
+        open={isOpenRotacion}
+        onOpenChange={setIsOpenRotacion}
+        title={isEditRotacion ? "Editar Rotacion" : "Agregar Nueva Rotacion"}
+        description={
+          isEditRotacion
+            ? "Aqui podras editar la rotacion seleccionado"
+            : "Aqui podras ingresar una nueva rotacion para tus potreros."
+        }
+        size="2xl"
+        height="auto"
+        showCloseButton={false}
+      >
+        <FormPotrerosRotacion
+          onClose={() => {
+            setIsOpenRotacion(false);
+            setSelectedRotacion(undefined);
+            setIsEditRotacion(false);
+          }}
+          rotacion={selectedRotacion}
+          onSuccess={() => setIsOpenRotacion(false)}
+          isEdit={isEditRotacion}
         />
       </Modal>
     </div>

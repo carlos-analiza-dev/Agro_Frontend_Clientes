@@ -33,7 +33,7 @@ interface Props {
   potrero?: Potrero;
   onSuccess?: () => void;
   onClose: () => void;
-  isEdit: boolean;
+  isEdit?: boolean;
 }
 
 const PotreroMapa = dynamic(() => import("@/components/potreros/PotreroMapa"), {
@@ -477,7 +477,14 @@ const FormPotreros = ({
               ? "Actualizar potrero"
               : "Registrar potrero"}
         </Button>
-        <Button onClick={() => onClose()}>Cancelar</Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onClose}
+          disabled={mutation.isPending}
+        >
+          Cancelar
+        </Button>
       </div>
 
       {mutation.isError && (
