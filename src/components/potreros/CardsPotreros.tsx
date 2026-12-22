@@ -1,29 +1,27 @@
 import { Potrero } from "@/api/potreros/interfaces/obtener-potreros.interface";
-import EstadosPotrerosBadge from "./EstadosPotrerosBadge";
+import { EstadoPotrero } from "@/interfaces/enums/potreros/estado-potrero.enum";
+
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
+import { Pencil, MapPin, Ruler, PawPrint, Trees } from "lucide-react";
 
-import {
-  MoreHorizontal,
-  Pencil,
-  MapPin,
-  Ruler,
-  PawPrint,
-  Trees,
-} from "lucide-react";
+import SelectorEstadoPotrero from "./SelectorEstadoPotrero";
+import EstadosPotrerosBadge from "./EstadosPotrerosBadge";
 
 interface Props {
   potreros: Potrero[] | undefined;
   handleEditPotrero: (potrero: Potrero) => void;
+  onChangeEstado: (
+    potrero: Potrero,
+    estado: EstadoPotrero,
+  ) => void | Promise<void>;
 }
 
-const CardsPotreros = ({ potreros, handleEditPotrero }: Props) => {
+const CardsPotreros = ({
+  potreros,
+  handleEditPotrero,
+  onChangeEstado,
+}: Props) => {
   const potrerosFiltrados = potreros ?? [];
 
   if (potrerosFiltrados.length === 0) {
@@ -58,24 +56,15 @@ const CardsPotreros = ({ potreros, handleEditPotrero }: Props) => {
               </p>
             </div>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="shrink-0">
-                  <MoreHorizontal className="h-5 w-5" />
-                  <span className="sr-only">Abrir acciones</span>
-                </Button>
-              </DropdownMenuTrigger>
-
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  onClick={() => handleEditPotrero(potrero)}
-                  className="cursor-pointer"
-                >
-                  <Pencil className="mr-2 h-4 w-4" />
-                  Editar potrero
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 shrink-0"
+              onClick={() => handleEditPotrero(potrero)}
+            >
+              <Pencil className="h-4 w-4" />
+              <span className="sr-only">Editar potrero</span>
+            </Button>
           </div>
 
           <div className="mt-4 flex items-center gap-2">
@@ -118,6 +107,7 @@ const CardsPotreros = ({ potreros, handleEditPotrero }: Props) => {
             </div>
           </div>
 
+          {/* Especies */}
           <div className="mt-4">
             <p className="mb-2 text-xs font-medium text-muted-foreground">
               Especies manejadas
@@ -139,9 +129,20 @@ const CardsPotreros = ({ potreros, handleEditPotrero }: Props) => {
           </div>
 
           <div className="mt-4 flex items-center justify-between border-t pt-3">
-            <span className="text-sm text-muted-foreground">Estado</span>
+            <span className="text-sm text-muted-foreground">Estado actual</span>
 
-            {EstadosPotrerosBadge(potrero.estado)}
+            <div>{EstadosPotrerosBadge(potrero.estado)}</div>
+          </div>
+
+          <div className="mt-3 border-t pt-3">
+            <p className="mb-2 text-xs font-medium text-muted-foreground">
+              Cambiar estado del potrero
+            </p>
+
+            <SelectorEstadoPotrero
+              potrero={potrero}
+              onChangeEstado={onChangeEstado}
+            />
           </div>
         </div>
       ))}

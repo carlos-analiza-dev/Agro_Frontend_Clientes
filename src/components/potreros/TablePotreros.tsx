@@ -7,31 +7,47 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
+
 import EstadosPotrerosBadge from "./EstadosPotrerosBadge";
 import { Button } from "../ui/button";
-import { Eye, MoreHorizontal, Pencil } from "lucide-react";
+import { MoreHorizontal, Pencil } from "lucide-react";
 import { Badge } from "../ui/badge";
+
 import { Potrero } from "@/api/potreros/interfaces/obtener-potreros.interface";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
+
 import CardsPotreros from "./CardsPotreros";
+import SelectorEstadoPotrero from "./SelectorEstadoPotrero";
+import { EstadoPotrero } from "@/interfaces/enums/potreros/estado-potrero.enum";
 
 interface Props {
   potreros: Potrero[] | undefined;
   handleEditPotrero: (potrero: Potrero) => void;
   isMobile: boolean;
+  onChangeEstado: (
+    potrero: Potrero,
+    estado: EstadoPotrero,
+  ) => void | Promise<void>;
 }
 
-const TablePotreros = ({ potreros, handleEditPotrero, isMobile }: Props) => {
+const TablePotreros = ({
+  potreros,
+  handleEditPotrero,
+  isMobile,
+  onChangeEstado,
+}: Props) => {
   if (isMobile) {
     return (
       <CardsPotreros
         potreros={potreros}
         handleEditPotrero={handleEditPotrero}
+        onChangeEstado={onChangeEstado}
       />
     );
   }
@@ -96,7 +112,14 @@ const TablePotreros = ({ potreros, handleEditPotrero, isMobile }: Props) => {
 
               <TableCell>{potrero.finca?.cantidad_animales ?? 0}</TableCell>
 
-              <TableCell>{EstadosPotrerosBadge(potrero.estado)}</TableCell>
+              <TableCell>
+                <div className="min-w-[150px]">
+                  <SelectorEstadoPotrero
+                    potrero={potrero}
+                    onChangeEstado={onChangeEstado}
+                  />
+                </div>
+              </TableCell>
 
               <TableCell className="text-right">
                 <DropdownMenu>

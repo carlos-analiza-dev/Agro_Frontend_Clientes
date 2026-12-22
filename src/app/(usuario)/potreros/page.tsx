@@ -56,6 +56,12 @@ import RotacionesResults from "@/components/potreros-rotaciones/RotacionesResult
 import { Rotacione } from "@/api/potreros-rotaciones/interfaces/response-potreros-rotaciones.interface";
 import FormPotrerosRotacion from "@/components/potreros-rotaciones/FormPotrerosRotacion";
 import { useRouter } from "next/navigation";
+import FormCambiarPotrero from "../../../components/asignaciones-potreros/FormCambiarPotrero";
+import { editarRotacion } from "@/api/potreros-rotaciones/accions/editar-rotacion";
+import { useQueryClient } from "@tanstack/react-query";
+import { EstadoRotacion } from "@/interfaces/enums/rotaciones-potreros/estados-rotacion-potreros.enum";
+import { toast } from "react-toastify";
+import { editarPotrero } from "@/api/potreros/accions/editar-potrero";
 
 const MapaPotreros = dynamic(
   () => import("@/components/potreros/MapaPotreros"),
@@ -70,6 +76,7 @@ const MapaPotreros = dynamic(
 export default function PotrerosPage() {
   const { cliente } = useAuthStore();
   const propietarioId = cliente?.id ?? "";
+  const queryClient = useQueryClient();
   const router = useRouter();
   const [offset, setOffset] = useState(1);
   const [limit] = useState(10);
@@ -95,6 +102,7 @@ export default function PotrerosPage() {
   const [selectedRotacion, setSelectedRotacion] = useState<
     Rotacione | undefined
   >(undefined);
+  const [isOpenCambioPotrero, setIsOpenCambioPotrero] = useState(false);
   const [isEditRotacion, setIsEditRotacion] = useState(false);
   const [isOpenRotacion, setIsOpenRotacion] = useState(false);
   const [asignacionesOffset, setAsignacionesOffset] = useState(1);
@@ -182,6 +190,15 @@ export default function PotrerosPage() {
     setAsignacionesOffset(1);
   };
 
+  const handelCambiarPotrero = (asignacion: PotreroAsignacion) => {
+    if (isMobile) {
+      router.push(`/potreros/cambiar-potrero?id=${asignacion.id}`);
+    } else {
+      setSelectAsignacion(asignacion);
+      setIsOpenCambioPotrero(true);
+    }
+  };
+
   const handleAddPotrero = () => {
     if (isMobile) {
       router.push("/potreros/crear-potrero");
@@ -203,6 +220,43 @@ export default function PotrerosPage() {
       router.push("/potreros/crear-rotacion");
     } else {
       setIsOpenRotacion(true);
+    }
+  };
+
+  const handleChangeEstadoRotacion = async (
+    rotacion: Rotacione,
+    estado: EstadoRotacion,
+  ) => {
+    try {
+      await editarRotacion(rotacion.id, { estado });
+
+      await queryClient.invalidateQueries({
+        queryKey: ["potreros-rotaciones"],
+      });
+      toast.success("El estado de la rotacion se actualizo con exito.");
+    } catch (error) {
+      toast.error(
+        "Ocurrio un error al momento de cambiar el estado de la rotacion",
+      );
+    }
+  };
+
+  const handleChangeEstadoPotrero = async (
+    potrero: Potrero,
+    estado: EstadoPotrero,
+  ) => {
+    try {
+      await editarPotrero(potrero.id, { estado });
+
+      await queryClient.invalidateQueries({
+        queryKey: ["potreros"],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["estadisticas-potreros"],
+      });
+      toast.success("El estado del potrero se actualizo con exito.");
+    } catch (error) {
+      toast.error("Error al cambiar el estado del potrero:");
     }
   };
 
@@ -382,6 +436,7 @@ export default function PotrerosPage() {
                     potreros={potrerosFiltrados}
                     handleEditPotrero={handleEditPotrero}
                     isMobile={isMobile}
+                    onChangeEstado={handleChangeEstadoPotrero}
                   />
                 </div>
 
@@ -469,6 +524,7 @@ export default function PotrerosPage() {
                 currentPage={rotacionesOffset}
                 onPageChange={setRotacionesOffset}
                 handelEditRotaciones={handelEditRotaciones}
+                onChangeEstado={handleChangeEstadoRotacion}
               />
             </CardContent>
           </Card>
@@ -548,6 +604,7 @@ export default function PotrerosPage() {
                 currentPage={asignacionesOffset}
                 onPageChange={setAsignacionesOffset}
                 handelEditAsignacion={handelEditAsignacion}
+                handelCambiarPotrero={handelCambiarPotrero}
               />
             </CardContent>
           </Card>
@@ -630,6 +687,36 @@ export default function PotrerosPage() {
           onSuccess={() => setIsOpenRotacion(false)}
           isEdit={isEditRotacion}
         />
+      </Modal>
+
+      <Modal
+        open={isOpenCambioPotrero}
+        onOpenChange={(open) => {
+          setIsOpenCambioPotrero(open);
+
+          if (!open) {
+            setSelectAsignacion(undefined);
+          }
+        }}
+        title="Cambiar de potrero"
+        description="Registra el traslado del animal hacia otro potrero."
+        size="2xl"
+        height="auto"
+        showCloseButton={false}
+      >
+        {selectAsignacion && (
+          <FormCambiarPotrero
+            asignacion={selectAsignacion}
+            onClose={() => {
+              setIsOpenCambioPotrero(false);
+              setSelectAsignacion(undefined);
+            }}
+            onSuccess={() => {
+              setIsOpenCambioPotrero(false);
+              setSelectAsignacion(undefined);
+            }}
+          />
+        )}
       </Modal>
     </div>
   );

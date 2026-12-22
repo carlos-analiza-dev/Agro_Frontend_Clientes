@@ -1,6 +1,6 @@
 "use client";
 
-import { Fence, PawPrint, Pencil } from "lucide-react";
+import { ArrowRightLeft, Fence, PawPrint, Pencil } from "lucide-react";
 
 import {
   PotreroAsignacion,
@@ -16,6 +16,7 @@ interface Props {
   currentPage: number;
   onPageChange: (page: number) => void;
   handelEditAsignacion: (asignacion: PotreroAsignacion) => void;
+  handelCambiarPotrero: (asignacion: PotreroAsignacion) => void;
 }
 
 const formatearFecha = (fecha?: string | null) => {
@@ -31,6 +32,7 @@ const ResultsAsignacionesPotreros = ({
   currentPage,
   onPageChange,
   handelEditAsignacion,
+  handelCambiarPotrero,
 }: Props) => {
   const data = asignaciones?.data ?? [];
   const totalPages = asignaciones?.meta?.totalPages ?? 1;
@@ -111,7 +113,18 @@ const ResultsAsignacionesPotreros = ({
                 </p>
               )}
 
-              <div className="flex justify-end border-t pt-3">
+              <div className="flex flex-wrap justify-end gap-2 border-t pt-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={!asignacion.activo}
+                  onClick={() => handelCambiarPotrero(asignacion)}
+                >
+                  <ArrowRightLeft className="mr-2 h-4 w-4" />
+                  Cambiar potrero
+                </Button>
+
                 <Button
                   type="button"
                   variant="outline"
@@ -119,7 +132,7 @@ const ResultsAsignacionesPotreros = ({
                   onClick={() => handelEditAsignacion(asignacion)}
                 >
                   <Pencil className="mr-2 h-4 w-4" />
-                  Editar asignación
+                  Editar
                 </Button>
               </div>
             </div>
@@ -184,16 +197,29 @@ const ResultsAsignacionesPotreros = ({
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 text-center">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => handelEditAsignacion(asignacion)}
-                      title="Editar asignación"
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center justify-center gap-1">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        title="Cambiar de potrero"
+                        disabled={!asignacion.activo}
+                        onClick={() => handelCambiarPotrero(asignacion)}
+                      >
+                        <ArrowRightLeft className="h-4 w-4" />
+                      </Button>
+
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        title="Editar asignación"
+                        onClick={() => handelEditAsignacion(asignacion)}
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </td>
                 </tr>
               ))}

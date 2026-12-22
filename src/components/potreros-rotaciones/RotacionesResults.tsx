@@ -22,6 +22,7 @@ import {
   Pencil,
 } from "lucide-react";
 import { Button } from "../ui/button";
+import { SelectorEstadoRotacion } from "./SelectorEstadoRotacion";
 
 interface Props {
   rotaciones:
@@ -39,6 +40,10 @@ interface Props {
   currentPage: number;
   onPageChange: (page: number) => void;
   handelEditRotaciones: (rotacion: Rotacione) => void;
+  onChangeEstado: (
+    rotacion: Rotacione,
+    estado: Rotacione["estado"],
+  ) => void | Promise<void>;
 }
 
 const estadosRotacion: Record<string, { label: string; className: string }> = {
@@ -78,6 +83,7 @@ const RotacionesResults = ({
   currentPage,
   onPageChange,
   handelEditRotaciones,
+  onChangeEstado,
 }: Props) => {
   const listaRotaciones = rotaciones?.data ?? [];
   const meta = rotaciones?.meta;
@@ -110,42 +116,25 @@ const RotacionesResults = ({
             return (
               <Card key={rotacion.id} className="overflow-hidden">
                 <CardContent className="space-y-4 p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="rounded-lg bg-teal-50 p-2.5 text-teal-700">
-                        <Fence className="h-5 w-5" />
-                      </div>
-
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold">
-                          {rotacion.potrero?.nombre ?? "Potrero sin nombre"}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {rotacion.dias_descanso} días de descanso
-                        </p>
-                      </div>
+                  <div className="flex items-start gap-3">
+                    <div className="shrink-0 rounded-lg bg-teal-50 p-2.5 text-teal-700">
+                      <Fence className="h-5 w-5" />
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
-                      <Badge className={estado.className}>{estado.label}</Badge>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="truncate text-sm font-semibold">
+                        {rotacion.potrero?.nombre ?? "Potrero sin nombre"}
+                      </p>
 
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        className="h-8 w-8"
-                        onClick={() => handelEditRotaciones(rotacion)}
-                        title="Editar rotación"
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
+                      <Badge className={estado.className}>{estado.label}</Badge>
                     </div>
                   </div>
+
                   <div className="grid grid-cols-2 gap-3 rounded-lg bg-muted/40 p-3">
                     <div className="space-y-1">
                       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <CalendarDays className="h-3.5 w-3.5" />
-                        Fecha de inicio
+                        Inicio
                       </p>
                       <p className="text-sm font-medium">
                         {formatoFecha(rotacion.fecha_inicio)}
@@ -155,7 +144,7 @@ const RotacionesResults = ({
                     <div className="space-y-1">
                       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <CalendarDays className="h-3.5 w-3.5" />
-                        Fecha de finalización
+                        Finalización
                       </p>
                       <p className="text-sm font-medium">
                         {formatoFecha(rotacion.fecha_fin)}
@@ -163,7 +152,7 @@ const RotacionesResults = ({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 border-t pt-3">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b pb-3">
                     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <PawPrint className="h-4 w-4" />
                       {rotacion.cantidad_animales} animales
@@ -171,15 +160,41 @@ const RotacionesResults = ({
 
                     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Clock className="h-4 w-4" />
-                      {rotacion.dias_descanso} días
+                      {rotacion.dias_descanso} días de descanso
                     </span>
                   </div>
 
                   {rotacion.observaciones && (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                       {rotacion.observaciones}
                     </p>
                   )}
+
+                  <div className="flex flex-col gap-2 pt-1">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      Cambiar estado de rotación
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1">
+                        <SelectorEstadoRotacion
+                          rotacion={rotacion}
+                          onChangeEstado={onChangeEstado}
+                        />
+                      </div>
+
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        className="h-9 w-9 shrink-0"
+                        onClick={() => handelEditRotaciones(rotacion)}
+                        title="Editar rotación"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             );
@@ -245,17 +260,24 @@ const RotacionesResults = ({
                       <Badge className={estado.className}>{estado.label}</Badge>
                     </TableCell>
 
-                    <TableCell className="text-right">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        onClick={() => handelEditRotaciones(rotacion)}
-                        title="Editar rotación"
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
+                    <TableCell>
+                      <div className="flex items-center justify-end gap-2">
+                        <SelectorEstadoRotacion
+                          rotacion={rotacion}
+                          onChangeEstado={onChangeEstado}
+                        />
+
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8"
+                          onClick={() => handelEditRotaciones(rotacion)}
+                          title="Editar rotación"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 );
