@@ -1,4 +1,5 @@
 import { EstadoPedido } from "@/api/pedidos/interface/crear-pedido.interface";
+import { EstadoDestete } from "@/interfaces/enums/destetes/destetes.enum";
 import { TipoPublicacion } from "@/interfaces/enums/market/tipo_publicacion.enum";
 import { TipoAgroservicio } from "@/interfaces/enums/paquetes/paquetes.enum";
 import { EstadoPotrero } from "@/interfaces/enums/potreros/estado-potrero.enum";
@@ -31,6 +32,8 @@ export interface PaginationInterface {
   raza?: string;
   priceMax?: number;
   priceMin?: number;
+
+  estadoDestete?: EstadoDestete;
 
   estado?: EstadoPedido;
 

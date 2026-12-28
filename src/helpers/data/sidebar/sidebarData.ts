@@ -1,4 +1,5 @@
 import {
+  Baby,
   Beef,
   Bird,
   BriefcaseMedical,
@@ -213,6 +214,7 @@ export const generateNavItems = (especies: { nombre: string }[] = []) => {
         },
         { name: "Gestaciones", href: "/gestaciones", icon: Layers3 },
         { name: "Partos", href: "/partos-animales", icon: BriefcaseMedical },
+        { name: "Destetes", href: "/destetes", icon: Baby },
         { name: "Genética", href: "/genetica", icon: GitBranch },
       ],
     },
