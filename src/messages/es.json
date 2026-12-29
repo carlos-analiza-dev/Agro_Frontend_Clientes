@@ -14126,6 +14126,781 @@
       "integrationApi": "API de integración",
       "multipleUsers": "Múltiples usuarios por finca"
     }
+  },
+   "profile": {
+    "avatarAlt": "Foto de perfil",
+    "changePhoto": "Cambiar foto de perfil",
+    "joinedOn": "Miembro desde:",
+    "closeGallery": "Cerrar galería",
+    "galleryTitle": "Galería de imágenes",
+    "messages": {
+      "invalidImage": "El archivo seleccionado no es una imagen válida.",
+      "imageTooLarge": "La imagen no debe superar 1 MB.",
+      "profileUpdated": "Foto de perfil actualizada correctamente.",
+      "updateImageFailed": "No se pudo actualizar la foto de perfil.",
+      "imageDeleted": "Imagen eliminada correctamente.",
+      "deleteImageFailed": "No se pudo eliminar la imagen."
+    }
+  },
+  "potrerosPage": {
+    "title": "Gestión de potreros",
+    "description": "Administra tus áreas de pastoreo, animales y rotaciones.",
+    "tabs": {
+      "resumen": "Resumen",
+      "potreros": "Potreros",
+      "mapa": "Mapa",
+      "rotaciones": "Rotaciones",
+      "asignaciones": "Asignaciones"
+    },
+    "resumen": {
+      "recientesTitle": "Potreros recientes",
+      "recientesDescription": "Consulta rápida de tus últimos potreros registrados."
+    },
+    "listado": {
+      "title": "Listado de potreros",
+      "description": "Administra los espacios de pastoreo de tus fincas.",
+      "nuevoPotrero": "Registrar potrero",
+      "buscarPlaceholder": "Buscar potrero..."
+    },
+    "filtros": {
+      "fincaPlaceholder": "Filtrar por finca",
+      "estadoPlaceholder": "Filtrar por estado",
+      "todasFincas": "Todas las fincas",
+      "todosEstados": "Todos los estados",
+      "todosPotreros": "Todos los potreros"
+    },
+    "estados": {
+      "disponible": "Disponible",
+      "ocupado": "En ocupación",
+      "descanso": "En descanso",
+      "mantenimiento": "En mantenimiento"
+    },
+    "paginacion": {
+      "pagina": "Página {current} de {total}",
+      "registrados": "{count} potreros registrados"
+    },
+    "mapa": {
+      "title": "Mapa de potreros",
+      "description": "Visualiza las áreas delimitadas de tus fincas."
+    },
+    "rotaciones": {
+      "title": "Rotaciones de potreros",
+      "description": "Consulta las rotaciones de tus potreros",
+      "nuevaRotacion": "Asignar rotación"
+    },
+    "asignaciones": {
+      "title": "Asignación de animales",
+      "description": "Consulta los animales que ocupan cada potrero.",
+      "nuevaAsignacion": "Asignar animales",
+      "fincaSeleccionadaTitle": "Mostrando potreros de la finca seleccionada",
+      "todasFincasInfo": "Mostrando asignaciones de todas tus fincas.",
+      "filtrarPotrero": "Filtrar por potrero",
+      "potreroPlaceholder": "Selecciona un potrero"
+    },
+    "modals": {
+      "potrero": {
+        "editTitle": "Editar Potrero",
+        "addTitle": "Agregar Nuevo Potrero",
+        "editDescription": "Aquí podrás editar el potrero seleccionado",
+        "addDescription": "Aquí podrás ingresar un nuevo potrero para tus fincas."
+      },
+      "asignacion": {
+        "editTitle": "Editar Asignación",
+        "addTitle": "Agregar Nueva Asignación",
+        "editDescription": "Aquí podrás editar la asignación seleccionada",
+        "addDescription": "Aquí podrás ingresar una nueva asignación para tus potreros."
+      },
+      "rotacion": {
+        "editTitle": "Editar Rotación",
+        "addTitle": "Agregar Nueva Rotación",
+        "editDescription": "Aquí podrás editar la rotación seleccionada",
+        "addDescription": "Aquí podrás ingresar una nueva rotación para tus potreros."
+      },
+      "cambiarPotrero": {
+        "title": "Cambiar de potrero",
+        "description": "Registra el traslado del animal hacia otro potrero."
+      }
+    },
+    "toasts": {
+      "rotacionEstadoSuccess": "El estado de la rotación se actualizó con éxito.",
+      "rotacionEstadoError": "Ocurrió un error al momento de cambiar el estado de la rotación",
+      "potreroEstadoSuccess": "El estado del potrero se actualizó con éxito.",
+      "potreroEstadoError": "Error al cambiar el estado del potrero"
+    }
+  },
+  "tablePotreros": {
+    "headers": {
+      "potrero": "Potrero",
+      "finca": "Finca",
+      "area": "Área",
+      "especies": "Especies",
+      "animales": "Animales",
+      "estado": "Estado",
+      "acciones": "Acciones"
+    },
+    "sinPastura": "Sin pastura registrada",
+    "sinFinca": "Sin finca",
+    "sinEspecies": "Sin especies",
+    "unidadArea": "ha",
+    "abrirAcciones": "Abrir acciones",
+    "editarPotrero": "Editar potrero",
+    "empty": "No se encontraron potreros."
+  },
+  "proximasRotacionesCard": {
+    "locale": "es-HN",
+    "title": "Próximas rotaciones",
+    "description": "Planificación de movimientos de potreros.",
+    "potreroSinNombre": "Potrero sin nombre",
+    "animales": "{count} animales",
+    "inicio": "Inicio",
+    "finalizacion": "Finalización",
+    "diasDescanso": "{count} días de descanso",
+    "emptyTitle": "No hay próximas rotaciones",
+    "emptyDescription": "Las rotaciones programadas aparecerán aquí.",
+    "estados": {
+      "programada": "Programada",
+      "enCurso": "En curso",
+      "completada": "Completada",
+      "cancelada": "Cancelada"
+    }
+  },
+  "potrerosStatusCard": {
+    "title": "Estado de los potreros",
+    "description": "Distribución según su situación actual.",
+    "loading": "Cargando información de los potreros...",
+    "empty": "Todavía no tienes potreros registrados."
+  },
+  "potreroMapa": {
+    "buttons": {
+      "drawPerimeter": "Dibujar perímetro",
+      "addMarkers": "Agregar marcadores",
+      "undoPoint": "Deshacer punto",
+      "clearPerimeter": "Limpiar perímetro"
+    },
+    "hints": {
+      "polygon": "Haz clic sobre el mapa para agregar los vértices del potrero. Necesitas al menos 3 puntos.",
+      "markerNameRequired": "Escribe el nombre del marcador antes de hacer clic en el mapa."
+    },
+    "marker": {
+      "namePlaceholder": "Nombre del marcador",
+      "types": {
+        "GENERAL": "General",
+        "BEBEDERO": "Bebedero",
+        "COMEDERO": "Comedero",
+        "ENTRADA": "Entrada",
+        "SALIDA": "Salida",
+        "AGUA": "Fuente de agua",
+        "OTRO": "Otro"
+      }
+    },
+    "manual": {
+      "title": "Agregar vértice manualmente",
+      "description": "Ingresa las coordenadas geográficas del punto que deseas agregar al perímetro.",
+      "latitude": "Latitud",
+      "longitude": "Longitud",
+      "latitudePlaceholder": "Ej. 14.100000",
+      "longitudePlaceholder": "Ej. -87.216700",
+      "addPoint": "Agregar punto",
+      "hint": "También puedes seleccionar directamente la ubicación haciendo clic sobre el mapa."
+    },
+    "errors": {
+      "invalidCoords": "Ingresa coordenadas válidas. La latitud debe estar entre -90 y 90 y la longitud entre -180 y 180.",
+      "pointOccupied": "Este punto pertenece al área de otro potrero. Selecciona otra ubicación.",
+      "segmentOccupied": "El perímetro no puede atravesar ni tocar otro potrero.",
+      "polygonOverlap": "El área del nuevo potrero se superpone con otro potrero existente."
+    },
+    "layers": {
+      "satellite": "Satélite",
+      "streets": "Calles",
+      "labels": "Etiquetas"
+    },
+    "popup": {
+      "area": "Área",
+      "status": "Estado",
+      "pasture": "Pastura",
+      "pastureNotSpecified": "No especificada",
+      "farm": "Finca",
+      "referenceLocation": "Ubicación de referencia",
+      "vertex": "Vértice",
+      "latitude": "Latitud",
+      "longitude": "Longitud"
+    },
+    "stats": {
+      "vertices": "Vértices registrados",
+      "validPerimeter": "Perímetro válido",
+      "minPoints": "Agrega al menos 3 puntos",
+      "markers": "Marcadores registrados",
+      "referenceLocation": "Ubicación de referencia",
+      "defaultLocation": "Honduras"
+    },
+    "markersList": {
+      "title": "Marcadores del potrero",
+      "delete": "Eliminar"
+    }
+  },
+  "mapaPotreros": {
+    "layers": {
+      "satellite": "Satélite",
+      "streets": "Calles",
+      "labels": "Etiquetas"
+    },
+    "estados": {
+      "DISPONIBLE": "Disponible",
+      "OCUPADO": "En ocupación",
+      "DESCANSO": "En descanso",
+      "MANTENIMIENTO": "En mantenimiento"
+    },
+    "sinFinca": "Sin finca",
+    "markerGeneral": "General",
+    "sinGeometria": "{count} potrero(s) no tienen perímetro registrado y no se muestran en el mapa.",
+    "popup": {
+      "status": "Estado",
+      "area": "Área",
+      "pasture": "Pastura",
+      "pastureNotSpecified": "No especificada",
+      "capacity": "Capacidad",
+      "recommendedRest": "Descanso recomendado: {days} días",
+      "editPaddock": "Editar potrero"
+    }
+  },
+   "formPotreros": {
+    "general": {
+      "title": "Información general",
+      "description": "Datos principales del potrero.",
+      "nameLabel": "Nombre del potrero *",
+      "namePlaceholder": "Ej. Potrero Norte",
+      "farmLabel": "Finca *",
+      "farmPlaceholder": "Seleccionar finca",
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "Describe las características del potrero..."
+    },
+    "map": {
+      "title": "Delimitación geográfica del potrero",
+      "description": "Dibuja el perímetro del terreno y registra sus puntos de interés.",
+      "loading": "Cargando mapa..."
+    },
+    "land": {
+      "title": "Características del terreno",
+      "description": "Superficie, pastura y capacidad de carga.",
+      "areaLabel": "Área en hectáreas *",
+      "areaPlaceholder": "Ej. 12.50",
+      "pastureLabel": "Tipo de pastura",
+      "pasturePlaceholder": "Ej. Brachiaria Brizantha",
+      "capacityLabel": "Capacidad de carga",
+      "capacityPlaceholder": "Ej. 15",
+      "capacityUnitLabel": "Unidad de capacidad",
+      "capacityUnitPlaceholder": "Seleccionar unidad",
+      "restDaysLabel": "Días de descanso recomendados",
+      "restDaysPlaceholder": "Ej. 30",
+      "units": {
+        "UA": "Unidad Animal (UA)",
+        "ANIMALES": "Animales",
+        "UGM": "Unidad Ganadera Mayor (UGM)"
+      }
+    },
+    "status": {
+      "title": "Estado y observaciones",
+      "statusLabel": "Estado",
+      "statusPlaceholder": "Seleccionar estado",
+      "observationsLabel": "Observaciones",
+      "observationsPlaceholder": "Observaciones adicionales...",
+      "estados": {
+        "DISPONIBLE": "Disponible",
+        "OCUPADO": "En ocupación",
+        "DESCANSO": "En descanso",
+        "MANTENIMIENTO": "En mantenimiento"
+      }
+    },
+    "buttons": {
+      "saving": "Guardando...",
+      "update": "Actualizar potrero",
+      "register": "Registrar potrero",
+      "cancel": "Cancelar"
+    },
+    "validation": {
+      "nameRequired": "El nombre del potrero es obligatorio.",
+      "nameMaxLength": "Máximo 150 caracteres.",
+      "farmRequired": "Debes seleccionar una finca.",
+      "areaRequired": "El área es obligatoria.",
+      "areaMin": "El área debe ser mayor que cero.",
+      "capacityMin": "No puede ser negativa.",
+      "restDaysMin": "No puede ser negativo."
+    },
+    "toasts": {
+      "success": "Potrero ingresado con éxito",
+      "errorDefault": "Error al ingresar el potrero",
+      "errorGeneric": "Ocurrió un error, inténtalo de nuevo"
+    },
+    "errorSave": "No fue posible guardar el potrero. Verifica los datos e inténtalo nuevamente."
+  },
+  "cardsPotreros": {
+    "emptyTitle": "No se encontraron potreros",
+    "emptyDescription": "No hay potreros registrados para mostrar.",
+    "sinPastura": "Sin pastura registrada",
+    "editarPotrero": "Editar potrero",
+    "sinFinca": "Sin finca",
+    "area": "Área",
+    "unidadArea": "ha",
+    "animales": "Animales",
+    "especiesManejadas": "Especies manejadas",
+    "sinEspecies": "Sin especies registradas",
+    "estadoActual": "Estado actual",
+    "cambiarEstado": "Cambiar estado del potrero"
+  },
+   "selectorEstadoRotacion": {
+    "placeholder": "Cambiar estado",
+    "estados": {
+      "programada": "Programada",
+      "enCurso": "En curso",
+      "completada": "Completada",
+      "cancelada": "Cancelada"
+    }
+  },
+  "rotacionesResults": {
+    "locale": "es-HN",
+    "emptyTitle": "No hay rotaciones registradas",
+    "emptyDescription": "Cuando registres una rotación, aparecerá en este listado.",
+    "potreroSinNombre": "Potrero sin nombre",
+    "sinObservaciones": "Sin observaciones",
+    "inicio": "Inicio",
+    "finalizacion": "Finalización",
+    "animales": "{count} animales",
+    "diasDescanso": "{count} días de descanso",
+    "dias": "{count} días",
+    "cambiarEstado": "Cambiar estado de rotación",
+    "editarRotacion": "Editar rotación",
+    "estados": {
+      "programada": "Programada",
+      "enCurso": "En curso",
+      "completada": "Completada",
+      "cancelada": "Cancelada"
+    },
+    "headers": {
+      "potrero": "Potrero",
+      "fechaInicio": "Fecha de inicio",
+      "fechaFin": "Fecha de finalización",
+      "descanso": "Descanso",
+      "animales": "Animales",
+      "estado": "Estado",
+      "acciones": "Acciones"
+    },
+    "paginacion": {
+      "pagina": "Página {current} de {total}",
+      "registradas": "{count} rotaciones registradas"
+    }
+  },
+   "formPotrerosRotacion": {
+    "general": {
+      "title": "Información general",
+      "description": "Selecciona el potrero donde se realizará la rotación.",
+      "paddockLabel": "Potrero *",
+      "paddockPlaceholder": "Seleccionar potrero",
+      "loadingPaddocks": "Cargando potreros...",
+      "loadMore": "Ver más potreros",
+      "cannotChangePaddock": "El potrero no se puede cambiar desde esta edición."
+    },
+    "schedule": {
+      "title": "Programación de la rotación",
+      "description": "Define el período durante el cual los animales ocuparán el potrero.",
+      "startLabel": "Fecha de inicio *",
+      "endLabel": "Fecha de finalización *"
+    },
+    "livestock": {
+      "title": "Manejo ganadero",
+      "description": "Registra la cantidad de animales y el período de descanso.",
+      "animalCountLabel": "Cantidad de animales",
+      "animalCountPlaceholder": "Ej. 25",
+      "restDaysLabel": "Días de descanso",
+      "restDaysPlaceholder": "Ej. 30"
+    },
+    "status": {
+      "title": "Estado y observaciones",
+      "statusLabel": "Estado de la rotación",
+      "statusPlaceholder": "Seleccionar estado",
+      "observationsLabel": "Observaciones",
+      "observationsPlaceholder": "Describe las condiciones del pastoreo, manejo de animales u otras observaciones...",
+      "estados": {
+        "programada": "Programada",
+        "enCurso": "En curso",
+        "completada": "Completada",
+        "cancelada": "Cancelada"
+      }
+    },
+    "buttons": {
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "update": "Actualizar rotación",
+      "register": "Registrar rotación"
+    },
+    "validation": {
+      "paddockRequired": "Debes seleccionar un potrero.",
+      "startRequired": "La fecha de inicio es obligatoria.",
+      "endRequired": "La fecha de finalización es obligatoria.",
+      "startAfterEnd": "La fecha de inicio no puede ser posterior a la fecha de finalización.",
+      "endBeforeStart": "La fecha de finalización no puede ser anterior a la fecha de inicio.",
+      "animalCountMin": "La cantidad no puede ser negativa.",
+      "animalCountInteger": "La cantidad debe ser un número entero.",
+      "restDaysMin": "Los días de descanso no pueden ser negativos.",
+      "restDaysInteger": "Los días de descanso deben ser un número entero."
+    },
+    "toasts": {
+      "updateSuccess": "La rotación fue actualizada correctamente.",
+      "createSuccess": "La rotación fue registrada correctamente.",
+      "errorDefault": "Error al guardar la rotación.",
+      "errorGeneric": "Ocurrió un error, inténtalo de nuevo."
+    }
+  },
+  "resultsAsignacionesPotreros": {
+    "emptyTitle": "No hay animales asignados",
+    "emptyDescription": "No se encontraron asignaciones para el potrero seleccionado.",
+    "sinFecha": "Sin fecha",
+    "animalSinNombre": "Animal sin nombre",
+    "identificador": "Identificador",
+    "sinPotrero": "Sin potrero",
+    "activo": "Activo",
+    "finalizado": "Finalizado",
+    "fechaEntrada": "Fecha de entrada",
+    "fechaSalida": "Fecha de salida",
+    "cambiarPotrero": "Cambiar potrero",
+    "editar": "Editar",
+    "editarAsignacion": "Editar asignación",
+    "headers": {
+      "animal": "Animal",
+      "identificador": "Identificador",
+      "sexo": "Sexo",
+      "potrero": "Potrero",
+      "entrada": "Entrada",
+      "salida": "Salida",
+      "estado": "Estado",
+      "acciones": "Acciones"
+    },
+    "paginacion": {
+      "pagina": "Página {current} de {total}",
+      "registradas": "{count} asignaciones registradas"
+    }
+  },
+   "formPotrerosAsignacion": {
+    "assignmentInfo": {
+      "title": "Información de la asignación",
+      "description": "Selecciona la finca y el potrero donde estarán los animales.",
+      "farmLabel": "Finca",
+      "farmPlaceholder": "Seleccionar finca",
+      "farmEditNote": "La finca no se puede modificar al editar una asignación. El nuevo potrero debe pertenecer a esta finca.",
+      "paddockLabel": "Potrero",
+      "paddockPlaceholder": "Seleccionar potrero",
+      "selectFarmFirst": "Primero selecciona una finca",
+      "currentSuffix": " (actual)",
+      "noPaddocks": "No se encontraron potreros"
+    },
+    "animalSelection": {
+      "title": "Selección de animales",
+      "description": "Puedes seleccionar un animal individual o varios animales para asignarlos por lote.",
+      "editTitle": "Animal asignado",
+      "editDescription": "Estás editando la asignación de este animal.",
+      "selectFarmFirstTitle": "Selecciona una finca primero",
+      "selectFarmFirstDescription": "Aquí aparecerán los animales registrados en esa finca.",
+      "animalLabel": "Animal",
+      "animalNoName": "Animal sin nombre",
+      "animalIdPrefix": "ID:",
+      "editAnimalNote": "El animal no se puede cambiar. Solo puedes moverlo a otro potrero de su finca o modificar las fechas y observaciones.",
+      "searchPlaceholder": "Buscar por nombre o identificador...",
+      "selectedAnimals": "Animales seleccionados",
+      "selectedCount": "{count} animal(es)",
+      "selectVisible": "Seleccionar visibles",
+      "deselectVisible": "Deseleccionar visibles",
+      "selected": "Seleccionado",
+      "noAnimalsTitle": "No se encontraron animales",
+      "noAnimalsDescription": "Verifica que existan animales registrados en esta finca.",
+      "selectAtLeastOneHint": "Selecciona al menos un animal para continuar."
+    },
+    "occupation": {
+      "title": "Periodo de ocupación",
+      "description": "Registra las fechas de entrada y salida del potrero.",
+      "entryLabel": "Fecha de entrada",
+      "exitLabel": "Fecha de salida",
+      "exitHint": "Déjala vacía si los animales permanecen en el potrero."
+    },
+    "observations": {
+      "label": "Observaciones",
+      "placeholder": "Agrega información sobre esta asignación..."
+    },
+    "activeAssignment": {
+      "title": "Asignación activa",
+      "description": "Indica si esta asignación se encuentra vigente."
+    },
+    "buttons": {
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "update": "Actualizar asignación",
+      "register": "Registrar asignación"
+    },
+    "validation": {
+      "farmRequired": "Debes seleccionar una finca.",
+      "paddockRequired": "Debes seleccionar un potrero.",
+      "entryDateRequired": "La fecha de entrada es obligatoria.",
+      "paddockMustBelongToFarm": "El potrero debe pertenecer a la finca del animal.",
+      "selectAtLeastOneAnimal": "Debes seleccionar al menos un animal."
+    },
+    "toasts": {
+      "updateSuccess": "Asignación actualizada correctamente.",
+      "createSuccess": "Asignación registrada correctamente.",
+      "errorDefault": "Error al guardar la asignación.",
+      "errorGeneric": "Ocurrió un error. Inténtalo nuevamente."
+    }
+  },
+  "formCambiarPotrero": {
+    "animalNoName": "Animal sin nombre",
+    "sinPotrero": "Sin potrero",
+    "transferInfo": {
+      "title": "Información del traslado",
+      "description": "Selecciona el nuevo potrero al que trasladarás el animal.",
+      "animalLabel": "Animal",
+      "identifierLabel": "Identificador",
+      "currentPaddockLabel": "Potrero actual"
+    },
+    "destination": {
+      "label": "Nuevo potrero",
+      "placeholder": "Seleccionar nuevo potrero",
+      "loading": "Cargando potreros...",
+      "noOptions": "No hay otros potreros disponibles en esta finca.",
+      "hint": "Solo puedes trasladar el animal a otro potrero de la misma finca."
+    },
+    "transferDate": {
+      "title": "Fecha del traslado",
+      "label": "Fecha de movimiento"
+    },
+    "observations": {
+      "label": "Observaciones",
+      "placeholder": "Motivo del traslado, condición del pasto u otras observaciones..."
+    },
+    "infoNote": "Al confirmar, se finalizará la asignación actual y se registrará una nueva asignación para este animal en el potrero de destino. El historial anterior se conservará.",
+    "buttons": {
+      "cancel": "Cancelar",
+      "processing": "Procesando traslado...",
+      "confirm": "Confirmar traslado"
+    },
+    "validation": {
+      "destinationRequired": "Debes seleccionar el potrero de destino.",
+      "transferDateRequired": "La fecha del traslado es obligatoria.",
+      "farmNotFound": "No se pudo identificar la finca del animal.",
+      "invalidDestination": "Selecciona un potrero válido de la misma finca.",
+      "dateBeforeEntry": "La fecha del traslado no puede ser anterior a la fecha de entrada.",
+      "dateAfterExit": "La fecha del traslado no puede ser posterior a la fecha de salida."
+    },
+    "toasts": {
+      "success": "Animal trasladado correctamente.",
+      "errorDefault": "Error al cambiar el potrero.",
+      "errorGeneric": "Ocurrió un error. Inténtalo nuevamente."
+    }
+  },
+  "cambiarPotreroPage": {
+    "missingId": "No se proporcionó el identificador de la asignación.",
+    "notFound": "No se pudo encontrar la asignación solicitada.",
+    "title": "Cambiar Potrero",
+    "cardTitle": "Editando Potrero Asignado",
+    "cardDescription": "Completa los datos para editar la asignación del potrero."
+  },
+  "ingresarAsignacionPage": {
+    "title": "Ingresar Asignación",
+    "cardTitle": "Ingresar Nueva Asignación",
+    "cardDescription": "Completa los datos para ingresar la nueva asignación."
+  },
+  "crearPotreroPage": {
+    "title": "Ingresar Potrero",
+    "cardTitle": "Ingresar Nuevo Potrero",
+    "cardDescription": "Completa los datos para ingresar el nuevo potrero."
+  },
+  "ingresarRotacionPage": {
+    "title": "Ingresar Rotación",
+    "cardTitle": "Ingresar Nueva Rotación",
+    "cardDescription": "Completa los datos para ingresar la nueva rotación."
+  },
+  "editarAsignacionPage": {
+    "missingId": "No se proporcionó el identificador de la asignación.",
+    "notFound": "No se pudo encontrar la asignación solicitada.",
+    "title": "Editar Asignación",
+    "cardTitle": "Editando Asignación",
+    "cardDescription": "Completa los datos para editar la asignación."
+  },
+  "editarPotreroPage": {
+    "missingId": "No se proporcionó el identificador del potrero.",
+    "notFound": "No se pudo encontrar el potrero solicitado.",
+    "title": "Editar Potrero",
+    "cardTitle": "Editando Potrero",
+    "cardDescription": "Completa los datos para editar el potrero."
+  },
+   "editarRotacionPage": {
+    "missingId": "No se proporcionó el identificador de la rotación.",
+    "notFound": "No se pudo encontrar la rotación solicitada.",
+    "title": "Editar Rotación",
+    "cardTitle": "Editando Rotación",
+    "cardDescription": "Completa los datos para editar la rotación."
+  },
+  "destetesPage": {
+    "title": "Destete Animal",
+    "description": "Programa, registra y controla el destete de tus animales.",
+    "newButton": "Ingresar Destete",
+    "stats": {
+      "total": "Total de destetes",
+      "scheduled": "Programados",
+      "completed": "Realizados",
+      "cancelled": "Cancelados"
+    },
+    "searchPlaceholder": "Buscar por identificador o nombre del animal...",
+    "clear": "Limpiar",
+    "filters": {
+      "all": "Todos",
+      "scheduled": "Programados",
+      "completed": "Realizados",
+      "cancelled": "Cancelados"
+    },
+    "statusFilter": {
+      "title": "Estados de destete",
+      "description": "Selecciona un estado para filtrar los registros."
+    },
+    "list": {
+      "allTitle": "Todos los destetes",
+      "scheduledTitle": "Destetes programados",
+      "completedTitle": "Destetes realizados",
+      "cancelledTitle": "Destetes cancelados",
+      "description": "Consulta el seguimiento y estado de cada animal.",
+      "records": "{count} registros"
+    },
+    "empty": {
+      "title": "No hay destetes registrados",
+      "description": "No existen registros que coincidan con los filtros seleccionados."
+    },
+    "pagination": {
+      "page": "Página {current} de {totalPages}",
+      "records": "{count} registros"
+    },
+    "modals": {
+      "editTitle": "Editar Destete",
+      "addTitle": "Agregar Destete",
+      "editDescription": "Aquí podrás editar la fecha y datos de destete de tus animales",
+      "addDescription": "Aquí podrás ingresar la fecha y datos de destete de tus animales"
+    },
+    "toasts": {
+      "updateSuccess": "El destete se ha actualizado correctamente.",
+      "errorDefault": "Ocurrió un error al momento de ingresar la fecha y peso al destete",
+      "errorGeneric": "Ocurrió un error, contacta con soporte"
+    }
+  },
+  "resultsDestetes": {
+    "pending": "Pendiente",
+    "invalidDate": "Fecha inválida",
+    "noFarm": "Sin finca",
+    "noSpecies": "Sin especie",
+    "notAssigned": "No asignado",
+    "kg": "{weight} kg",
+    "ageMonths": "{count} meses",
+    "ageYearsMonths": "{years} año(s) y {months} meses",
+    "observations": "Observaciones",
+    "deceasedWarning": "Este animal aparece registrado como fallecido. No es posible marcar su destete.",
+    "completedMessage": "Destete realizado correctamente.",
+    "animal": {
+      "birth": "Nacimiento",
+      "farm": "Finca",
+      "weaningWeight": "Peso al destete"
+    },
+    "weaning": {
+      "scheduledDate": "Fecha programada",
+      "completedDate": "Fecha de realización",
+      "ageAtWeaning": "Edad al destete",
+      "weaningType": "Tipo de destete",
+      "responsible": "Responsable"
+    },
+    "management": {
+      "title": "Gestión del destete",
+      "description": "Consulta o modifica la programación registrada.",
+      "editButton": "Editar destete"
+    },
+    "pendingWeaning": {
+      "title": "Destete pendiente de realizar",
+      "description": "Registra la fecha y el peso obtenido.",
+      "button": "Marcar destete"
+    },
+    "modal": {
+      "title": "Registrar destete",
+      "description": "Ingresa la fecha en que se realizó el destete y el peso obtenido del animal {identifier}",
+      "dateLabel": "Fecha de realización",
+      "weightLabel": "Peso al destete (kg)",
+      "weightPlaceholder": "Ej. 85.50",
+      "weightHint": "Registra el peso del animal al momento del destete.",
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "confirm": "Confirmar destete"
+    }
+  },
+   "formAddDestete": {
+    "sections": {
+      "editSchedule": "Editar programación del destete",
+      "programSchedule": "Programación del destete",
+      "schedule": "Programación del destete",
+      "additionalDetails": "Detalles adicionales"
+    },
+    "animal": {
+      "label": "Animal",
+      "noName": "Sin nombre",
+      "identifierLabel": "Identificador",
+      "cannotChange": "El animal no se puede modificar durante la edición.",
+      "searchPlaceholder": "Buscar por nombre o identificador...",
+      "noMammals": "No se encontraron animales mamíferos."
+    },
+    "schedule": {
+      "scheduledDateLabel": "Fecha programada",
+      "weaningTypeLabel": "Tipo de destete",
+      "weaningTypePlaceholder": "Seleccionar tipo de destete"
+    },
+   "weaningTypes": {
+      "NATURAL": "Natural",
+      "ARTIFICIAL": "Artificial",
+      "GRADUAL": "Gradual"
+    },
+    "details": {
+      "responsibleLabel": "Responsable",
+      "responsiblePlaceholder": "Nombre del responsable del destete",
+      "observationsLabel": "Observaciones",
+      "observationsPlaceholder": "Agrega detalles o recomendaciones sobre el destete..."
+    },
+    "statusNote": {
+      "currentStatus": "Estado actual del destete",
+      "initial": "Estado inicial: Programado",
+      "hint": "Cuando se realice el destete podrás registrar la fecha efectiva y el peso del animal."
+    },
+    "errorBox": {
+      "title": "No se pudo programar el destete"
+    },
+    "buttons": {
+      "cancel": "Cancelar",
+      "updating": "Actualizando destete...",
+      "programming": "Programando destete...",
+      "saveChanges": "Guardar cambios",
+      "program": "Programar destete"
+    },
+    "validation": {
+      "animalRequired": "Debes seleccionar un animal",
+      "scheduledDateRequired": "La fecha programada es obligatoria",
+      "responsibleMaxLength": "El responsable no puede superar 150 caracteres",
+      "observationsMaxLength": "Las observaciones no pueden superar 500 caracteres"
+    },
+    "toasts": {
+      "createSuccess": "Destete programado correctamente",
+      "updateSuccess": "Destete actualizado correctamente"
+    },
+    "errors": {
+      "createDefault": "No se pudo programar el destete",
+      "createUnexpected": "Ocurrió un error inesperado al programar el destete.",
+      "updateDefault": "No se pudo actualizar el destete",
+      "updateUnexpected": "Ocurrió un error inesperado al actualizar el destete."
+    }
+  },
+  "desteteEditPage": {
+    "missingId": "No se proporcionó el identificador del destete.",
+    "notFound": "Ocurrió un error al momento de obtener el destete.",
+    "title": "Editando el Destete",
+    "cardTitle": "Editar Destete",
+    "cardDescription": "Aquí podrás editar la fecha del destete y datos del mismo."
   }
 }
 

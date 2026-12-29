@@ -27,6 +27,7 @@ import dynamic from "next/dynamic";
 import { Potrero } from "@/api/potreros/interfaces/obtener-potreros.interface";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
+import { useTranslations } from "next-intl";
 
 interface Props {
   fincas: Finca[] | undefined;
@@ -52,6 +53,7 @@ const FormPotreros = ({
   onClose,
   isEdit,
 }: Props) => {
+  const t = useTranslations("formPotreros");
   const queryClient = useQueryClient();
 
   const esEdicion = Boolean(potrero?.id);
@@ -158,7 +160,7 @@ const FormPotreros = ({
 
       reset();
       onSuccess?.();
-      toast.success("Potrero ingresado con exito");
+      toast.success(t("toasts.success"));
     },
     onError: (error) => {
       if (isAxiosError(error)) {
@@ -167,11 +169,11 @@ const FormPotreros = ({
           ? messages[0]
           : typeof messages === "string"
             ? messages
-            : "Error al ingresar el potrero";
+            : t("toasts.errorDefault");
 
         toast.error(errorMessage);
       } else {
-        toast.error("Ocurrio un error, intentalo de nuevo");
+        toast.error(t("toasts.errorGeneric"));
       }
     },
   });
@@ -184,23 +186,25 @@ const FormPotreros = ({
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <div className="space-y-4">
         <div>
-          <h3 className="font-semibold text-sm">Información general</h3>
+          <h3 className="font-semibold text-sm">{t("general.title")}</h3>
           <p className="text-xs text-muted-foreground">
-            Datos principales del potrero.
+            {t("general.description")}
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label className="text-sm font-medium">Nombre del potrero *</label>
+            <label className="text-sm font-medium">
+              {t("general.nameLabel")}
+            </label>
 
             <Input
-              placeholder="Ej. Potrero Norte"
+              placeholder={t("general.namePlaceholder")}
               {...register("nombre", {
-                required: "El nombre del potrero es obligatorio.",
+                required: t("validation.nameRequired"),
                 maxLength: {
                   value: 150,
-                  message: "Máximo 150 caracteres.",
+                  message: t("validation.nameMaxLength"),
                 },
               })}
             />
@@ -214,16 +218,18 @@ const FormPotreros = ({
 
           {!isEdit && (
             <div className="space-y-2">
-              <label className="text-sm font-medium">Finca *</label>
+              <label className="text-sm font-medium">
+                {t("general.farmLabel")}
+              </label>
 
               <Controller
                 name="fincaId"
                 control={control}
-                rules={{ required: "Debes seleccionar una finca." }}
+                rules={{ required: t("validation.farmRequired") }}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Seleccionar finca" />
+                      <SelectValue placeholder={t("general.farmPlaceholder")} />
                     </SelectTrigger>
 
                     <SelectContent>
@@ -247,10 +253,12 @@ const FormPotreros = ({
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Descripción</label>
+          <label className="text-sm font-medium">
+            {t("general.descriptionLabel")}
+          </label>
 
           <Textarea
-            placeholder="Describe las características del potrero..."
+            placeholder={t("general.descriptionPlaceholder")}
             {...register("descripcion")}
           />
         </div>
@@ -258,11 +266,9 @@ const FormPotreros = ({
 
       <div className="space-y-4 border-t pt-6">
         <div>
-          <h3 className="text-lg font-semibold">
-            Delimitación geográfica del potrero
-          </h3>
+          <h3 className="text-lg font-semibold">{t("map.title")}</h3>
           <p className="text-sm text-muted-foreground">
-            Dibuja el perímetro del terreno y registra sus puntos de interés.
+            {t("map.description")}
           </p>
         </div>
 
@@ -293,27 +299,27 @@ const FormPotreros = ({
 
       <div className="space-y-4">
         <div>
-          <h3 className="font-semibold text-sm">Características del terreno</h3>
+          <h3 className="font-semibold text-sm">{t("land.title")}</h3>
           <p className="text-xs text-muted-foreground">
-            Superficie, pastura y capacidad de carga.
+            {t("land.description")}
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label className="text-sm font-medium">Área en hectáreas *</label>
+            <label className="text-sm font-medium">{t("land.areaLabel")}</label>
 
             <Input
               type="number"
               step="0.01"
               min="0.01"
-              placeholder="Ej. 12.50"
+              placeholder={t("land.areaPlaceholder")}
               {...register("area_hectareas", {
-                required: "El área es obligatoria.",
+                required: t("validation.areaRequired"),
                 valueAsNumber: true,
                 min: {
                   value: 0.01,
-                  message: "El área debe ser mayor que cero.",
+                  message: t("validation.areaMin"),
                 },
               })}
             />
@@ -326,28 +332,32 @@ const FormPotreros = ({
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium">Tipo de pastura</label>
+            <label className="text-sm font-medium">
+              {t("land.pastureLabel")}
+            </label>
 
             <Input
-              placeholder="Ej. Brachiaria Brizantha"
+              placeholder={t("land.pasturePlaceholder")}
               {...register("tipo_pastura")}
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium">Capacidad de carga</label>
+            <label className="text-sm font-medium">
+              {t("land.capacityLabel")}
+            </label>
 
             <Input
               type="number"
               min="0"
               step="0.01"
-              placeholder="Ej. 15"
+              placeholder={t("land.capacityPlaceholder")}
               {...register("capacidad_carga", {
                 setValueAs: (value) =>
                   value === "" ? undefined : Number(value),
                 min: {
                   value: 0,
-                  message: "No puede ser negativa.",
+                  message: t("validation.capacityMin"),
                 },
               })}
             />
@@ -360,7 +370,9 @@ const FormPotreros = ({
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium">Unidad de capacidad</label>
+            <label className="text-sm font-medium">
+              {t("land.capacityUnitLabel")}
+            </label>
 
             <Controller
               name="unidad_capacidad"
@@ -368,15 +380,17 @@ const FormPotreros = ({
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Seleccionar unidad" />
+                    <SelectValue
+                      placeholder={t("land.capacityUnitPlaceholder")}
+                    />
                   </SelectTrigger>
 
                   <SelectContent>
-                    <SelectItem value="UA">Unidad Animal (UA)</SelectItem>
-                    <SelectItem value="ANIMALES">Animales</SelectItem>
-                    <SelectItem value="UGM">
-                      Unidad Ganadera Mayor (UGM)
+                    <SelectItem value="UA">{t("land.units.UA")}</SelectItem>
+                    <SelectItem value="ANIMALES">
+                      {t("land.units.ANIMALES")}
                     </SelectItem>
+                    <SelectItem value="UGM">{t("land.units.UGM")}</SelectItem>
                   </SelectContent>
                 </Select>
               )}
@@ -385,19 +399,19 @@ const FormPotreros = ({
 
           <div className="space-y-2">
             <label className="text-sm font-medium">
-              Días de descanso recomendados
+              {t("land.restDaysLabel")}
             </label>
 
             <Input
               type="number"
               min="0"
-              placeholder="Ej. 30"
+              placeholder={t("land.restDaysPlaceholder")}
               {...register("dias_descanso_recomendado", {
                 setValueAs: (value) =>
                   value === "" ? undefined : Number(value),
                 min: {
                   value: 0,
-                  message: "No puede ser negativo.",
+                  message: t("validation.restDaysMin"),
                 },
               })}
             />
@@ -413,12 +427,14 @@ const FormPotreros = ({
 
       <div className="space-y-4">
         <div>
-          <h3 className="font-semibold text-sm">Estado y observaciones</h3>
+          <h3 className="font-semibold text-sm">{t("status.title")}</h3>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label className="text-sm font-medium">Estado</label>
+            <label className="text-sm font-medium">
+              {t("status.statusLabel")}
+            </label>
 
             <Controller
               name="estado"
@@ -426,21 +442,21 @@ const FormPotreros = ({
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Seleccionar estado" />
+                    <SelectValue placeholder={t("status.statusPlaceholder")} />
                   </SelectTrigger>
 
                   <SelectContent>
                     <SelectItem value={EstadoPotrero.DISPONIBLE}>
-                      Disponible
+                      {t("status.estados.DISPONIBLE")}
                     </SelectItem>
                     <SelectItem value={EstadoPotrero.OCUPADO}>
-                      En ocupación
+                      {t("status.estados.OCUPADO")}
                     </SelectItem>
                     <SelectItem value={EstadoPotrero.DESCANSO}>
-                      En descanso
+                      {t("status.estados.DESCANSO")}
                     </SelectItem>
                     <SelectItem value={EstadoPotrero.MANTENIMIENTO}>
-                      En mantenimiento
+                      {t("status.estados.MANTENIMIENTO")}
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -449,10 +465,12 @@ const FormPotreros = ({
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium">Observaciones</label>
+            <label className="text-sm font-medium">
+              {t("status.observationsLabel")}
+            </label>
 
             <Input
-              placeholder="Observaciones adicionales..."
+              placeholder={t("status.observationsPlaceholder")}
               {...register("observaciones")}
             />
           </div>
@@ -472,10 +490,10 @@ const FormPotreros = ({
           )}
 
           {mutation.isPending
-            ? "Guardando..."
+            ? t("buttons.saving")
             : esEdicion
-              ? "Actualizar potrero"
-              : "Registrar potrero"}
+              ? t("buttons.update")
+              : t("buttons.register")}
         </Button>
         <Button
           type="button"
@@ -483,15 +501,12 @@ const FormPotreros = ({
           onClick={onClose}
           disabled={mutation.isPending}
         >
-          Cancelar
+          {t("buttons.cancel")}
         </Button>
       </div>
 
       {mutation.isError && (
-        <p className="text-sm text-destructive">
-          No fue posible guardar el potrero. Verifica los datos e inténtalo
-          nuevamente.
-        </p>
+        <p className="text-sm text-destructive">{t("errorSave")}</p>
       )}
     </form>
   );

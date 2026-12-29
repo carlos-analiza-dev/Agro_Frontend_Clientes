@@ -7,6 +7,7 @@ import {
   SelectValue,
 } from "../ui/select";
 import { EstadoRotacion } from "@/interfaces/enums/rotaciones-potreros/estados-rotacion-potreros.enum";
+import { useTranslations } from "next-intl";
 
 interface Props {
   rotacion: Rotacione;
@@ -17,6 +18,8 @@ interface Props {
 }
 
 export const SelectorEstadoRotacion = ({ rotacion, onChangeEstado }: Props) => {
+  const t = useTranslations("selectorEstadoRotacion");
+
   return (
     <Select
       value={rotacion.estado}
@@ -25,17 +28,25 @@ export const SelectorEstadoRotacion = ({ rotacion, onChangeEstado }: Props) => {
       }
     >
       <SelectTrigger className="h-8 w-[145px] text-xs">
-        <SelectValue placeholder="Cambiar estado" />
+        <SelectValue placeholder={t("placeholder")} />
       </SelectTrigger>
 
       <SelectContent>
-        <SelectItem value={EstadoRotacion.PROGRAMADA}>Programada</SelectItem>
+        <SelectItem value={EstadoRotacion.PROGRAMADA}>
+          {t("estados.programada")}
+        </SelectItem>
 
-        <SelectItem value={EstadoRotacion.EN_CURSO}>En curso</SelectItem>
+        <SelectItem value={EstadoRotacion.EN_CURSO}>
+          {t("estados.enCurso")}
+        </SelectItem>
 
-        <SelectItem value={EstadoRotacion.COMPLETADA}>Completada</SelectItem>
+        <SelectItem value={EstadoRotacion.COMPLETADA}>
+          {t("estados.completada")}
+        </SelectItem>
 
-        <SelectItem value={EstadoRotacion.CANCELADA}>Cancelada</SelectItem>
+        <SelectItem value={EstadoRotacion.CANCELADA}>
+          {t("estados.cancelada")}
+        </SelectItem>
       </SelectContent>
     </Select>
   );

@@ -40,6 +40,7 @@ import { useState } from "react";
 import { PotreroAsignacion } from "@/api/potreros-asignaciones/interface/response-asignacion-potreros.interfaces";
 import { editarAsignacionPotrero } from "@/api/potreros-asignaciones/accions/editar-asignacion";
 import { ingresarAsignacionPotrero } from "@/api/potreros-asignaciones/accions/ingresar-asignacion";
+import { useTranslations } from "next-intl";
 
 interface Props {
   propietarioId: string;
@@ -76,6 +77,7 @@ const FormPotrerosAsignacion = ({
   onSuccess,
   isEdit,
 }: Props) => {
+  const t = useTranslations("formPotrerosAsignacion");
   const queryClient = useQueryClient();
 
   const [busquedaAnimal, setBusquedaAnimal] = useState("");
@@ -283,9 +285,7 @@ const FormPotrerosAsignacion = ({
       });
 
       toast.success(
-        isEdit
-          ? "Asignación actualizada correctamente."
-          : "Asignación registrada correctamente.",
+        isEdit ? t("toasts.updateSuccess") : t("toasts.createSuccess"),
       );
 
       reset();
@@ -301,11 +301,11 @@ const FormPotrerosAsignacion = ({
           ? messages[0]
           : typeof messages === "string"
             ? messages
-            : "Error al guardar la asignación.";
+            : t("toasts.errorDefault");
 
         toast.error(errorMessage);
       } else {
-        toast.error("Ocurrió un error. Inténtalo nuevamente.");
+        toast.error(t("toasts.errorGeneric"));
       }
     },
   });
@@ -317,11 +317,11 @@ const FormPotrerosAsignacion = ({
       );
 
       if (!potreroValido) {
-        toast.error("El potrero debe pertenecer a la finca del animal.");
+        toast.error(t("validation.paddockMustBelongToFarm"));
         return;
       }
     } else if (data.animalesIds.length === 0) {
-      toast.error("Debes seleccionar al menos un animal.");
+      toast.error(t("validation.selectAtLeastOneAnimal"));
       return;
     }
     mutation.mutate(data);
@@ -341,10 +341,10 @@ const FormPotrerosAsignacion = ({
 
           <div>
             <h3 className="text-sm font-semibold">
-              Información de la asignación
+              {t("assignmentInfo.title")}
             </h3>
             <p className="text-xs text-muted-foreground">
-              Selecciona la finca y el potrero donde estarán los animales.
+              {t("assignmentInfo.description")}
             </p>
           </div>
         </div>
@@ -352,13 +352,14 @@ const FormPotrerosAsignacion = ({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <label className="text-sm font-medium">
-              Finca <span className="text-destructive">*</span>
+              {t("assignmentInfo.farmLabel")}{" "}
+              <span className="text-destructive">*</span>
             </label>
 
             <Controller
               name="fincaId"
               control={control}
-              rules={{ required: "Debes seleccionar una finca." }}
+              rules={{ required: t("validation.farmRequired") }}
               render={({ field }) => (
                 <Select
                   value={field.value}
@@ -366,7 +367,9 @@ const FormPotrerosAsignacion = ({
                   disabled={isEdit}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Seleccionar finca" />
+                    <SelectValue
+                      placeholder={t("assignmentInfo.farmPlaceholder")}
+                    />
                   </SelectTrigger>
 
                   <SelectContent>
@@ -382,21 +385,21 @@ const FormPotrerosAsignacion = ({
 
             {isEdit && (
               <p className="text-xs text-muted-foreground">
-                La finca no se puede modificar al editar una asignación. El
-                nuevo potrero debe pertenecer a esta finca.
+                {t("assignmentInfo.farmEditNote")}
               </p>
             )}
           </div>
 
           <div className="space-y-2">
             <label className="text-sm font-medium">
-              Potrero <span className="text-destructive">*</span>
+              {t("assignmentInfo.paddockLabel")}{" "}
+              <span className="text-destructive">*</span>
             </label>
 
             <Controller
               name="potreroId"
               control={control}
-              rules={{ required: "Debes seleccionar un potrero." }}
+              rules={{ required: t("validation.paddockRequired") }}
               render={({ field }) => (
                 <Select
                   key={`${fincaId}-${potrerosOpciones.length}`}
@@ -408,8 +411,8 @@ const FormPotrerosAsignacion = ({
                     <SelectValue
                       placeholder={
                         fincaId
-                          ? "Seleccionar potrero"
-                          : "Primero selecciona una finca"
+                          ? t("assignmentInfo.paddockPlaceholder")
+                          : t("assignmentInfo.selectFarmFirst")
                       }
                     />
                   </SelectTrigger>
@@ -420,12 +423,12 @@ const FormPotrerosAsignacion = ({
                         <SelectItem key={potrero.id} value={potrero.id}>
                           {potrero.nombre}
                           {potrero.id === asignacion?.potreroId
-                            ? " (actual)"
+                            ? t("assignmentInfo.currentSuffix")
                             : ""}
                         </SelectItem>
                       ))
                     ) : (
-                      <p>No se encontraron potreros</p>
+                      <p>{t("assignmentInfo.noPaddocks")}</p>
                     )}
                   </SelectContent>
                 </Select>
@@ -449,13 +452,15 @@ const FormPotrerosAsignacion = ({
 
           <div>
             <h3 className="text-sm font-semibold">
-              {isEdit ? "Animal asignado" : "Selección de animales"}
+              {isEdit
+                ? t("animalSelection.editTitle")
+                : t("animalSelection.title")}
             </h3>
 
             <p className="text-xs text-muted-foreground">
               {isEdit
-                ? "Estás editando la asignación de este animal."
-                : "Puedes seleccionar un animal individual o varios animales para asignarlos por lote."}
+                ? t("animalSelection.editDescription")
+                : t("animalSelection.description")}
             </p>
           </div>
         </div>
@@ -463,27 +468,32 @@ const FormPotrerosAsignacion = ({
         {!fincaId ? (
           <div className="rounded-lg border border-dashed p-6 text-center">
             <MapPin className="mx-auto mb-2 h-7 w-7 text-muted-foreground" />
-            <p className="text-sm font-medium">Selecciona una finca primero</p>
+            <p className="text-sm font-medium">
+              {t("animalSelection.selectFarmFirstTitle")}
+            </p>
             <p className="text-xs text-muted-foreground">
-              Aquí aparecerán los animales registrados en esa finca.
+              {t("animalSelection.selectFarmFirstDescription")}
             </p>
           </div>
         ) : isEdit ? (
           <div className="rounded-lg border bg-muted/30 p-4">
-            <p className="text-xs text-muted-foreground">Animal</p>
+            <p className="text-xs text-muted-foreground">
+              {t("animalSelection.animalLabel")}
+            </p>
 
             <p className="text-sm font-semibold">
-              {animalEdicion?.nombre_animal || "Animal sin nombre"}
+              {animalEdicion?.nombre_animal ||
+                t("animalSelection.animalNoName")}
             </p>
 
             <p className="text-xs text-muted-foreground">
-              ID: {animalEdicion?.identificador ?? "—"}
+              {t("animalSelection.animalIdPrefix")}{" "}
+              {animalEdicion?.identificador ?? "—"}
               {animalEdicion?.sexo ? ` · ${animalEdicion.sexo}` : ""}
             </p>
 
             <p className="mt-2 text-xs text-muted-foreground">
-              El animal no se puede cambiar. Solo puedes moverlo a otro potrero
-              de su finca o modificar las fechas y observaciones.
+              {t("animalSelection.editAnimalNote")}
             </p>
           </div>
         ) : (
@@ -494,16 +504,20 @@ const FormPotrerosAsignacion = ({
               <Input
                 value={busquedaAnimal}
                 onChange={(e) => setBusquedaAnimal(e.target.value)}
-                placeholder="Buscar por nombre o identificador..."
+                placeholder={t("animalSelection.searchPlaceholder")}
                 className="pl-9"
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/30 p-3">
               <div>
-                <p className="text-sm font-medium">Animales seleccionados</p>
+                <p className="text-sm font-medium">
+                  {t("animalSelection.selectedAnimals")}
+                </p>
                 <p className="text-xs text-muted-foreground">
-                  {animalesIds.length} animal(es)
+                  {t("animalSelection.selectedCount", {
+                    count: animalesIds.length,
+                  })}
                 </p>
               </div>
 
@@ -515,8 +529,8 @@ const FormPotrerosAsignacion = ({
                 disabled={animalesFiltrados.length === 0}
               >
                 {todosSeleccionados
-                  ? "Deseleccionar visibles"
-                  : "Seleccionar visibles"}
+                  ? t("animalSelection.deselectVisible")
+                  : t("animalSelection.selectVisible")}
               </Button>
             </div>
 
@@ -542,17 +556,19 @@ const FormPotrerosAsignacion = ({
 
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium">
-                            {animal.nombre_animal || "Animal sin nombre"}
+                            {animal.nombre_animal ||
+                              t("animalSelection.animalNoName")}
                           </p>
 
                           <p className="text-xs text-muted-foreground">
-                            ID: {animal.identificador} · {animal.sexo}
+                            {t("animalSelection.animalIdPrefix")}{" "}
+                            {animal.identificador} · {animal.sexo}
                           </p>
                         </div>
 
                         {seleccionado && (
                           <span className="text-xs font-medium text-teal-700">
-                            Seleccionado
+                            {t("animalSelection.selected")}
                           </span>
                         )}
                       </label>
@@ -563,10 +579,10 @@ const FormPotrerosAsignacion = ({
                 <div className="p-6 text-center">
                   <Users className="mx-auto mb-2 h-7 w-7 text-muted-foreground" />
                   <p className="text-sm font-medium">
-                    No se encontraron animales
+                    {t("animalSelection.noAnimalsTitle")}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Verifica que existan animales registrados en esta finca.
+                    {t("animalSelection.noAnimalsDescription")}
                   </p>
                 </div>
               )}
@@ -574,7 +590,7 @@ const FormPotrerosAsignacion = ({
 
             {animalesIds.length === 0 && (
               <p className="text-xs text-muted-foreground">
-                Selecciona al menos un animal para continuar.
+                {t("animalSelection.selectAtLeastOneHint")}
               </p>
             )}
           </div>
@@ -588,9 +604,9 @@ const FormPotrerosAsignacion = ({
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">Periodo de ocupación</h3>
+            <h3 className="text-sm font-semibold">{t("occupation.title")}</h3>
             <p className="text-xs text-muted-foreground">
-              Registra las fechas de entrada y salida del potrero.
+              {t("occupation.description")}
             </p>
           </div>
         </div>
@@ -598,13 +614,14 @@ const FormPotrerosAsignacion = ({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <label className="text-sm font-medium">
-              Fecha de entrada <span className="text-destructive">*</span>
+              {t("occupation.entryLabel")}{" "}
+              <span className="text-destructive">*</span>
             </label>
 
             <Input
               type="date"
               {...register("fecha_entrada", {
-                required: "La fecha de entrada es obligatoria.",
+                required: t("validation.entryDateRequired"),
               })}
             />
 
@@ -616,22 +633,24 @@ const FormPotrerosAsignacion = ({
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium">Fecha de salida</label>
+            <label className="text-sm font-medium">
+              {t("occupation.exitLabel")}
+            </label>
 
             <Input type="date" {...register("fecha_salida")} />
 
             <p className="text-xs text-muted-foreground">
-              Déjala vacía si los animales permanecen en el potrero.
+              {t("occupation.exitHint")}
             </p>
           </div>
         </div>
       </section>
 
       <section className="space-y-2 border-t pt-5">
-        <label className="text-sm font-medium">Observaciones</label>
+        <label className="text-sm font-medium">{t("observations.label")}</label>
 
         <Textarea
-          placeholder="Agrega información sobre esta asignación..."
+          placeholder={t("observations.placeholder")}
           rows={3}
           {...register("observaciones")}
         />
@@ -650,9 +669,9 @@ const FormPotrerosAsignacion = ({
         />
 
         <div>
-          <p className="text-sm font-medium">Asignación activa</p>
+          <p className="text-sm font-medium">{t("activeAssignment.title")}</p>
           <p className="text-xs text-muted-foreground">
-            Indica si esta asignación se encuentra vigente.
+            {t("activeAssignment.description")}
           </p>
         </div>
       </div>
@@ -665,7 +684,7 @@ const FormPotrerosAsignacion = ({
           disabled={mutation.isPending}
         >
           <X className="mr-2 h-4 w-4" />
-          Cancelar
+          {t("buttons.cancel")}
         </Button>
 
         <Button
@@ -680,10 +699,10 @@ const FormPotrerosAsignacion = ({
           )}
 
           {mutation.isPending
-            ? "Guardando..."
+            ? t("buttons.saving")
             : isEdit
-              ? "Actualizar asignación"
-              : "Registrar asignación"}
+              ? t("buttons.update")
+              : t("buttons.register")}
         </Button>
       </div>
     </form>

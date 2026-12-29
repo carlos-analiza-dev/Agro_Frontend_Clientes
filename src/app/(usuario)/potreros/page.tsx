@@ -62,6 +62,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { EstadoRotacion } from "@/interfaces/enums/rotaciones-potreros/estados-rotacion-potreros.enum";
 import { toast } from "react-toastify";
 import { editarPotrero } from "@/api/potreros/accions/editar-potrero";
+import { useTranslations } from "next-intl";
 
 const MapaPotreros = dynamic(
   () => import("@/components/potreros/MapaPotreros"),
@@ -74,6 +75,7 @@ const MapaPotreros = dynamic(
 );
 
 export default function PotrerosPage() {
+  const t = useTranslations("potrerosPage");
   const { cliente } = useAuthStore();
   const propietarioId = cliente?.id ?? "";
   const queryClient = useQueryClient();
@@ -233,11 +235,9 @@ export default function PotrerosPage() {
       await queryClient.invalidateQueries({
         queryKey: ["potreros-rotaciones"],
       });
-      toast.success("El estado de la rotacion se actualizo con exito.");
+      toast.success(t("toasts.rotacionEstadoSuccess"));
     } catch (error) {
-      toast.error(
-        "Ocurrio un error al momento de cambiar el estado de la rotacion",
-      );
+      toast.error(t("toasts.rotacionEstadoError"));
     }
   };
 
@@ -254,9 +254,9 @@ export default function PotrerosPage() {
       await queryClient.invalidateQueries({
         queryKey: ["estadisticas-potreros"],
       });
-      toast.success("El estado del potrero se actualizo con exito.");
+      toast.success(t("toasts.potreroEstadoSuccess"));
     } catch (error) {
-      toast.error("Error al cambiar el estado del potrero:");
+      toast.error(t("toasts.potreroEstadoError"));
     }
   };
 
@@ -265,19 +265,28 @@ export default function PotrerosPage() {
   );
 
   return (
-    <div className="container mx-auto p-4 md:p-6 space-y-6">
+    <div
+      id="potreros-container"
+      className="container mx-auto p-4 md:p-6 space-y-6"
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight">
-            Gestión de potreros
+        <div id="potreros-header" className="space-y-1">
+          <h1 id="potreros-title" className="text-2xl font-bold tracking-tight">
+            {t("title")}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Administra tus áreas de pastoreo, animales y rotaciones.
+          <p
+            id="potreros-description"
+            className="text-sm text-muted-foreground"
+          >
+            {t("description")}
           </p>
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div
+        id="potreros-estadisticas"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
         {estadosData?.estados.map((item) => {
           const estilo = estilosEstados[item.estado];
 
@@ -297,51 +306,62 @@ export default function PotrerosPage() {
       </div>
 
       <Tabs
+        id="potreros-tabs"
         value={tabActiva}
         onValueChange={setTabActiva}
         className="space-y-5"
       >
-        <div className="overflow-x-auto">
+        <div id="potreros-tabs-navigation" className="overflow-x-auto">
           <TabsList className="h-auto w-max justify-start">
-            <TabsTrigger value="resumen">
+            <TabsTrigger id="potreros-tab-resumen" value="resumen">
               <Activity className="mr-2 h-4 w-4" />
-              Resumen
+              {t("tabs.resumen")}
             </TabsTrigger>
 
-            <TabsTrigger value="potreros">
+            <TabsTrigger id="potreros-tab-listado" value="potreros">
               <Fence className="mr-2 h-4 w-4" />
-              Potreros
+              {t("tabs.potreros")}
             </TabsTrigger>
 
-            <TabsTrigger value="mapa">
+            <TabsTrigger id="potreros-tab-mapa" value="mapa">
               <Map className="mr-2 h-4 w-4" />
-              Mapa
+              {t("tabs.mapa")}
             </TabsTrigger>
 
-            <TabsTrigger value="rotaciones">
+            <TabsTrigger id="potreros-tab-rotaciones" value="rotaciones">
               <CalendarDays className="mr-2 h-4 w-4" />
-              Rotaciones
+              {t("tabs.rotaciones")}
             </TabsTrigger>
 
-            <TabsTrigger value="asignaciones">
+            <TabsTrigger id="potreros-tab-asignaciones" value="asignaciones">
               <Users className="mr-2 h-4 w-4" />
-              Asignaciones
+              {t("tabs.asignaciones")}
             </TabsTrigger>
           </TabsList>
         </div>
 
-        <TabsContent value="resumen" className="space-y-5">
+        <TabsContent
+          id="potreros-content-resumen"
+          value="resumen"
+          className="space-y-5"
+        >
           <div className="grid gap-5 lg:grid-cols-2">
-            <PotrerosStatusCard estados={estadosData} />
+            <div id="potreros-resumen-estados">
+              <PotrerosStatusCard estados={estadosData} />
+            </div>
 
-            <ProximasRotacionesPotrerosCard rotaciones={rotaciones?.data} />
+            <div id="potreros-resumen-rotaciones">
+              <ProximasRotacionesPotrerosCard rotaciones={rotaciones?.data} />
+            </div>
           </div>
 
-          <Card>
+          <Card id="potreros-recientes-card">
             <CardHeader>
-              <CardTitle className="text-base">Potreros recientes</CardTitle>
+              <CardTitle className="text-base">
+                {t("resumen.recientesTitle")}
+              </CardTitle>
               <CardDescription>
-                Consulta rápida de tus últimos potreros registrados.
+                {t("resumen.recientesDescription")}
               </CardDescription>
             </CardHeader>
 
@@ -366,31 +386,36 @@ export default function PotrerosPage() {
           </Card>
         </TabsContent>
 
-        <TabsContent value="potreros" className="space-y-4">
+        <TabsContent
+          id="potreros-content-listado"
+          value="potreros"
+          className="space-y-4"
+        >
           <Card>
             <CardHeader>
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <CardTitle>Listado de potreros</CardTitle>
-                  <CardDescription>
-                    Administra los espacios de pastoreo de tus fincas.
-                  </CardDescription>
+                  <CardTitle>{t("listado.title")}</CardTitle>
+                  <CardDescription>{t("listado.description")}</CardDescription>
                 </div>
 
-                <Button onClick={() => handleAddPotrero()}>
+                <Button
+                  id="potreros-nuevo-btn"
+                  onClick={() => handleAddPotrero()}
+                >
                   <Plus className="mr-2 h-4 w-4" />
-                  Registrar potrero
+                  {t("listado.nuevoPotrero")}
                 </Button>
               </div>
             </CardHeader>
 
             <CardContent className="space-y-4">
-              <div className="grid gap-3 md:grid-cols-3">
-                <div className="relative">
+              <div id="potreros-filtros" className="grid gap-3 md:grid-cols-3">
+                <div id="potreros-busqueda" className="relative">
                   <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
 
                   <Input
-                    placeholder="Buscar potrero..."
+                    placeholder={t("listado.buscarPlaceholder")}
                     className="pl-9"
                     value={busqueda}
                     onChange={(e) => handleBusquedaChange(e.target.value)}
@@ -398,12 +423,14 @@ export default function PotrerosPage() {
                 </div>
 
                 <Select value={finca} onValueChange={handleFincaChange}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Filtrar por finca" />
+                  <SelectTrigger id="potreros-filtro-finca">
+                    <SelectValue placeholder={t("filtros.fincaPlaceholder")} />
                   </SelectTrigger>
 
                   <SelectContent>
-                    <SelectItem value="todas">Todas las fincas</SelectItem>
+                    <SelectItem value="todas">
+                      {t("filtros.todasFincas")}
+                    </SelectItem>
 
                     {fincas?.data.fincas.map((item) => (
                       <SelectItem key={item.id} value={item.id}>
@@ -415,23 +442,34 @@ export default function PotrerosPage() {
 
                 <Select value={estado} onValueChange={handleEstadoChange}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Filtrar por estado" />
+                    <SelectValue placeholder={t("filtros.estadoPlaceholder")} />
                   </SelectTrigger>
 
                   <SelectContent>
-                    <SelectItem value="todos">Todos los estados</SelectItem>
-                    <SelectItem value="DISPONIBLE">Disponible</SelectItem>
-                    <SelectItem value="OCUPADO">En ocupación</SelectItem>
-                    <SelectItem value="DESCANSO">En descanso</SelectItem>
+                    <SelectItem value="todos">
+                      {t("filtros.todosEstados")}
+                    </SelectItem>
+                    <SelectItem value="DISPONIBLE">
+                      {t("estados.disponible")}
+                    </SelectItem>
+                    <SelectItem value="OCUPADO">
+                      {t("estados.ocupado")}
+                    </SelectItem>
+                    <SelectItem value="DESCANSO">
+                      {t("estados.descanso")}
+                    </SelectItem>
                     <SelectItem value="MANTENIMIENTO">
-                      En mantenimiento
+                      {t("estados.mantenimiento")}
                     </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-4">
-                <div className="overflow-x-auto rounded-md border">
+                <div
+                  id="potreros-tabla-container"
+                  className="overflow-x-auto rounded-md border"
+                >
                   <TablePotreros
                     potreros={potrerosFiltrados}
                     handleEditPotrero={handleEditPotrero}
@@ -443,10 +481,14 @@ export default function PotrerosPage() {
                 {potrerosFiltrados.length > 0 && (
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm text-muted-foreground">
-                      Página {potrerosMapaData?.offset ?? 1} de{" "}
-                      {potrerosMapaData?.totalPages ?? 1}
+                      {t("paginacion.pagina", {
+                        current: potrerosMapaData?.offset ?? 1,
+                        total: potrerosMapaData?.totalPages ?? 1,
+                      })}
                       {" · "}
-                      {potrerosMapaData?.total ?? 0} potreros registrados
+                      {t("paginacion.registrados", {
+                        count: potrerosMapaData?.total ?? 0,
+                      })}
                     </p>
 
                     <Paginacion
@@ -461,23 +503,23 @@ export default function PotrerosPage() {
           </Card>
         </TabsContent>
 
-        <TabsContent value="mapa">
+        <TabsContent id="potreros-content-mapa" value="mapa">
           <Card>
             <CardHeader>
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <CardTitle>Mapa de potreros</CardTitle>
-                  <CardDescription>
-                    Visualiza las áreas delimitadas de tus fincas.
-                  </CardDescription>
+                  <CardTitle>{t("mapa.title")}</CardTitle>
+                  <CardDescription>{t("mapa.description")}</CardDescription>
                 </div>
 
                 <Select value={finca} onValueChange={handleFincaChange}>
                   <SelectTrigger className="w-full lg:w-64">
-                    <SelectValue placeholder="Filtrar por finca" />
+                    <SelectValue placeholder={t("filtros.fincaPlaceholder")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="todas">Todas las fincas</SelectItem>
+                    <SelectItem value="todas">
+                      {t("filtros.todasFincas")}
+                    </SelectItem>
                     {fincas?.data.fincas.map((item) => (
                       <SelectItem key={item.id} value={item.id}>
                         {item.nombre_finca}
@@ -489,61 +531,75 @@ export default function PotrerosPage() {
             </CardHeader>
 
             <CardContent>
-              <MapaPotreros
-                potreros={potrerosMapa}
-                potreroSeleccionadoId={potreroMapaId}
-                onSeleccionarPotrero={(p) => setPotreroMapaId(p.id)}
-                onEditarPotrero={handleEditPotrero}
-              />
+              <div id="potreros-mapa-container">
+                <MapaPotreros
+                  potreros={potrerosMapa}
+                  potreroSeleccionadoId={potreroMapaId}
+                  onSeleccionarPotrero={(p) => setPotreroMapaId(p.id)}
+                  onEditarPotrero={handleEditPotrero}
+                />
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="rotaciones" className="space-y-4">
+        <TabsContent
+          id="potreros-content-rotaciones"
+          value="rotaciones"
+          className="space-y-4"
+        >
           <Card>
             <CardHeader>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <CardTitle>Rotaciones de potreros</CardTitle>
+                  <CardTitle>{t("rotaciones.title")}</CardTitle>
                   <CardDescription>
-                    Consulta las rotaciones de tus potreros
+                    {t("rotaciones.description")}
                   </CardDescription>
                 </div>
 
-                <Button onClick={() => handleAddRotacion()}>
+                <Button
+                  id="potreros-nueva-rotacion-btn"
+                  onClick={() => handleAddRotacion()}
+                >
                   <Plus className="mr-2 h-4 w-4" />
-                  Asignar rotacion
+                  {t("rotaciones.nuevaRotacion")}
                 </Button>
               </div>
             </CardHeader>
 
             <CardContent className="space-y-5">
-              <RotacionesResults
-                rotaciones={rotaciones}
-                isMobile={isMobile}
-                currentPage={rotacionesOffset}
-                onPageChange={setRotacionesOffset}
-                handelEditRotaciones={handelEditRotaciones}
-                onChangeEstado={handleChangeEstadoRotacion}
-              />
+              <div id="potreros-rotaciones-resultados">
+                <RotacionesResults
+                  rotaciones={rotaciones}
+                  isMobile={isMobile}
+                  currentPage={rotacionesOffset}
+                  onPageChange={setRotacionesOffset}
+                  handelEditRotaciones={handelEditRotaciones}
+                  onChangeEstado={handleChangeEstadoRotacion}
+                />
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="asignaciones">
+        <TabsContent id="potreros-content-asignaciones" value="asignaciones">
           <Card>
             <CardHeader>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <CardTitle>Asignación de animales</CardTitle>
+                  <CardTitle>{t("asignaciones.title")}</CardTitle>
                   <CardDescription>
-                    Consulta los animales que ocupan cada potrero.
+                    {t("asignaciones.description")}
                   </CardDescription>
                 </div>
 
-                <Button onClick={() => handleAddAsignacion()}>
+                <Button
+                  id="potreros-nueva-asignacion-btn"
+                  onClick={() => handleAddAsignacion()}
+                >
                   <Plus className="mr-2 h-4 w-4" />
-                  Asignar animales
+                  {t("asignaciones.nuevaAsignacion")}
                 </Button>
               </div>
             </CardHeader>
@@ -555,7 +611,7 @@ export default function PotrerosPage() {
 
                   <div>
                     <p className="text-sm font-semibold text-teal-900">
-                      Mostrando potreros de la finca seleccionada
+                      {t("asignaciones.fincaSeleccionadaTitle")}
                     </p>
 
                     <p className="text-sm text-teal-800">
@@ -568,26 +624,33 @@ export default function PotrerosPage() {
               {finca === "todas" && (
                 <div className="rounded-lg border bg-muted/30 p-3">
                   <p className="text-sm text-muted-foreground">
-                    Mostrando asignaciones de todas tus fincas.
+                    {t("asignaciones.todasFincasInfo")}
                   </p>
                 </div>
               )}
 
-              <div className="flex flex-col gap-2 sm:max-w-sm">
+              <div
+                id="potreros-asignaciones-filtro"
+                className="flex flex-col gap-2 sm:max-w-sm"
+              >
                 <label className="text-sm font-medium">
-                  Filtrar por potrero
+                  {t("asignaciones.filtrarPotrero")}
                 </label>
 
                 <Select
                   value={potreroSeleccionado}
                   onValueChange={handlePotreroAsignacionesChange}
                 >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Selecciona un potrero" />
+                  <SelectTrigger id="potreros-asignaciones-select">
+                    <SelectValue
+                      placeholder={t("asignaciones.potreroPlaceholder")}
+                    />
                   </SelectTrigger>
 
                   <SelectContent>
-                    <SelectItem value="todos">Todos los potreros</SelectItem>
+                    <SelectItem value="todos">
+                      {t("filtros.todosPotreros")}
+                    </SelectItem>
 
                     {potrerosParaAsignaciones.map((potrero) => (
                       <SelectItem key={potrero.id} value={potrero.id}>
@@ -598,26 +661,31 @@ export default function PotrerosPage() {
                 </Select>
               </div>
 
-              <ResultsAsignacionesPotreros
-                asignaciones={asignaciones}
-                isMobile={isMobile}
-                currentPage={asignacionesOffset}
-                onPageChange={setAsignacionesOffset}
-                handelEditAsignacion={handelEditAsignacion}
-                handelCambiarPotrero={handelCambiarPotrero}
-              />
+              <div id="potreros-asignaciones-resultados">
+                <ResultsAsignacionesPotreros
+                  asignaciones={asignaciones}
+                  isMobile={isMobile}
+                  currentPage={asignacionesOffset}
+                  onPageChange={setAsignacionesOffset}
+                  handelEditAsignacion={handelEditAsignacion}
+                  handelCambiarPotrero={handelCambiarPotrero}
+                />
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
       </Tabs>
+
       <Modal
         open={openModalPotero}
         onOpenChange={setOpenModalPotero}
-        title={isEdit ? "Editar Potrero" : "Agregar Nuevo Potrero"}
+        title={
+          isEdit ? t("modals.potrero.editTitle") : t("modals.potrero.addTitle")
+        }
         description={
           isEdit
-            ? "Aqui podras editar el potrero seleccionado"
-            : "Aqui podras ingresar un nuevo potrero para tus fincas."
+            ? t("modals.potrero.editDescription")
+            : t("modals.potrero.addDescription")
         }
         size="2xl"
         height="auto"
@@ -640,12 +708,14 @@ export default function PotrerosPage() {
         open={openModalAsignacion}
         onOpenChange={setOpenModalAsignacion}
         title={
-          isEditAsignacion ? "Editar Asignacion" : "Agregar Nueva Asignacion"
+          isEditAsignacion
+            ? t("modals.asignacion.editTitle")
+            : t("modals.asignacion.addTitle")
         }
         description={
           isEditAsignacion
-            ? "Aqui podras editar la asignacion seleccionado"
-            : "Aqui podras ingresar una nueva asignacion para tus potreros."
+            ? t("modals.asignacion.editDescription")
+            : t("modals.asignacion.addDescription")
         }
         size="2xl"
         height="auto"
@@ -667,11 +737,15 @@ export default function PotrerosPage() {
       <Modal
         open={isOpenRotacion}
         onOpenChange={setIsOpenRotacion}
-        title={isEditRotacion ? "Editar Rotacion" : "Agregar Nueva Rotacion"}
+        title={
+          isEditRotacion
+            ? t("modals.rotacion.editTitle")
+            : t("modals.rotacion.addTitle")
+        }
         description={
           isEditRotacion
-            ? "Aqui podras editar la rotacion seleccionado"
-            : "Aqui podras ingresar una nueva rotacion para tus potreros."
+            ? t("modals.rotacion.editDescription")
+            : t("modals.rotacion.addDescription")
         }
         size="2xl"
         height="auto"
@@ -698,8 +772,8 @@ export default function PotrerosPage() {
             setSelectAsignacion(undefined);
           }
         }}
-        title="Cambiar de potrero"
-        description="Registra el traslado del animal hacia otro potrero."
+        title={t("modals.cambiarPotrero.title")}
+        description={t("modals.cambiarPotrero.description")}
         size="2xl"
         height="auto"
         showCloseButton={false}

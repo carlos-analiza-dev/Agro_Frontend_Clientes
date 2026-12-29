@@ -45,6 +45,7 @@ export const TOUR_PAGES_EMPLOYES_ORDER = [
 export const TOUR_PAGES_CLIENTES_ORDER = [
   "/panel",
   "/fincas",
+  "/potreros",
   "/cultivos",
   "/produccion",
   "/trabajadores",
@@ -78,5 +79,6 @@ export const TOUR_PAGES_CLIENTES_ORDER = [
   "/celos",
   "/servicios-reproductivos",
   "/partos-animales",
+  "/destetes",
   "/perfil",
 ];

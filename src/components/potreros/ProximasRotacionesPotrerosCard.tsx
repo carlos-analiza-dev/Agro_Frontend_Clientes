@@ -9,43 +9,47 @@ import {
 import { Badge } from "../ui/badge";
 import { CalendarDays, Fence, PawPrint, Clock } from "lucide-react";
 import { EstadoRotacion } from "@/interfaces/enums/rotaciones-potreros/estados-rotacion-potreros.enum";
+import { useTranslations } from "next-intl";
 
 interface Props {
   rotaciones: Rotacione[] | undefined;
 }
 
-const formatoFecha = (fecha: string) => {
-  if (!fecha) return "—";
-
-  const [year, month, day] = fecha.slice(0, 10).split("-");
-
-  return new Intl.DateTimeFormat("es-HN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(Number(year), Number(month) - 1, Number(day)));
-};
-
-const estadosRotacion: Record<string, { label: string; className: string }> = {
-  PROGRAMADA: {
-    label: "Programada",
-    className: "bg-blue-50 text-blue-700 border-blue-200",
-  },
-  EN_CURSO: {
-    label: "En curso",
-    className: "bg-teal-50 text-teal-700 border-teal-200",
-  },
-  COMPLETADA: {
-    label: "Completada",
-    className: "bg-green-50 text-green-700 border-green-200",
-  },
-  CANCELADA: {
-    label: "Cancelada",
-    className: "bg-red-50 text-red-700 border-red-200",
-  },
-};
-
 const ProximasRotacionesPotrerosCard = ({ rotaciones }: Props) => {
+  const t = useTranslations("proximasRotacionesCard");
+
+  const formatoFecha = (fecha: string) => {
+    if (!fecha) return "—";
+
+    const [year, month, day] = fecha.slice(0, 10).split("-");
+
+    return new Intl.DateTimeFormat(t("locale"), {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }).format(new Date(Number(year), Number(month) - 1, Number(day)));
+  };
+
+  const estadosRotacion: Record<string, { label: string; className: string }> =
+    {
+      PROGRAMADA: {
+        label: t("estados.programada"),
+        className: "bg-blue-50 text-blue-700 border-blue-200",
+      },
+      EN_CURSO: {
+        label: t("estados.enCurso"),
+        className: "bg-teal-50 text-teal-700 border-teal-200",
+      },
+      COMPLETADA: {
+        label: t("estados.completada"),
+        className: "bg-green-50 text-green-700 border-green-200",
+      },
+      CANCELADA: {
+        label: t("estados.cancelada"),
+        className: "bg-red-50 text-red-700 border-red-200",
+      },
+    };
+
   const hoy = new Date();
   hoy.setHours(0, 0, 0, 0);
 
@@ -67,10 +71,8 @@ const ProximasRotacionesPotrerosCard = ({ rotaciones }: Props) => {
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <div>
-            <CardTitle className="text-base">Próximas rotaciones</CardTitle>
-            <CardDescription>
-              Planificación de movimientos de potreros.
-            </CardDescription>
+            <CardTitle className="text-base">{t("title")}</CardTitle>
+            <CardDescription>{t("description")}</CardDescription>
           </div>
 
           <Badge variant="secondary">{proximasRotaciones.length}</Badge>
@@ -98,10 +100,10 @@ const ProximasRotacionesPotrerosCard = ({ rotaciones }: Props) => {
 
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">
-                        {rotacion.potrero?.nombre ?? "Potrero sin nombre"}
+                        {rotacion.potrero?.nombre ?? t("potreroSinNombre")}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {rotacion.cantidad_animales} animales
+                        {t("animales", { count: rotacion.cantidad_animales })}
                       </p>
                     </div>
                   </div>
@@ -113,7 +115,9 @@ const ProximasRotacionesPotrerosCard = ({ rotaciones }: Props) => {
                   <div className="flex items-center gap-2">
                     <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
                     <div>
-                      <p className="text-xs text-muted-foreground">Inicio</p>
+                      <p className="text-xs text-muted-foreground">
+                        {t("inicio")}
+                      </p>
                       <p className="text-xs font-medium">
                         {formatoFecha(rotacion.fecha_inicio)}
                       </p>
@@ -124,7 +128,7 @@ const ProximasRotacionesPotrerosCard = ({ rotaciones }: Props) => {
                     <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
                     <div>
                       <p className="text-xs text-muted-foreground">
-                        Finalización
+                        {t("finalizacion")}
                       </p>
                       <p className="text-xs font-medium">
                         {formatoFecha(rotacion.fecha_fin)}
@@ -136,12 +140,12 @@ const ProximasRotacionesPotrerosCard = ({ rotaciones }: Props) => {
                 <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5" />
-                    {rotacion.dias_descanso} días de descanso
+                    {t("diasDescanso", { count: rotacion.dias_descanso })}
                   </span>
 
                   <span className="flex items-center gap-1">
                     <PawPrint className="h-3.5 w-3.5" />
-                    {rotacion.cantidad_animales} animales
+                    {t("animales", { count: rotacion.cantidad_animales })}
                   </span>
                 </div>
               </div>
@@ -150,9 +154,9 @@ const ProximasRotacionesPotrerosCard = ({ rotaciones }: Props) => {
         ) : (
           <div className="py-8 text-center">
             <CalendarDays className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
-            <p className="text-sm font-medium">No hay próximas rotaciones</p>
+            <p className="text-sm font-medium">{t("emptyTitle")}</p>
             <p className="text-xs text-muted-foreground">
-              Las rotaciones programadas aparecerán aquí.
+              {t("emptyDescription")}
             </p>
           </div>
         )}

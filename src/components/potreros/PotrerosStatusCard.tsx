@@ -10,6 +10,7 @@ import {
 import { ResponseEstadisticasEstadosPotreros } from "@/api/potreros/interfaces/response-estados-potreros.interface";
 import { EstadoPotrero } from "@/interfaces/enums/potreros/estado-potrero.enum";
 import { Progress } from "../ui/progress";
+import { useTranslations } from "next-intl";
 
 interface Props {
   estados: ResponseEstadisticasEstadosPotreros | undefined;
@@ -23,13 +24,13 @@ const coloresEstados: Record<EstadoPotrero, string> = {
 };
 
 const PotrerosStatusCard = ({ estados }: Props) => {
+  const t = useTranslations("potrerosStatusCard");
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Estado de los potreros</CardTitle>
-        <CardDescription>
-          Distribución según su situación actual.
-        </CardDescription>
+        <CardTitle className="text-base">{t("title")}</CardTitle>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-5">
@@ -55,15 +56,11 @@ const PotrerosStatusCard = ({ estados }: Props) => {
         ))}
 
         {!estados && (
-          <p className="text-sm text-muted-foreground">
-            Cargando información de los potreros...
-          </p>
+          <p className="text-sm text-muted-foreground">{t("loading")}</p>
         )}
 
         {estados?.total === 0 && (
-          <p className="text-sm text-muted-foreground">
-            Todavía no tienes potreros registrados.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("empty")}</p>
         )}
       </CardContent>
     </Card>

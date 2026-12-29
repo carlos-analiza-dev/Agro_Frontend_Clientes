@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { editarAsignacionPotrero } from "@/api/potreros-asignaciones/accions/editar-asignacion";
+import { useTranslations } from "next-intl";
 
 interface Props {
   asignacion: PotreroAsignacion;
@@ -53,6 +54,7 @@ const obtenerFechaActual = () => {
 };
 
 const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
+  const t = useTranslations("formCambiarPotrero");
   const queryClient = useQueryClient();
 
   const fincaId = asignacion.potrero?.fincaId ?? "";
@@ -115,7 +117,7 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
         queryKey: ["potreros-rotaciones"],
       });
 
-      toast.success("Animal trasladado correctamente.");
+      toast.success(t("toasts.success"));
 
       reset();
       onSuccess();
@@ -130,18 +132,18 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
           ? messages[0]
           : typeof messages === "string"
             ? messages
-            : "Error al cambiar el potrero.";
+            : t("toasts.errorDefault");
 
         toast.error(errorMessage);
       } else {
-        toast.error("Ocurrió un error. Inténtalo nuevamente.");
+        toast.error(t("toasts.errorGeneric"));
       }
     },
   });
 
   const onSubmit = (data: FormValues) => {
     if (!fincaId) {
-      toast.error("No se pudo identificar la finca del animal.");
+      toast.error(t("validation.farmNotFound"));
       return;
     }
 
@@ -150,14 +152,12 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
     );
 
     if (!destinoValido) {
-      toast.error("Selecciona un potrero válido de la misma finca.");
+      toast.error(t("validation.invalidDestination"));
       return;
     }
 
     if (data.fecha_traslado < asignacion.fecha_entrada.slice(0, 10)) {
-      toast.error(
-        "La fecha del traslado no puede ser anterior a la fecha de entrada.",
-      );
+      toast.error(t("validation.dateBeforeEntry"));
       return;
     }
 
@@ -165,9 +165,7 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
       asignacion.fecha_salida &&
       data.fecha_traslado > asignacion.fecha_salida.slice(0, 10)
     ) {
-      toast.error(
-        "La fecha del traslado no puede ser posterior a la fecha de salida.",
-      );
+      toast.error(t("validation.dateAfterExit"));
       return;
     }
 
@@ -175,7 +173,7 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
   };
 
   const nombreAnimal =
-    asignacion.animal?.nombre_animal?.trim() || "Animal sin nombre";
+    asignacion.animal?.nombre_animal?.trim() || t("animalNoName");
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -186,29 +184,34 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">Información del traslado</h3>
+            <h3 className="text-sm font-semibold">{t("transferInfo.title")}</h3>
             <p className="text-xs text-muted-foreground">
-              Selecciona el nuevo potrero al que trasladarás el animal.
+              {t("transferInfo.description")}
             </p>
           </div>
         </div>
 
         <div className="rounded-lg border bg-muted/30 p-4 space-y-2">
           <div>
-            <p className="text-xs text-muted-foreground">Animal</p>
+            <p className="text-xs text-muted-foreground">
+              {t("transferInfo.animalLabel")}
+            </p>
             <p className="font-semibold">{nombreAnimal}</p>
             <p className="text-xs text-muted-foreground">
-              Identificador: {asignacion.animal?.identificador ?? "N/A"}
+              {t("transferInfo.identifierLabel")}:{" "}
+              {asignacion.animal?.identificador ?? "N/A"}
               {asignacion.animal?.sexo ? ` · ${asignacion.animal.sexo}` : ""}
             </p>
           </div>
 
           <div className="border-t pt-2">
-            <p className="text-xs text-muted-foreground">Potrero actual</p>
+            <p className="text-xs text-muted-foreground">
+              {t("transferInfo.currentPaddockLabel")}
+            </p>
             <div className="flex items-center gap-2">
               <Fence className="h-4 w-4 text-muted-foreground" />
               <p className="text-sm font-medium">
-                {asignacion.potrero?.nombre ?? "Sin potrero"}
+                {asignacion.potrero?.nombre ?? t("sinPotrero")}
               </p>
             </div>
           </div>
@@ -217,13 +220,13 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
 
       <section className="space-y-2 border-t pt-5">
         <label className="text-sm font-medium">
-          Nuevo potrero <span className="text-destructive">*</span>
+          {t("destination.label")} <span className="text-destructive">*</span>
         </label>
 
         <Controller
           name="nuevoPotreroId"
           control={control}
-          rules={{ required: "Debes seleccionar el potrero de destino." }}
+          rules={{ required: t("validation.destinationRequired") }}
           render={({ field }) => (
             <Select
               value={field.value}
@@ -234,8 +237,8 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
                 <SelectValue
                   placeholder={
                     isLoadingPotreros
-                      ? "Cargando potreros..."
-                      : "Seleccionar nuevo potrero"
+                      ? t("destination.loading")
+                      : t("destination.placeholder")
                   }
                 />
               </SelectTrigger>
@@ -249,7 +252,7 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
                   ))
                 ) : (
                   <div className="p-3 text-sm text-muted-foreground">
-                    No hay otros potreros disponibles en esta finca.
+                    {t("destination.noOptions")}
                   </div>
                 )}
               </SelectContent>
@@ -263,26 +266,25 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
           </p>
         )}
 
-        <p className="text-xs text-muted-foreground">
-          Solo puedes trasladar el animal a otro potrero de la misma finca.
-        </p>
+        <p className="text-xs text-muted-foreground">{t("destination.hint")}</p>
       </section>
 
       <section className="space-y-4 border-t pt-5">
         <div className="flex items-center gap-2">
           <CalendarDays className="h-5 w-5 text-muted-foreground" />
-          <h3 className="text-sm font-semibold">Fecha del traslado</h3>
+          <h3 className="text-sm font-semibold">{t("transferDate.title")}</h3>
         </div>
 
         <div className="space-y-2">
           <label className="text-sm font-medium">
-            Fecha de movimiento <span className="text-destructive">*</span>
+            {t("transferDate.label")}{" "}
+            <span className="text-destructive">*</span>
           </label>
 
           <Input
             type="date"
             {...register("fecha_traslado", {
-              required: "La fecha del traslado es obligatoria.",
+              required: t("validation.transferDateRequired"),
             })}
           />
 
@@ -295,11 +297,11 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
       </section>
 
       <section className="space-y-2 border-t pt-5">
-        <label className="text-sm font-medium">Observaciones</label>
+        <label className="text-sm font-medium">{t("observations.label")}</label>
 
         <Textarea
           rows={3}
-          placeholder="Motivo del traslado, condición del pasto u otras observaciones..."
+          placeholder={t("observations.placeholder")}
           {...register("observaciones")}
         />
       </section>
@@ -307,11 +309,7 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
       <div className="rounded-lg border border-blue-200 bg-blue-50 p-3">
         <div className="flex items-start gap-2">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
-          <p className="text-xs text-blue-900">
-            Al confirmar, se finalizará la asignación actual y se registrará una
-            nueva asignación para este animal en el potrero de destino. El
-            historial anterior se conservará.
-          </p>
+          <p className="text-xs text-blue-900">{t("infoNote")}</p>
         </div>
       </div>
 
@@ -323,7 +321,7 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
           disabled={mutation.isPending}
         >
           <X className="mr-2 h-4 w-4" />
-          Cancelar
+          {t("buttons.cancel")}
         </Button>
 
         <Button
@@ -341,7 +339,7 @@ const FormCambiarPotrero = ({ asignacion, onClose, onSuccess }: Props) => {
             <Save className="mr-2 h-4 w-4" />
           )}
 
-          {mutation.isPending ? "Procesando traslado..." : "Confirmar traslado"}
+          {mutation.isPending ? t("buttons.processing") : t("buttons.confirm")}
         </Button>
       </div>
     </form>

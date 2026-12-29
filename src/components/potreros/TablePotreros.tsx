@@ -25,6 +25,7 @@ import {
 import CardsPotreros from "./CardsPotreros";
 import SelectorEstadoPotrero from "./SelectorEstadoPotrero";
 import { EstadoPotrero } from "@/interfaces/enums/potreros/estado-potrero.enum";
+import { useTranslations } from "next-intl";
 
 interface Props {
   potreros: Potrero[] | undefined;
@@ -42,6 +43,8 @@ const TablePotreros = ({
   isMobile,
   onChangeEstado,
 }: Props) => {
+  const t = useTranslations("tablePotreros");
+
   if (isMobile) {
     return (
       <CardsPotreros
@@ -58,13 +61,13 @@ const TablePotreros = ({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Potrero</TableHead>
-          <TableHead>Finca</TableHead>
-          <TableHead>Área</TableHead>
-          <TableHead>Especies</TableHead>
-          <TableHead>Animales</TableHead>
-          <TableHead>Estado</TableHead>
-          <TableHead className="text-right">Acciones</TableHead>
+          <TableHead>{t("headers.potrero")}</TableHead>
+          <TableHead>{t("headers.finca")}</TableHead>
+          <TableHead>{t("headers.area")}</TableHead>
+          <TableHead>{t("headers.especies")}</TableHead>
+          <TableHead>{t("headers.animales")}</TableHead>
+          <TableHead>{t("headers.estado")}</TableHead>
+          <TableHead className="text-right">{t("headers.acciones")}</TableHead>
         </TableRow>
       </TableHeader>
 
@@ -76,7 +79,7 @@ const TablePotreros = ({
                 <div>
                   <p>{potrero.nombre}</p>
                   <p className="text-xs text-muted-foreground">
-                    {potrero.tipo_pastura || "Sin pastura registrada"}
+                    {potrero.tipo_pastura || t("sinPastura")}
                   </p>
                 </div>
               </TableCell>
@@ -84,7 +87,7 @@ const TablePotreros = ({
               <TableCell>
                 <div>
                   <p className="font-medium">
-                    {potrero.finca?.nombre_finca ?? "Sin finca"}
+                    {potrero.finca?.nombre_finca ?? t("sinFinca")}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {potrero.finca?.abreviatura}
@@ -92,7 +95,9 @@ const TablePotreros = ({
                 </div>
               </TableCell>
 
-              <TableCell>{potrero.area_hectareas} ha</TableCell>
+              <TableCell>
+                {potrero.area_hectareas} {t("unidadArea")}
+              </TableCell>
 
               <TableCell>
                 <div className="flex flex-wrap gap-1">
@@ -104,7 +109,7 @@ const TablePotreros = ({
                     ))
                   ) : (
                     <span className="text-xs text-muted-foreground">
-                      Sin especies
+                      {t("sinEspecies")}
                     </span>
                   )}
                 </div>
@@ -126,7 +131,7 @@ const TablePotreros = ({
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
                       <MoreHorizontal className="h-4 w-4" />
-                      <span className="sr-only">Abrir acciones</span>
+                      <span className="sr-only">{t("abrirAcciones")}</span>
                     </Button>
                   </DropdownMenuTrigger>
 
@@ -136,7 +141,7 @@ const TablePotreros = ({
                       className="cursor-pointer"
                     >
                       <Pencil className="mr-2 h-4 w-4" />
-                      Editar potrero
+                      {t("editarPotrero")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -149,7 +154,7 @@ const TablePotreros = ({
               colSpan={7}
               className="h-24 text-center text-muted-foreground"
             >
-              No se encontraron potreros.
+              {t("empty")}
             </TableCell>
           </TableRow>
         )}

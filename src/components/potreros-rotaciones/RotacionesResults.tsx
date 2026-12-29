@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Button } from "../ui/button";
 import { SelectorEstadoRotacion } from "./SelectorEstadoRotacion";
+import { useTranslations } from "next-intl";
 
 interface Props {
   rotaciones:
@@ -46,37 +47,6 @@ interface Props {
   ) => void | Promise<void>;
 }
 
-const estadosRotacion: Record<string, { label: string; className: string }> = {
-  PROGRAMADA: {
-    label: "Programada",
-    className: "border-blue-200 bg-blue-50 text-blue-700",
-  },
-  EN_CURSO: {
-    label: "En curso",
-    className: "border-teal-200 bg-teal-50 text-teal-700",
-  },
-  COMPLETADA: {
-    label: "Completada",
-    className: "border-green-200 bg-green-50 text-green-700",
-  },
-  CANCELADA: {
-    label: "Cancelada",
-    className: "border-red-200 bg-red-50 text-red-700",
-  },
-};
-
-const formatoFecha = (fecha: string) => {
-  if (!fecha) return "—";
-
-  const [year, month, day] = fecha.slice(0, 10).split("-");
-
-  return new Intl.DateTimeFormat("es-HN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(Number(year), Number(month) - 1, Number(day)));
-};
-
 const RotacionesResults = ({
   rotaciones,
   isMobile,
@@ -85,8 +55,42 @@ const RotacionesResults = ({
   handelEditRotaciones,
   onChangeEstado,
 }: Props) => {
+  const t = useTranslations("rotacionesResults");
+
   const listaRotaciones = rotaciones?.data ?? [];
   const meta = rotaciones?.meta;
+
+  const formatoFecha = (fecha: string) => {
+    if (!fecha) return "—";
+
+    const [year, month, day] = fecha.slice(0, 10).split("-");
+
+    return new Intl.DateTimeFormat(t("locale"), {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }).format(new Date(Number(year), Number(month) - 1, Number(day)));
+  };
+
+  const estadosRotacion: Record<string, { label: string; className: string }> =
+    {
+      PROGRAMADA: {
+        label: t("estados.programada"),
+        className: "border-blue-200 bg-blue-50 text-blue-700",
+      },
+      EN_CURSO: {
+        label: t("estados.enCurso"),
+        className: "border-teal-200 bg-teal-50 text-teal-700",
+      },
+      COMPLETADA: {
+        label: t("estados.completada"),
+        className: "border-green-200 bg-green-50 text-green-700",
+      },
+      CANCELADA: {
+        label: t("estados.cancelada"),
+        className: "border-red-200 bg-red-50 text-red-700",
+      },
+    };
 
   const obtenerEstado = (estado: string) =>
     estadosRotacion[estado] ?? {
@@ -98,9 +102,9 @@ const RotacionesResults = ({
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-12 text-center">
         <CalendarX className="mb-3 h-10 w-10 text-muted-foreground" />
-        <p className="text-sm font-semibold">No hay rotaciones registradas</p>
+        <p className="text-sm font-semibold">{t("emptyTitle")}</p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Cuando registres una rotación, aparecerá en este listado.
+          {t("emptyDescription")}
         </p>
       </div>
     );
@@ -123,7 +127,7 @@ const RotacionesResults = ({
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <p className="truncate text-sm font-semibold">
-                        {rotacion.potrero?.nombre ?? "Potrero sin nombre"}
+                        {rotacion.potrero?.nombre ?? t("potreroSinNombre")}
                       </p>
 
                       <Badge className={estado.className}>{estado.label}</Badge>
@@ -134,7 +138,7 @@ const RotacionesResults = ({
                     <div className="space-y-1">
                       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <CalendarDays className="h-3.5 w-3.5" />
-                        Inicio
+                        {t("inicio")}
                       </p>
                       <p className="text-sm font-medium">
                         {formatoFecha(rotacion.fecha_inicio)}
@@ -144,7 +148,7 @@ const RotacionesResults = ({
                     <div className="space-y-1">
                       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <CalendarDays className="h-3.5 w-3.5" />
-                        Finalización
+                        {t("finalizacion")}
                       </p>
                       <p className="text-sm font-medium">
                         {formatoFecha(rotacion.fecha_fin)}
@@ -155,12 +159,12 @@ const RotacionesResults = ({
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b pb-3">
                     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <PawPrint className="h-4 w-4" />
-                      {rotacion.cantidad_animales} animales
+                      {t("animales", { count: rotacion.cantidad_animales })}
                     </span>
 
                     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Clock className="h-4 w-4" />
-                      {rotacion.dias_descanso} días de descanso
+                      {t("diasDescanso", { count: rotacion.dias_descanso })}
                     </span>
                   </div>
 
@@ -172,7 +176,7 @@ const RotacionesResults = ({
 
                   <div className="flex flex-col gap-2 pt-1">
                     <span className="text-xs font-medium text-muted-foreground">
-                      Cambiar estado de rotación
+                      {t("cambiarEstado")}
                     </span>
 
                     <div className="flex items-center gap-2">
@@ -189,7 +193,7 @@ const RotacionesResults = ({
                         size="icon"
                         className="h-9 w-9 shrink-0"
                         onClick={() => handelEditRotaciones(rotacion)}
-                        title="Editar rotación"
+                        title={t("editarRotacion")}
                       >
                         <Pencil className="h-4 w-4" />
                       </Button>
@@ -205,13 +209,15 @@ const RotacionesResults = ({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Potrero</TableHead>
-                <TableHead>Fecha de inicio</TableHead>
-                <TableHead>Fecha de finalización</TableHead>
-                <TableHead>Descanso</TableHead>
-                <TableHead>Animales</TableHead>
-                <TableHead>Estado</TableHead>
-                <TableHead className="text-right">Acciones</TableHead>
+                <TableHead>{t("headers.potrero")}</TableHead>
+                <TableHead>{t("headers.fechaInicio")}</TableHead>
+                <TableHead>{t("headers.fechaFin")}</TableHead>
+                <TableHead>{t("headers.descanso")}</TableHead>
+                <TableHead>{t("headers.animales")}</TableHead>
+                <TableHead>{t("headers.estado")}</TableHead>
+                <TableHead className="text-right">
+                  {t("headers.acciones")}
+                </TableHead>
               </TableRow>
             </TableHeader>
 
@@ -229,10 +235,10 @@ const RotacionesResults = ({
 
                         <div>
                           <p className="font-medium">
-                            {rotacion.potrero?.nombre ?? "Potrero sin nombre"}
+                            {rotacion.potrero?.nombre ?? t("potreroSinNombre")}
                           </p>
                           <p className="max-w-52 truncate text-xs text-muted-foreground">
-                            {rotacion.observaciones || "Sin observaciones"}
+                            {rotacion.observaciones || t("sinObservaciones")}
                           </p>
                         </div>
                       </div>
@@ -245,7 +251,7 @@ const RotacionesResults = ({
                     <TableCell>
                       <span className="flex items-center gap-1.5">
                         <Clock className="h-4 w-4 text-muted-foreground" />
-                        {rotacion.dias_descanso} días
+                        {t("dias", { count: rotacion.dias_descanso })}
                       </span>
                     </TableCell>
 
@@ -273,7 +279,7 @@ const RotacionesResults = ({
                           size="icon"
                           className="h-8 w-8"
                           onClick={() => handelEditRotaciones(rotacion)}
-                          title="Editar rotación"
+                          title={t("editarRotacion")}
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -290,9 +296,12 @@ const RotacionesResults = ({
       {meta && meta.totalPages > 0 && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">
-            Página {meta.offset} de {meta.totalPages}
+            {t("paginacion.pagina", {
+              current: meta.offset,
+              total: meta.totalPages,
+            })}
             {" · "}
-            {meta.total} rotaciones registradas
+            {t("paginacion.registradas", { count: meta.total })}
           </p>
 
           <Paginacion

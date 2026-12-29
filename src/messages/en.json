@@ -14139,5 +14139,765 @@
       "integrationApi": "Integration API",
       "multipleUsers": "Multiple users per farm"
     }
+  },
+  "potrerosPage": {
+    "title": "Paddock Management",
+    "description": "Manage your grazing areas, animals, and rotations.",
+    "tabs": {
+      "resumen": "Summary",
+      "potreros": "Paddocks",
+      "mapa": "Map",
+      "rotaciones": "Rotations",
+      "asignaciones": "Assignments"
+    },
+    "resumen": {
+      "recientesTitle": "Recent paddocks",
+      "recientesDescription": "Quick view of your most recently registered paddocks."
+    },
+    "listado": {
+      "title": "Paddock list",
+      "description": "Manage the grazing areas of your farms.",
+      "nuevoPotrero": "Register paddock",
+      "buscarPlaceholder": "Search paddock..."
+    },
+    "filtros": {
+      "fincaPlaceholder": "Filter by farm",
+      "estadoPlaceholder": "Filter by status",
+      "todasFincas": "All farms",
+      "todosEstados": "All statuses",
+      "todosPotreros": "All paddocks"
+    },
+    "estados": {
+      "disponible": "Available",
+      "ocupado": "Occupied",
+      "descanso": "Resting",
+      "mantenimiento": "Under maintenance"
+    },
+    "paginacion": {
+      "pagina": "Page {current} of {total}",
+      "registrados": "{count} paddocks registered"
+    },
+    "mapa": {
+      "title": "Paddock map",
+      "description": "View the delimited areas of your farms."
+    },
+    "rotaciones": {
+      "title": "Paddock rotations",
+      "description": "View the rotations of your paddocks",
+      "nuevaRotacion": "Assign rotation"
+    },
+    "asignaciones": {
+      "title": "Animal assignment",
+      "description": "View the animals occupying each paddock.",
+      "nuevaAsignacion": "Assign animals",
+      "fincaSeleccionadaTitle": "Showing paddocks from the selected farm",
+      "todasFincasInfo": "Showing assignments from all your farms.",
+      "filtrarPotrero": "Filter by paddock",
+      "potreroPlaceholder": "Select a paddock"
+    },
+    "modals": {
+      "potrero": {
+        "editTitle": "Edit Paddock",
+        "addTitle": "Add New Paddock",
+        "editDescription": "Here you can edit the selected paddock",
+        "addDescription": "Here you can enter a new paddock for your farms."
+      },
+      "asignacion": {
+        "editTitle": "Edit Assignment",
+        "addTitle": "Add New Assignment",
+        "editDescription": "Here you can edit the selected assignment",
+        "addDescription": "Here you can enter a new assignment for your paddocks."
+      },
+      "rotacion": {
+        "editTitle": "Edit Rotation",
+        "addTitle": "Add New Rotation",
+        "editDescription": "Here you can edit the selected rotation",
+        "addDescription": "Here you can enter a new rotation for your paddocks."
+      },
+      "cambiarPotrero": {
+        "title": "Change paddock",
+        "description": "Record the animal's transfer to another paddock."
+      }
+    },
+    "toasts": {
+      "rotacionEstadoSuccess": "Rotation status updated successfully.",
+      "rotacionEstadoError": "An error occurred while changing the rotation status",
+      "potreroEstadoSuccess": "Paddock status updated successfully.",
+      "potreroEstadoError": "Error changing paddock status"
+    }
+  },
+  "tablePotreros": {
+    "headers": {
+      "potrero": "Paddock",
+      "finca": "Farm",
+      "area": "Area",
+      "especies": "Species",
+      "animales": "Animals",
+      "estado": "Status",
+      "acciones": "Actions"
+    },
+    "sinPastura": "No pasture recorded",
+    "sinFinca": "No farm",
+    "sinEspecies": "No species",
+    "unidadArea": "ha",
+    "abrirAcciones": "Open actions",
+    "editarPotrero": "Edit paddock",
+    "empty": "No paddocks found."
+  },
+  "proximasRotacionesCard": {
+    "locale": "en-US",
+    "title": "Upcoming rotations",
+    "description": "Planning of paddock movements.",
+    "potreroSinNombre": "Unnamed paddock",
+    "animales": "{count} animals",
+    "inicio": "Start",
+    "finalizacion": "End",
+    "diasDescanso": "{count} rest days",
+    "emptyTitle": "No upcoming rotations",
+    "emptyDescription": "Scheduled rotations will appear here.",
+    "estados": {
+      "programada": "Scheduled",
+      "enCurso": "In progress",
+      "completada": "Completed",
+      "cancelada": "Cancelled"
+    }
+  },
+  "potrerosStatusCard": {
+    "title": "Paddock status",
+    "description": "Distribution according to their current situation.",
+    "loading": "Loading paddock information...",
+    "empty": "You don't have any paddocks registered yet."
+  },
+    "potreroMapa": {
+    "buttons": {
+      "drawPerimeter": "Draw perimeter",
+      "addMarkers": "Add markers",
+      "undoPoint": "Undo point",
+      "clearPerimeter": "Clear perimeter"
+    },
+    "hints": {
+      "polygon": "Click on the map to add the paddock's vertices. You need at least 3 points.",
+      "markerNameRequired": "Type the marker name before clicking on the map."
+    },
+    "marker": {
+      "namePlaceholder": "Marker name",
+      "types": {
+        "GENERAL": "General",
+        "BEBEDERO": "Water trough",
+        "COMEDERO": "Feeder",
+        "ENTRADA": "Entrance",
+        "SALIDA": "Exit",
+        "AGUA": "Water source",
+        "OTRO": "Other"
+      }
+    },
+    "manual": {
+      "title": "Add vertex manually",
+      "description": "Enter the geographic coordinates of the point you want to add to the perimeter.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "latitudePlaceholder": "E.g. 14.100000",
+      "longitudePlaceholder": "E.g. -87.216700",
+      "addPoint": "Add point",
+      "hint": "You can also select the location directly by clicking on the map."
+    },
+    "errors": {
+      "invalidCoords": "Enter valid coordinates. Latitude must be between -90 and 90 and longitude between -180 and 180.",
+      "pointOccupied": "This point belongs to another paddock's area. Select another location.",
+      "segmentOccupied": "The perimeter cannot cross or touch another paddock.",
+      "polygonOverlap": "The new paddock's area overlaps with an existing paddock."
+    },
+    "layers": {
+      "satellite": "Satellite",
+      "streets": "Streets",
+      "labels": "Labels"
+    },
+    "popup": {
+      "area": "Area",
+      "status": "Status",
+      "pasture": "Pasture",
+      "pastureNotSpecified": "Not specified",
+      "farm": "Farm",
+      "referenceLocation": "Reference location",
+      "vertex": "Vertex",
+      "latitude": "Latitude",
+      "longitude": "Longitude"
+    },
+    "stats": {
+      "vertices": "Registered vertices",
+      "validPerimeter": "Valid perimeter",
+      "minPoints": "Add at least 3 points",
+      "markers": "Registered markers",
+      "referenceLocation": "Reference location",
+      "defaultLocation": "Honduras"
+    },
+    "markersList": {
+      "title": "Paddock markers",
+      "delete": "Delete"
+    }
+  },
+  "mapaPotreros": {
+    "layers": {
+      "satellite": "Satellite",
+      "streets": "Streets",
+      "labels": "Labels"
+    },
+    "estados": {
+      "DISPONIBLE": "Available",
+      "OCUPADO": "Occupied",
+      "DESCANSO": "Resting",
+      "MANTENIMIENTO": "Under maintenance"
+    },
+    "sinFinca": "No farm",
+    "markerGeneral": "General",
+    "sinGeometria": "{count} paddock(s) have no registered perimeter and are not shown on the map.",
+    "popup": {
+      "status": "Status",
+      "area": "Area",
+      "pasture": "Pasture",
+      "pastureNotSpecified": "Not specified",
+      "capacity": "Capacity",
+      "recommendedRest": "Recommended rest: {days} days",
+      "editPaddock": "Edit paddock"
+    }
+  },
+   "formPotreros": {
+    "general": {
+      "title": "General information",
+      "description": "Main paddock data.",
+      "nameLabel": "Paddock name *",
+      "namePlaceholder": "E.g. North Paddock",
+      "farmLabel": "Farm *",
+      "farmPlaceholder": "Select farm",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Describe the paddock's characteristics..."
+    },
+    "map": {
+      "title": "Geographic delimitation of the paddock",
+      "description": "Draw the land perimeter and record its points of interest.",
+      "loading": "Loading map..."
+    },
+    "land": {
+      "title": "Land characteristics",
+      "description": "Surface, pasture, and carrying capacity.",
+      "areaLabel": "Area in hectares *",
+      "areaPlaceholder": "E.g. 12.50",
+      "pastureLabel": "Pasture type",
+      "pasturePlaceholder": "E.g. Brachiaria Brizantha",
+      "capacityLabel": "Carrying capacity",
+      "capacityPlaceholder": "E.g. 15",
+      "capacityUnitLabel": "Capacity unit",
+      "capacityUnitPlaceholder": "Select unit",
+      "restDaysLabel": "Recommended rest days",
+      "restDaysPlaceholder": "E.g. 30",
+      "units": {
+        "UA": "Animal Unit (AU)",
+        "ANIMALES": "Animals",
+        "UGM": "Large Livestock Unit (LU)"
+      }
+    },
+    "status": {
+      "title": "Status and observations",
+      "statusLabel": "Status",
+      "statusPlaceholder": "Select status",
+      "observationsLabel": "Observations",
+      "observationsPlaceholder": "Additional observations...",
+      "estados": {
+        "DISPONIBLE": "Available",
+        "OCUPADO": "Occupied",
+        "DESCANSO": "Resting",
+        "MANTENIMIENTO": "Under maintenance"
+      }
+    },
+    "buttons": {
+      "saving": "Saving...",
+      "update": "Update paddock",
+      "register": "Register paddock",
+      "cancel": "Cancel"
+    },
+    "validation": {
+      "nameRequired": "Paddock name is required.",
+      "nameMaxLength": "Maximum 150 characters.",
+      "farmRequired": "You must select a farm.",
+      "areaRequired": "Area is required.",
+      "areaMin": "Area must be greater than zero.",
+      "capacityMin": "Cannot be negative.",
+      "restDaysMin": "Cannot be negative."
+    },
+    "toasts": {
+      "success": "Paddock successfully saved",
+      "errorDefault": "Error saving paddock",
+      "errorGeneric": "An error occurred, please try again"
+    },
+    "errorSave": "Could not save the paddock. Check the data and try again."
+  },
+  "cardsPotreros": {
+    "emptyTitle": "No paddocks found",
+    "emptyDescription": "There are no registered paddocks to show.",
+    "sinPastura": "No pasture recorded",
+    "editarPotrero": "Edit paddock",
+    "sinFinca": "No farm",
+    "area": "Area",
+    "unidadArea": "ha",
+    "animales": "Animals",
+    "especiesManejadas": "Managed species",
+    "sinEspecies": "No species registered",
+    "estadoActual": "Current status",
+    "cambiarEstado": "Change paddock status"
+  },
+  "selectorEstadoRotacion": {
+    "placeholder": "Change status",
+    "estados": {
+      "programada": "Scheduled",
+      "enCurso": "In progress",
+      "completada": "Completed",
+      "cancelada": "Cancelled"
+    }
+  },
+  "rotacionesResults": {
+    "locale": "en-US",
+    "emptyTitle": "No rotations registered",
+    "emptyDescription": "When you register a rotation, it will appear in this list.",
+    "potreroSinNombre": "Unnamed paddock",
+    "sinObservaciones": "No observations",
+    "inicio": "Start",
+    "finalizacion": "End",
+    "animales": "{count} animals",
+    "diasDescanso": "{count} rest days",
+    "dias": "{count} days",
+    "cambiarEstado": "Change rotation status",
+    "editarRotacion": "Edit rotation",
+    "estados": {
+      "programada": "Scheduled",
+      "enCurso": "In progress",
+      "completada": "Completed",
+      "cancelada": "Cancelled"
+    },
+    "headers": {
+      "potrero": "Paddock",
+      "fechaInicio": "Start date",
+      "fechaFin": "End date",
+      "descanso": "Rest",
+      "animales": "Animals",
+      "estado": "Status",
+      "acciones": "Actions"
+    },
+    "paginacion": {
+      "pagina": "Page {current} of {total}",
+      "registradas": "{count} rotations registered"
+    }
+  },
+  "formPotrerosRotacion": {
+    "general": {
+      "title": "General information",
+      "description": "Select the paddock where the rotation will take place.",
+      "paddockLabel": "Paddock *",
+      "paddockPlaceholder": "Select paddock",
+      "loadingPaddocks": "Loading paddocks...",
+      "loadMore": "Load more paddocks",
+      "cannotChangePaddock": "The paddock cannot be changed from this edit."
+    },
+    "schedule": {
+      "title": "Rotation schedule",
+      "description": "Define the period during which the animals will occupy the paddock.",
+      "startLabel": "Start date *",
+      "endLabel": "End date *"
+    },
+    "livestock": {
+      "title": "Livestock management",
+      "description": "Record the number of animals and the rest period.",
+      "animalCountLabel": "Number of animals",
+      "animalCountPlaceholder": "E.g. 25",
+      "restDaysLabel": "Rest days",
+      "restDaysPlaceholder": "E.g. 30"
+    },
+    "status": {
+      "title": "Status and observations",
+      "statusLabel": "Rotation status",
+      "statusPlaceholder": "Select status",
+      "observationsLabel": "Observations",
+      "observationsPlaceholder": "Describe grazing conditions, animal management, or other observations...",
+      "estados": {
+        "programada": "Scheduled",
+        "enCurso": "In progress",
+        "completada": "Completed",
+        "cancelada": "Cancelled"
+      }
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "update": "Update rotation",
+      "register": "Register rotation"
+    },
+    "validation": {
+      "paddockRequired": "You must select a paddock.",
+      "startRequired": "Start date is required.",
+      "endRequired": "End date is required.",
+      "startAfterEnd": "Start date cannot be after the end date.",
+      "endBeforeStart": "End date cannot be before the start date.",
+      "animalCountMin": "The number cannot be negative.",
+      "animalCountInteger": "The number must be an integer.",
+      "restDaysMin": "Rest days cannot be negative.",
+      "restDaysInteger": "Rest days must be an integer."
+    },
+    "toasts": {
+      "updateSuccess": "Rotation updated successfully.",
+      "createSuccess": "Rotation registered successfully.",
+      "errorDefault": "Error saving rotation.",
+      "errorGeneric": "An error occurred, please try again."
+    }
+  },
+  "resultsAsignacionesPotreros": {
+    "emptyTitle": "No animals assigned",
+    "emptyDescription": "No assignments were found for the selected paddock.",
+    "sinFecha": "No date",
+    "animalSinNombre": "Unnamed animal",
+    "identificador": "Identifier",
+    "sinPotrero": "No paddock",
+    "activo": "Active",
+    "finalizado": "Finished",
+    "fechaEntrada": "Entry date",
+    "fechaSalida": "Exit date",
+    "cambiarPotrero": "Change paddock",
+    "editar": "Edit",
+    "editarAsignacion": "Edit assignment",
+    "headers": {
+      "animal": "Animal",
+      "identificador": "Identifier",
+      "sexo": "Sex",
+      "potrero": "Paddock",
+      "entrada": "Entry",
+      "salida": "Exit",
+      "estado": "Status",
+      "acciones": "Actions"
+    },
+    "paginacion": {
+      "pagina": "Page {current} of {total}",
+      "registradas": "{count} assignments registered"
+    }
+  },
+  "formPotrerosAsignacion": {
+    "assignmentInfo": {
+      "title": "Assignment information",
+      "description": "Select the farm and paddock where the animals will be.",
+      "farmLabel": "Farm",
+      "farmPlaceholder": "Select farm",
+      "farmEditNote": "The farm cannot be changed when editing an assignment. The new paddock must belong to this farm.",
+      "paddockLabel": "Paddock",
+      "paddockPlaceholder": "Select paddock",
+      "selectFarmFirst": "Select a farm first",
+      "currentSuffix": " (current)",
+      "noPaddocks": "No paddocks found"
+    },
+    "animalSelection": {
+      "title": "Animal selection",
+      "description": "You can select a single animal or multiple animals to assign them as a batch.",
+      "editTitle": "Assigned animal",
+      "editDescription": "You are editing this animal's assignment.",
+      "selectFarmFirstTitle": "Select a farm first",
+      "selectFarmFirstDescription": "Animals registered in that farm will appear here.",
+      "animalLabel": "Animal",
+      "animalNoName": "Unnamed animal",
+      "animalIdPrefix": "ID:",
+      "editAnimalNote": "The animal cannot be changed. You can only move it to another paddock on its farm or modify the dates and observations.",
+      "searchPlaceholder": "Search by name or identifier...",
+      "selectedAnimals": "Selected animals",
+      "selectedCount": "{count} animal(s)",
+      "selectVisible": "Select visible",
+      "deselectVisible": "Deselect visible",
+      "selected": "Selected",
+      "noAnimalsTitle": "No animals found",
+      "noAnimalsDescription": "Verify that there are animals registered in this farm.",
+      "selectAtLeastOneHint": "Select at least one animal to continue."
+    },
+    "occupation": {
+      "title": "Occupation period",
+      "description": "Record the paddock entry and exit dates.",
+      "entryLabel": "Entry date",
+      "exitLabel": "Exit date",
+      "exitHint": "Leave it empty if the animals remain in the paddock."
+    },
+    "observations": {
+      "label": "Observations",
+      "placeholder": "Add information about this assignment..."
+    },
+    "activeAssignment": {
+      "title": "Active assignment",
+      "description": "Indicates whether this assignment is currently active."
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "update": "Update assignment",
+      "register": "Register assignment"
+    },
+    "validation": {
+      "farmRequired": "You must select a farm.",
+      "paddockRequired": "You must select a paddock.",
+      "entryDateRequired": "Entry date is required.",
+      "paddockMustBelongToFarm": "The paddock must belong to the animal's farm.",
+      "selectAtLeastOneAnimal": "You must select at least one animal."
+    },
+    "toasts": {
+      "updateSuccess": "Assignment updated successfully.",
+      "createSuccess": "Assignment registered successfully.",
+      "errorDefault": "Error saving assignment.",
+      "errorGeneric": "An error occurred. Please try again."
+    }
+  },
+   "formCambiarPotrero": {
+    "animalNoName": "Unnamed animal",
+    "sinPotrero": "No paddock",
+    "transferInfo": {
+      "title": "Transfer information",
+      "description": "Select the new paddock to which you will move the animal.",
+      "animalLabel": "Animal",
+      "identifierLabel": "Identifier",
+      "currentPaddockLabel": "Current paddock"
+    },
+    "destination": {
+      "label": "New paddock",
+      "placeholder": "Select new paddock",
+      "loading": "Loading paddocks...",
+      "noOptions": "There are no other paddocks available on this farm.",
+      "hint": "You can only move the animal to another paddock on the same farm."
+    },
+    "transferDate": {
+      "title": "Transfer date",
+      "label": "Movement date"
+    },
+    "observations": {
+      "label": "Observations",
+      "placeholder": "Reason for transfer, pasture condition, or other observations..."
+    },
+    "infoNote": "Upon confirmation, the current assignment will be finalized and a new assignment will be registered for this animal in the destination paddock. The previous history will be preserved.",
+    "buttons": {
+      "cancel": "Cancel",
+      "processing": "Processing transfer...",
+      "confirm": "Confirm transfer"
+    },
+    "validation": {
+      "destinationRequired": "You must select the destination paddock.",
+      "transferDateRequired": "Transfer date is required.",
+      "farmNotFound": "Could not identify the animal's farm.",
+      "invalidDestination": "Select a valid paddock from the same farm.",
+      "dateBeforeEntry": "The transfer date cannot be before the entry date.",
+      "dateAfterExit": "The transfer date cannot be after the exit date."
+    },
+    "toasts": {
+      "success": "Animal transferred successfully.",
+      "errorDefault": "Error changing paddock.",
+      "errorGeneric": "An error occurred. Please try again."
+    }
+  },
+  "cambiarPotreroPage": {
+    "missingId": "The assignment identifier was not provided.",
+    "notFound": "The requested assignment could not be found.",
+    "title": "Change Paddock",
+    "cardTitle": "Editing Assigned Paddock",
+    "cardDescription": "Complete the data to edit the paddock assignment."
+  },
+   "ingresarAsignacionPage": {
+    "title": "Create Assignment",
+    "cardTitle": "Create New Assignment",
+    "cardDescription": "Complete the data to create the new assignment."
+  },
+  "crearPotreroPage": {
+    "title": "Create Paddock",
+    "cardTitle": "Create New Paddock",
+    "cardDescription": "Complete the data to create the new paddock."
+  },
+  "ingresarRotacionPage": {
+    "title": "Create Rotation",
+    "cardTitle": "Create New Rotation",
+    "cardDescription": "Complete the data to create the new rotation."
+  },
+  "editarAsignacionPage": {
+    "missingId": "The assignment identifier was not provided.",
+    "notFound": "The requested assignment could not be found.",
+    "title": "Edit Assignment",
+    "cardTitle": "Editing Assignment",
+    "cardDescription": "Complete the data to edit the assignment."
+  },
+  "editarPotreroPage": {
+    "missingId": "The paddock identifier was not provided.",
+    "notFound": "The requested paddock could not be found.",
+    "title": "Edit Paddock",
+    "cardTitle": "Editing Paddock",
+    "cardDescription": "Complete the data to edit the paddock."
+  },
+  "editarRotacionPage": {
+    "missingId": "The rotation identifier was not provided.",
+    "notFound": "The requested rotation could not be found.",
+    "title": "Edit Rotation",
+    "cardTitle": "Editing Rotation",
+    "cardDescription": "Complete the data to edit the rotation."
+  },
+  "destetesPage": {
+    "title": "Animal Weaning",
+    "description": "Schedule, record, and control the weaning of your animals.",
+    "newButton": "Add Weaning",
+    "stats": {
+      "total": "Total weanings",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "searchPlaceholder": "Search by animal identifier or name...",
+    "clear": "Clear",
+    "filters": {
+      "all": "All",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "statusFilter": {
+      "title": "Weaning statuses",
+      "description": "Select a status to filter the records."
+    },
+    "list": {
+      "allTitle": "All weanings",
+      "scheduledTitle": "Scheduled weanings",
+      "completedTitle": "Completed weanings",
+      "cancelledTitle": "Cancelled weanings",
+      "description": "Check the tracking and status of each animal.",
+      "records": "{count} records"
+    },
+    "empty": {
+      "title": "No weanings registered",
+      "description": "There are no records matching the selected filters."
+    },
+    "pagination": {
+      "page": "Page {current} of {totalPages}",
+      "records": "{count} records"
+    },
+    "modals": {
+      "editTitle": "Edit Weaning",
+      "addTitle": "Add Weaning",
+      "editDescription": "Here you can edit the weaning date and data for your animals",
+      "addDescription": "Here you can enter the weaning date and data for your animals"
+    },
+    "toasts": {
+      "updateSuccess": "Weaning updated successfully.",
+      "errorDefault": "An error occurred while entering the weaning date and weight",
+      "errorGeneric": "An error occurred, please contact support"
+    }
+  },
+  "resultsDestetes": {
+    "pending": "Pending",
+    "invalidDate": "Invalid date",
+    "noFarm": "No farm",
+    "noSpecies": "No species",
+    "notAssigned": "Not assigned",
+    "kg": "{weight} kg",
+    "ageMonths": "{count} months",
+    "ageYearsMonths": "{years} year(s) and {months} months",
+    "observations": "Observations",
+    "deceasedWarning": "This animal is recorded as deceased. Its weaning cannot be marked.",
+    "completedMessage": "Weaning completed successfully.",
+    "animal": {
+      "birth": "Birth",
+      "farm": "Farm",
+      "weaningWeight": "Weaning weight"
+    },
+    "weaning": {
+      "scheduledDate": "Scheduled date",
+      "completedDate": "Completion date",
+      "ageAtWeaning": "Age at weaning",
+      "weaningType": "Weaning type",
+      "responsible": "Person in charge"
+    },
+    "management": {
+      "title": "Weaning management",
+      "description": "View or modify the registered schedule.",
+      "editButton": "Edit weaning"
+    },
+    "pendingWeaning": {
+      "title": "Weaning pending",
+      "description": "Record the date and the weight obtained.",
+      "button": "Mark weaning"
+    },
+    "modal": {
+      "title": "Register weaning",
+      "description": "Enter the date the weaning was performed and the weight obtained from animal {identifier}",
+      "dateLabel": "Completion date",
+      "weightLabel": "Weaning weight (kg)",
+      "weightPlaceholder": "E.g. 85.50",
+      "weightHint": "Record the animal's weight at the time of weaning.",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "confirm": "Confirm weaning"
+    }
+  },
+  "formAddDestete": {
+    "sections": {
+      "editSchedule": "Edit weaning schedule",
+      "programSchedule": "Weaning scheduling",
+      "schedule": "Weaning scheduling",
+      "additionalDetails": "Additional details"
+    },
+    "animal": {
+      "label": "Animal",
+      "noName": "Unnamed",
+      "identifierLabel": "Identifier",
+      "cannotChange": "The animal cannot be changed during editing.",
+      "searchPlaceholder": "Search by name or identifier...",
+      "noMammals": "No mammal animals found."
+    },
+    "schedule": {
+      "scheduledDateLabel": "Scheduled date",
+      "weaningTypeLabel": "Weaning type",
+      "weaningTypePlaceholder": "Select weaning type"
+    },
+    "weaningTypes": {
+      "NATURAL": "Natural",
+      "ARTIFICIAL": "Artificial",
+      "GRADUAL": "Gradual"
+    },
+    "details": {
+      "responsibleLabel": "Person in charge",
+      "responsiblePlaceholder": "Name of the person in charge of the weaning",
+      "observationsLabel": "Observations",
+      "observationsPlaceholder": "Add details or recommendations about the weaning..."
+    },
+    "statusNote": {
+      "currentStatus": "Current weaning status",
+      "initial": "Initial status: Scheduled",
+      "hint": "When the weaning is performed, you will be able to record the actual date and the animal's weight."
+    },
+    "errorBox": {
+      "title": "Could not schedule the weaning"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "updating": "Updating weaning...",
+      "programming": "Scheduling weaning...",
+      "saveChanges": "Save changes",
+      "program": "Schedule weaning"
+    },
+    "validation": {
+      "animalRequired": "You must select an animal",
+      "scheduledDateRequired": "Scheduled date is required",
+      "responsibleMaxLength": "Person in charge cannot exceed 150 characters",
+      "observationsMaxLength": "Observations cannot exceed 500 characters"
+    },
+    "toasts": {
+      "createSuccess": "Weaning scheduled successfully",
+      "updateSuccess": "Weaning updated successfully"
+    },
+    "errors": {
+      "createDefault": "Could not schedule the weaning",
+      "createUnexpected": "An unexpected error occurred while scheduling the weaning.",
+      "updateDefault": "Could not update the weaning",
+      "updateUnexpected": "An unexpected error occurred while updating the weaning."
+    }
+  },
+  "desteteEditPage": {
+    "missingId": "The weaning identifier was not provided.",
+    "notFound": "An error occurred while retrieving the weaning.",
+    "title": "Editing Weaning",
+    "cardTitle": "Edit Weaning",
+    "cardDescription": "Here you can edit the weaning date and its details."
   }
 }

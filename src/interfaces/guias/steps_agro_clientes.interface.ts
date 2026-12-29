@@ -86,6 +86,186 @@ export const agroClientesSteps: Record<string, TourStep[]> = {
         "Presiona este botón para registrar una nueva finca en el sistema.",
     },
   ],
+  "/potreros": [
+    {
+      target: "potreros-container",
+      title: "Gestión de Potreros",
+      description:
+        "Aquí puedes administrar tus potreros, áreas de pastoreo y rotaciones de tus fincas.",
+    },
+    {
+      target: "potreros-header",
+      title: "Encabezado de Potreros",
+      description:
+        "Encuentra el título y la descripción general del módulo de gestión de potreros.",
+    },
+    {
+      target: "potreros-estadisticas",
+      title: "Estadísticas de Potreros",
+      description:
+        "Consulta un resumen del estado y la distribución de tus potreros.",
+    },
+    {
+      target: "potreros-tabs-navigation",
+      title: "Navegación de Potreros",
+      description:
+        "Utiliza estas pestañas para acceder al resumen, listado, mapa, rotaciones y asignaciones.",
+    },
+    {
+      target: "potreros-tab-resumen",
+      title: "Resumen",
+      description:
+        "Consulta información general sobre tus potreros y las próximas rotaciones.",
+    },
+    {
+      target: "potreros-tab-listado",
+      title: "Listado de Potreros",
+      description: "Accede al listado de potreros registrados en tus fincas.",
+    },
+    {
+      target: "potreros-tab-mapa",
+      title: "Mapa de Potreros",
+      description:
+        "Visualiza geográficamente tus potreros y sus áreas delimitadas.",
+    },
+    {
+      target: "potreros-tab-rotaciones",
+      title: "Rotaciones",
+      description:
+        "Administra los períodos de ocupación y descanso de tus potreros.",
+    },
+    {
+      target: "potreros-tab-asignaciones",
+      title: "Asignaciones",
+      description:
+        "Consulta y administra los animales asignados a cada potrero.",
+    },
+    {
+      target: "potreros-content-resumen",
+      title: "Panel de Resumen",
+      description:
+        "En esta sección encontrarás información relevante sobre la gestión de tus potreros.",
+    },
+    {
+      target: "potreros-resumen-estados",
+      title: "Estados de Potreros",
+      description:
+        "Consulta cuántos potreros están disponibles, ocupados, en descanso o en mantenimiento.",
+    },
+    {
+      target: "potreros-resumen-rotaciones",
+      title: "Próximas Rotaciones",
+      description:
+        "Revisa las rotaciones programadas para organizar el movimiento de tus animales.",
+    },
+    {
+      target: "potreros-recientes-card",
+      title: "Potreros Recientes",
+      description:
+        "Visualiza rápidamente los últimos potreros registrados en tus fincas.",
+    },
+    {
+      target: "potreros-content-listado",
+      title: "Administración de Potreros",
+      description:
+        "Desde aquí puedes consultar, buscar, filtrar y administrar tus potreros.",
+    },
+    {
+      target: "potreros-nuevo-btn",
+      title: "Registrar Potrero",
+      description:
+        "Presiona este botón para registrar un nuevo potrero en una de tus fincas.",
+    },
+    {
+      target: "potreros-filtros",
+      title: "Filtros de Potreros",
+      description:
+        "Utiliza los filtros para encontrar potreros según la finca y su estado.",
+    },
+    {
+      target: "potreros-busqueda",
+      title: "Buscar Potrero",
+      description:
+        "Escribe el nombre de un potrero para encontrarlo rápidamente.",
+    },
+    {
+      target: "potreros-filtro-finca",
+      title: "Filtrar por Finca",
+      description:
+        "Selecciona una finca para consultar únicamente los potreros que le pertenecen.",
+    },
+    {
+      target: "potreros-filtro-estado",
+      title: "Filtrar por Estado",
+      description:
+        "Filtra los potreros según su disponibilidad, ocupación, descanso o mantenimiento.",
+    },
+    {
+      target: "potreros-tabla-container",
+      title: "Resultados de Potreros",
+      description:
+        "Aquí se muestra el listado de potreros que coinciden con los filtros seleccionados.",
+    },
+    {
+      target: "potreros-content-mapa",
+      title: "Visualización Geográfica",
+      description:
+        "Accede al mapa para identificar la ubicación y distribución de tus potreros.",
+    },
+    {
+      target: "potreros-mapa-container",
+      title: "Mapa Interactivo",
+      description:
+        "Explora las áreas de tus potreros y consulta su distribución dentro de la finca.",
+    },
+    {
+      target: "potreros-content-rotaciones",
+      title: "Gestión de Rotaciones",
+      description:
+        "Consulta y administra los ciclos de pastoreo y descanso de tus potreros.",
+    },
+    {
+      target: "potreros-nueva-rotacion-btn",
+      title: "Registrar Rotación",
+      description:
+        "Presiona este botón para programar una nueva rotación de potrero.",
+    },
+    {
+      target: "potreros-rotaciones-resultados",
+      title: "Listado de Rotaciones",
+      description: "Consulta las rotaciones registradas, sus fechas y estados.",
+    },
+    {
+      target: "potreros-content-asignaciones",
+      title: "Gestión de Asignaciones",
+      description:
+        "Administra la relación entre los animales y los potreros donde se encuentran.",
+    },
+    {
+      target: "potreros-nueva-asignacion-btn",
+      title: "Asignar Animales",
+      description:
+        "Utiliza este botón para registrar uno o varios animales en un potrero.",
+    },
+    {
+      target: "potreros-asignaciones-filtro",
+      title: "Filtrar Asignaciones",
+      description:
+        "Selecciona un potrero para consultar las asignaciones de animales correspondientes.",
+    },
+    {
+      target: "potreros-asignaciones-select",
+      title: "Seleccionar Potrero",
+      description:
+        "Elige el potrero cuyas asignaciones de animales deseas consultar.",
+    },
+    {
+      target: "potreros-asignaciones-resultados",
+      title: "Animales Asignados",
+      description:
+        "Aquí puedes consultar los animales asignados a los potreros y gestionar sus movimientos.",
+    },
+  ],
   "/cultivos": [
     {
       target: "id-cultivo-container",
@@ -1816,6 +1996,50 @@ export const agroClientesSteps: Record<string, TourStep[]> = {
       title: "Resumen de Partos",
       description:
         "Aquí puedes consultar información adicional y detalles de los partos registrados.",
+    },
+  ],
+  "/destetes": [
+    {
+      target: "destetes-header",
+      title: "Control de Destetes",
+      description:
+        "Desde aquí puedes programar, consultar y monitorear los destetes de tus animales.",
+    },
+    {
+      target: "destetes-nuevo-btn",
+      title: "Nuevo Destete",
+      description:
+        "Utiliza este botón para programar un nuevo destete para uno de tus animales.",
+    },
+    {
+      target: "destetes-filtros",
+      title: "Filtros de Búsqueda",
+      description:
+        "Utiliza los filtros para buscar destetes según su estado o información del animal.",
+    },
+    {
+      target: "destetes-resumen",
+      title: "Resumen de Destetes",
+      description:
+        "Aquí puedes consultar las estadísticas principales de los destetes registrados.",
+    },
+    {
+      target: "destetes-lista",
+      title: "Destetes Registrados",
+      description:
+        "En esta sección puedes consultar los destetes programados, realizados o cancelados.",
+    },
+    {
+      target: "destetes-marcar-btn",
+      title: "Registrar Destete Realizado",
+      description:
+        "Utiliza esta opción cuando hayas realizado el destete para registrar la fecha y el peso del animal.",
+    },
+    {
+      target: "destetes-edit-btn",
+      title: "Editar Destete",
+      description:
+        "Utiliza este botón para modificar la información de un destete programado.",
     },
   ],
   "/perfil": [

@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import useGetPotreros from "@/hooks/potreros/useGetPotreros";
 import { Potrero } from "@/api/potreros/interfaces/obtener-potreros.interface";
+import { useTranslations } from "next-intl";
 
 interface Props {
   onClose: () => void;
@@ -47,6 +48,7 @@ const FormPotrerosRotacion = ({
   onClose,
   isEdit,
 }: Props) => {
+  const t = useTranslations("formPotrerosRotacion");
   const queryClient = useQueryClient();
   const [offset, setOffset] = useState(1);
   const [potrerosCargados, setPotrerosCargados] = useState<Potrero[]>([]);
@@ -166,9 +168,7 @@ const FormPotrerosRotacion = ({
       onClose();
 
       toast.success(
-        esEdicion
-          ? "La rotación fue actualizada correctamente."
-          : "La rotación fue registrada correctamente.",
+        esEdicion ? t("toasts.updateSuccess") : t("toasts.createSuccess"),
       );
     },
 
@@ -180,11 +180,11 @@ const FormPotrerosRotacion = ({
           ? messages[0]
           : typeof messages === "string"
             ? messages
-            : "Error al guardar la rotación.";
+            : t("toasts.errorDefault");
 
         toast.error(errorMessage);
       } else {
-        toast.error("Ocurrió un error, inténtalo de nuevo.");
+        toast.error(t("toasts.errorGeneric"));
       }
     },
   });
@@ -202,20 +202,22 @@ const FormPotrerosRotacion = ({
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="space-y-4">
         <div>
-          <h3 className="text-sm font-semibold">Información general</h3>
+          <h3 className="text-sm font-semibold">{t("general.title")}</h3>
           <p className="text-xs text-muted-foreground">
-            Selecciona el potrero donde se realizará la rotación.
+            {t("general.description")}
           </p>
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Potrero *</label>
+          <label className="text-sm font-medium">
+            {t("general.paddockLabel")}
+          </label>
 
           <Controller
             name="potreroId"
             control={control}
             rules={{
-              required: esEdicion ? false : "Debes seleccionar un potrero.",
+              required: esEdicion ? false : t("validation.paddockRequired"),
             }}
             render={({ field }) => (
               <Select
@@ -224,7 +226,7 @@ const FormPotrerosRotacion = ({
                 disabled={esEdicion}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Seleccionar potrero" />
+                  <SelectValue placeholder={t("general.paddockPlaceholder")} />
                 </SelectTrigger>
 
                 <SelectContent>
@@ -242,7 +244,7 @@ const FormPotrerosRotacion = ({
                   {isFetching && (
                     <div className="flex items-center justify-center gap-2 py-3 text-xs text-muted-foreground">
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Cargando potreros...
+                      {t("general.loadingPaddocks")}
                     </div>
                   )}
 
@@ -257,7 +259,7 @@ const FormPotrerosRotacion = ({
                         onClick={() => setOffset((prev) => prev + 1)}
                       >
                         <ChevronDown className="h-4 w-4" />
-                        Ver más potreros
+                        {t("general.loadMore")}
                       </Button>
                     </div>
                   )}
@@ -274,7 +276,7 @@ const FormPotrerosRotacion = ({
 
           {esEdicion && (
             <p className="text-xs text-muted-foreground">
-              El potrero no se puede cambiar desde esta edición.
+              {t("general.cannotChangePaddock")}
             </p>
           )}
         </div>
@@ -284,26 +286,28 @@ const FormPotrerosRotacion = ({
         <div>
           <h3 className="flex items-center gap-2 text-sm font-semibold">
             <CalendarDays className="h-4 w-4 text-[#0D9488]" />
-            Programación de la rotación
+            {t("schedule.title")}
           </h3>
           <p className="text-xs text-muted-foreground">
-            Define el período durante el cual los animales ocuparán el potrero.
+            {t("schedule.description")}
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label className="text-sm font-medium">Fecha de inicio *</label>
+            <label className="text-sm font-medium">
+              {t("schedule.startLabel")}
+            </label>
 
             <Input
               type="date"
               {...register("fecha_inicio", {
-                required: "La fecha de inicio es obligatoria.",
+                required: t("validation.startRequired"),
                 validate: (value) => {
                   const fechaFin = getValues("fecha_fin");
 
                   if (fechaFin && value > fechaFin) {
-                    return "La fecha de inicio no puede ser posterior a la fecha de finalización.";
+                    return t("validation.startAfterEnd");
                   }
 
                   return true;
@@ -320,18 +324,18 @@ const FormPotrerosRotacion = ({
 
           <div className="space-y-2">
             <label className="text-sm font-medium">
-              Fecha de finalización *
+              {t("schedule.endLabel")}
             </label>
 
             <Input
               type="date"
               {...register("fecha_fin", {
-                required: "La fecha de finalización es obligatoria.",
+                required: t("validation.endRequired"),
                 validate: (value) => {
                   const fechaInicio = getValues("fecha_inicio");
 
                   if (fechaInicio && value < fechaInicio) {
-                    return "La fecha de finalización no puede ser anterior a la fecha de inicio.";
+                    return t("validation.endBeforeStart");
                   }
 
                   return true;
@@ -352,10 +356,10 @@ const FormPotrerosRotacion = ({
         <div>
           <h3 className="flex items-center gap-2 text-sm font-semibold">
             <Sprout className="h-4 w-4 text-[#0D9488]" />
-            Manejo ganadero
+            {t("livestock.title")}
           </h3>
           <p className="text-xs text-muted-foreground">
-            Registra la cantidad de animales y el período de descanso.
+            {t("livestock.description")}
           </p>
         </div>
 
@@ -363,23 +367,22 @@ const FormPotrerosRotacion = ({
           <div className="space-y-2">
             <label className="flex items-center gap-2 text-sm font-medium">
               <PawPrint className="h-4 w-4 text-muted-foreground" />
-              Cantidad de animales
+              {t("livestock.animalCountLabel")}
             </label>
 
             <Input
               type="number"
               min="0"
               step="1"
-              placeholder="Ej. 25"
+              placeholder={t("livestock.animalCountPlaceholder")}
               {...register("cantidad_animales", {
                 setValueAs: (value) => (value === "" ? 0 : Number(value)),
                 min: {
                   value: 0,
-                  message: "La cantidad no puede ser negativa.",
+                  message: t("validation.animalCountMin"),
                 },
                 validate: (value) =>
-                  Number.isInteger(value) ||
-                  "La cantidad debe ser un número entero.",
+                  Number.isInteger(value) || t("validation.animalCountInteger"),
               })}
             />
 
@@ -393,25 +396,25 @@ const FormPotrerosRotacion = ({
           <div className="space-y-2">
             <label className="flex items-center gap-2 text-sm font-medium">
               <Sprout className="h-4 w-4 text-muted-foreground" />
-              Días de descanso
+              {t("livestock.restDaysLabel")}
             </label>
 
             <Input
               type="number"
               min="0"
               step="1"
-              placeholder="Ej. 30"
+              placeholder={t("livestock.restDaysPlaceholder")}
               {...register("dias_descanso", {
                 setValueAs: (value) =>
                   value === "" ? undefined : Number(value),
                 min: {
                   value: 0,
-                  message: "Los días de descanso no pueden ser negativos.",
+                  message: t("validation.restDaysMin"),
                 },
                 validate: (value) =>
                   value === undefined ||
                   Number.isInteger(value) ||
-                  "Los días de descanso deben ser un número entero.",
+                  t("validation.restDaysInteger"),
               })}
             />
 
@@ -428,12 +431,14 @@ const FormPotrerosRotacion = ({
         <div>
           <h3 className="flex items-center gap-2 text-sm font-semibold">
             <Fence className="h-4 w-4 text-[#0D9488]" />
-            Estado y observaciones
+            {t("status.title")}
           </h3>
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Estado de la rotación</label>
+          <label className="text-sm font-medium">
+            {t("status.statusLabel")}
+          </label>
 
           <Controller
             name="estado"
@@ -441,24 +446,24 @@ const FormPotrerosRotacion = ({
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Seleccionar estado" />
+                  <SelectValue placeholder={t("status.statusPlaceholder")} />
                 </SelectTrigger>
 
                 <SelectContent>
                   <SelectItem value={EstadoRotacion.PROGRAMADA}>
-                    Programada
+                    {t("status.estados.programada")}
                   </SelectItem>
 
                   <SelectItem value={EstadoRotacion.EN_CURSO}>
-                    En curso
+                    {t("status.estados.enCurso")}
                   </SelectItem>
 
                   <SelectItem value={EstadoRotacion.COMPLETADA}>
-                    Completada
+                    {t("status.estados.completada")}
                   </SelectItem>
 
                   <SelectItem value={EstadoRotacion.CANCELADA}>
-                    Cancelada
+                    {t("status.estados.cancelada")}
                   </SelectItem>
                 </SelectContent>
               </Select>
@@ -467,10 +472,12 @@ const FormPotrerosRotacion = ({
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Observaciones</label>
+          <label className="text-sm font-medium">
+            {t("status.observationsLabel")}
+          </label>
 
           <Textarea
-            placeholder="Describe las condiciones del pastoreo, manejo de animales u otras observaciones..."
+            placeholder={t("status.observationsPlaceholder")}
             rows={3}
             maxLength={2000}
             {...register("observaciones")}
@@ -491,7 +498,7 @@ const FormPotrerosRotacion = ({
           onClick={onClose}
           disabled={mutation.isPending}
         >
-          Cancelar
+          {t("buttons.cancel")}
         </Button>
 
         <Button
@@ -506,10 +513,10 @@ const FormPotrerosRotacion = ({
           )}
 
           {mutation.isPending
-            ? "Guardando..."
+            ? t("buttons.saving")
             : esEdicion
-              ? "Actualizar rotación"
-              : "Registrar rotación"}
+              ? t("buttons.update")
+              : t("buttons.register")}
         </Button>
       </div>
     </form>

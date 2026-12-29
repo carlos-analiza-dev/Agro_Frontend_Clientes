@@ -14,6 +14,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Potrero } from "@/api/potreros/interfaces/obtener-potreros.interface";
+import { useTranslations } from "next-intl";
 
 interface Props {
   potreros: Potrero[] | undefined;
@@ -84,6 +85,8 @@ const MapaPotreros = ({
   onEditarPotrero,
   altura = "h-[520px]",
 }: Props) => {
+  const t = useTranslations("mapaPotreros");
+
   const potrerosConGeometria = useMemo(
     () =>
       (potreros ?? [])
@@ -124,7 +127,7 @@ const MapaPotreros = ({
           className="h-full w-full"
         >
           <LayersControl position="topright">
-            <LayersControl.BaseLayer checked name="Satélite">
+            <LayersControl.BaseLayer checked name={t("layers.satellite")}>
               <TileLayer
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                 attribution="Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics"
@@ -133,7 +136,7 @@ const MapaPotreros = ({
               />
             </LayersControl.BaseLayer>
 
-            <LayersControl.BaseLayer name="Calles">
+            <LayersControl.BaseLayer name={t("layers.streets")}>
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 attribution="&copy; OpenStreetMap contributors"
@@ -142,7 +145,7 @@ const MapaPotreros = ({
               />
             </LayersControl.BaseLayer>
 
-            <LayersControl.Overlay checked name="Etiquetas">
+            <LayersControl.Overlay checked name={t("layers.labels")}>
               <TileLayer
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
                 maxNativeZoom={18}
@@ -178,21 +181,29 @@ const MapaPotreros = ({
                   <div className="space-y-1 text-sm">
                     <strong className="text-base">{potrero.nombre}</strong>
                     <p className="text-xs text-gray-500">
-                      {potrero.finca?.nombre_finca ?? "Sin finca"}
+                      {potrero.finca?.nombre_finca ?? t("sinFinca")}
                     </p>
 
                     <hr />
 
-                    <p>Estado: {potrero.estado}</p>
-                    <p>Área: {potrero.area_hectareas} ha</p>
-                    <p>Pastura: {potrero.tipo_pastura || "No especificada"}</p>
                     <p>
-                      Capacidad: {potrero.capacidad_carga}{" "}
+                      {t("popup.status")}: {potrero.estado}
+                    </p>
+                    <p>
+                      {t("popup.area")}: {potrero.area_hectareas} ha
+                    </p>
+                    <p>
+                      {t("popup.pasture")}:{" "}
+                      {potrero.tipo_pastura || t("popup.pastureNotSpecified")}
+                    </p>
+                    <p>
+                      {t("popup.capacity")}: {potrero.capacidad_carga}{" "}
                       {potrero.unidad_capacidad}
                     </p>
                     <p>
-                      Descanso recomendado: {potrero.dias_descanso_recomendado}{" "}
-                      días
+                      {t("popup.recommendedRest", {
+                        days: potrero.dias_descanso_recomendado,
+                      })}
                     </p>
 
                     {onEditarPotrero && (
@@ -201,7 +212,7 @@ const MapaPotreros = ({
                         onClick={() => onEditarPotrero(potrero)}
                         className="mt-2 w-full rounded-md bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-700"
                       >
-                        Editar potrero
+                        {t("popup.editPaddock")}
                       </button>
                     )}
                   </div>
@@ -228,7 +239,7 @@ const MapaPotreros = ({
                   <br />
                   {potrero.nombre}
                   <br />
-                  {marcador.tipo || "GENERAL"}
+                  {marcador.tipo || t("markerGeneral")}
                 </Popup>
               </CircleMarker>
             )),
@@ -242,7 +253,7 @@ const MapaPotreros = ({
                 className="inline-block h-3 w-3 rounded-sm"
                 style={{ backgroundColor: relleno }}
               />
-              {estado}
+              {t(`estados.${estado}`)}
             </div>
           ))}
         </div>
@@ -250,8 +261,7 @@ const MapaPotreros = ({
 
       {sinGeometria > 0 && (
         <p className="text-xs text-muted-foreground">
-          {sinGeometria} potrero(s) no tienen perímetro registrado y no se
-          muestran en el mapa.
+          {t("sinGeometria", { count: sinGeometria })}
         </p>
       )}
     </div>

@@ -7,8 +7,10 @@ import { useFincasPropietarios } from "@/hooks/fincas/useFincasPropietarios";
 import useGetPotrerosById from "@/hooks/potreros/useGetPotrerosById";
 import { useAuthStore } from "@/providers/store/useAuthStore";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 const EditarPotreroPage = () => {
+  const t = useTranslations("editarPotreroPage");
   const { cliente } = useAuthStore();
   const propietarioId = cliente?.id ?? "";
 
@@ -23,9 +25,7 @@ const EditarPotreroPage = () => {
   if (!potreroId) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-sm text-destructive">
-          No se proporcionó el identificador del potrero.
-        </p>
+        <p className="text-sm text-destructive">{t("missingId")}</p>
       </div>
     );
   }
@@ -37,9 +37,7 @@ const EditarPotreroPage = () => {
   if (isError || !potrero) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-sm text-destructive">
-          No se pudo encontrar el potrero solicitado.
-        </p>
+        <p className="text-sm text-destructive">{t("notFound")}</p>
       </div>
     );
   }
@@ -48,14 +46,14 @@ const EditarPotreroPage = () => {
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 py-4">
         <div className="mb-6 flex items-center gap-3">
-          <h1 className="text-2xl font-bold">Editar Potrero</h1>
+          <h1 className="text-2xl font-bold">{t("title")}</h1>
         </div>
 
         <Card className="border-t-4 border-t-primary shadow-lg">
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Editando Potrero</CardTitle>
+            <CardTitle className="text-lg">{t("cardTitle")}</CardTitle>
             <p className="text-sm text-muted-foreground">
-              Completa los datos para editar el potrero.
+              {t("cardDescription")}
             </p>
           </CardHeader>
 

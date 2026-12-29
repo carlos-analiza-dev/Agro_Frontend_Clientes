@@ -18,15 +18,27 @@ import { CreateDesteteAnimalInterface } from "@/api/destetes/interfaces/create-d
 import { editarDesteteAnimal } from "@/api/destetes/accions/editar-destete";
 import { toast } from "react-toastify";
 import { StatCard } from "@/components/generics/StatCard";
+import Modal from "@/components/generics/Modal";
+import FormAddDestete from "./ui/FormAddDestete";
+import { Destete } from "@/api/destetes/interfaces/obtener-destetes.interface";
+import { isAxiosError } from "axios";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 const DestetesPage = () => {
+  const t = useTranslations("destetesPage");
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [pagina, setPagina] = useState(1);
   const [busqueda, setBusqueda] = useState("");
   const [estado, setEstado] = useState<EstadoDestete | "todos">(
     EstadoDestete.PROGRAMADO,
   );
-
+  const [openDesteteForm, setOpenDesteteForm] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
+  const [selectedDestete, setSelectedDestete] = useState<Destete | undefined>(
+    undefined,
+  );
   const isMobile = useMediaQuery("(max-width: 768px)");
   const { data: destetes, isLoading } = useGetDestetes({
     offset: pagina,
@@ -62,28 +74,38 @@ const DestetesPage = () => {
     setPagina(1);
   };
 
+  const handleEditDestete = (destete: Destete) => {
+    if (isMobile) {
+      router.push(`/destetes/edicion-destete?id=${destete.id}`);
+    } else {
+      setOpenDesteteForm(true);
+      setIsEdit(true);
+      setSelectedDestete(destete);
+    }
+  };
+
   const filtrosEstados = [
     {
       value: "todos" as const,
-      label: "Todos",
+      label: t("filters.all"),
       icon: Baby,
       cantidad: total,
     },
     {
       value: EstadoDestete.PROGRAMADO,
-      label: "Programados",
+      label: t("filters.scheduled"),
       icon: Clock3,
       cantidad: programados,
     },
     {
       value: EstadoDestete.REALIZADO,
-      label: "Realizados",
+      label: t("filters.completed"),
       icon: CheckCircle2,
       cantidad: realizados,
     },
     {
       value: EstadoDestete.CANCELADO,
-      label: "Cancelados",
+      label: t("filters.cancelled"),
       icon: XCircle,
       cantidad: cancelados,
     },
@@ -102,9 +124,23 @@ const DestetesPage = () => {
       queryClient.invalidateQueries({
         queryKey: ["destetes"],
       });
-      toast.success(
-        "El peso del destete y estado se han actualizado correctamente",
-      );
+
+      toast.success(t("toasts.updateSuccess"));
+    },
+
+    onError: (error) => {
+      if (isAxiosError(error)) {
+        const messages = error.response?.data?.message;
+        const errorMessage = Array.isArray(messages)
+          ? messages[0]
+          : typeof messages === "string"
+            ? messages
+            : t("toasts.errorDefault");
+
+        toast.error(errorMessage);
+      } else {
+        toast.error(t("toasts.errorGeneric"));
+      }
     },
   });
 
@@ -114,91 +150,110 @@ const DestetesPage = () => {
       fecha_destete: string;
       peso_destete: number;
     },
-  ) => {
-    await mutationEdit.mutateAsync({
-      id,
-      data: {
-        fecha_destete: datos.fecha_destete,
-        peso_destete: datos.peso_destete,
-        estado: EstadoDestete.REALIZADO,
-      },
-    });
+  ): Promise<void> => {
+    try {
+      await mutationEdit.mutateAsync({
+        id,
+        data: {
+          fecha_destete: datos.fecha_destete,
+          peso_destete: datos.peso_destete,
+          estado: EstadoDestete.REALIZADO,
+        },
+      });
+    } catch {}
   };
+
+  const tituloListado =
+    estado === "todos"
+      ? t("list.allTitle")
+      : estado === EstadoDestete.PROGRAMADO
+        ? t("list.scheduledTitle")
+        : estado === EstadoDestete.REALIZADO
+          ? t("list.completedTitle")
+          : t("list.cancelledTitle");
 
   return (
     <div
       id="id-destete-container"
       className="container mx-auto space-y-6 p-4 md:p-6"
     >
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div
+        id="destetes-header"
+        className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+      >
         <TitlePage
-          title="Destete Animal"
-          description="Programa, registra y controla el destete de tus animales."
+          id_title="destetes-page-title"
+          title={t("title")}
+          description={t("description")}
           Icon={Baby}
         />
 
         <ButtonAdd
-          title="Ingresar Destete"
+          id="destetes-nuevo-btn"
+          title={t("newButton")}
           Icon={Baby}
-          action={() => {}}
+          action={() => {
+            setIsEdit(false);
+            setSelectedDestete(undefined);
+            setOpenDesteteForm(true);
+          }}
           className="bg-green-600 hover:bg-green-700"
-          id="id-destete-add-button"
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div
+        id="destetes-resumen"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
         <StatCard
-          title="Total de destetes"
+          title={t("stats.total")}
           value={total}
           icon={Baby}
           gradientFrom="from-blue-50"
           gradientTo="to-blue-100"
           iconColor="text-blue-600"
           textColor="text-blue-900"
-          id="stat-total-destetes"
         />
 
         <StatCard
-          title="Programados"
+          title={t("stats.scheduled")}
           value={programados}
           icon={Clock3}
           gradientFrom="from-amber-50"
           gradientTo="to-amber-100"
           iconColor="text-amber-600"
           textColor="text-amber-900"
-          id="stat-destetes-programados"
         />
 
         <StatCard
-          title="Realizados"
+          title={t("stats.completed")}
           value={realizados}
           icon={CheckCircle2}
           gradientFrom="from-green-50"
           gradientTo="to-green-100"
           iconColor="text-green-600"
           textColor="text-green-900"
-          id="stat-destetes-realizados"
         />
 
         <StatCard
-          title="Cancelados"
+          title={t("stats.cancelled")}
           value={cancelados}
           icon={XCircle}
           gradientFrom="from-red-50"
           gradientTo="to-red-100"
           iconColor="text-red-600"
           textColor="text-red-900"
-          id="stat-destetes-cancelados"
         />
       </div>
 
-      <Card className="shadow-sm">
+      <Card id="destetes-filtros" className="shadow-sm">
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+
               <Input
-                placeholder="Buscar por identificador o nombre del animal..."
+                placeholder={t("searchPlaceholder")}
                 value={busqueda}
                 onChange={(e) => handleBusqueda(e.target.value)}
                 className="pl-9"
@@ -217,7 +272,7 @@ const DestetesPage = () => {
                 className="gap-1"
               >
                 <XCircle className="h-4 w-4" />
-                Limpiar
+                {t("clear")}
               </Button>
             )}
           </div>
@@ -226,9 +281,9 @@ const DestetesPage = () => {
 
       <div className="space-y-4">
         <div>
-          <h3 className="font-semibold">Estados de destete</h3>
+          <h3 className="font-semibold">{t("statusFilter.title")}</h3>
           <p className="text-xs text-muted-foreground">
-            Selecciona un estado para filtrar los registros.
+            {t("statusFilter.description")}
           </p>
         </div>
 
@@ -240,6 +295,7 @@ const DestetesPage = () => {
             return (
               <button
                 key={filtro.value}
+                type="button"
                 onClick={() => handleEstado(filtro.value)}
                 className={`flex items-center justify-between gap-2 rounded-lg border p-3 transition-all ${
                   activo
@@ -248,18 +304,11 @@ const DestetesPage = () => {
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${
-                      activo ? "text-green-700" : "text-muted-foreground"
-                    }`}
-                  />
+                  <Icon className="h-4 w-4 shrink-0" />
                   <span className="text-sm font-medium">{filtro.label}</span>
                 </div>
 
-                <Badge
-                  variant={activo ? "default" : "secondary"}
-                  className={activo ? "bg-green-600 hover:bg-green-600" : ""}
-                >
+                <Badge variant={activo ? "default" : "secondary"}>
                   {filtro.cantidad}
                 </Badge>
               </button>
@@ -271,23 +320,15 @@ const DestetesPage = () => {
       <section className="min-w-0 space-y-4">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-lg font-semibold">
-              {estado === "todos"
-                ? "Todos los destetes"
-                : estado === EstadoDestete.PROGRAMADO
-                  ? "Destetes programados"
-                  : estado === EstadoDestete.REALIZADO
-                    ? "Destetes realizados"
-                    : "Destetes cancelados"}
-            </h2>
+            <h2 className="text-lg font-semibold">{tituloListado}</h2>
 
             <p className="text-sm text-muted-foreground">
-              Consulta el seguimiento y estado de cada animal.
+              {t("list.description")}
             </p>
           </div>
 
           <Badge variant="secondary" className="w-fit">
-            {total} registros
+            {t("list.records", { count: total })}
           </Badge>
         </div>
 
@@ -310,16 +351,15 @@ const DestetesPage = () => {
                 <Baby className="h-9 w-9 text-green-600" />
               </div>
 
-              <h3 className="font-semibold">No hay destetes registrados</h3>
+              <h3 className="font-semibold">{t("empty.title")}</h3>
 
               <p className="mt-1 max-w-md text-sm text-muted-foreground">
-                No existen registros que coincidan con los filtros
-                seleccionados.
+                {t("empty.description")}
               </p>
             </CardContent>
           </Card>
         ) : (
-          <div className="grid gap-4">
+          <div id="destetes-lista" className="grid gap-4">
             {registros.map((destete) => (
               <ResultsDestetes
                 key={destete.id}
@@ -327,6 +367,7 @@ const DestetesPage = () => {
                 animal={destete.animal}
                 isMobile={isMobile}
                 onMarcarDestete={handleMarcarDestete}
+                handleEditDestete={handleEditDestete}
               />
             ))}
           </div>
@@ -335,7 +376,12 @@ const DestetesPage = () => {
         {!isLoading && meta && meta.totalPages > 1 && (
           <div className="flex flex-col items-center justify-between gap-3 border-t pt-4 sm:flex-row">
             <p className="text-sm text-muted-foreground">
-              Página {meta.offset} de {meta.totalPages} · {meta.total} registros
+              {t("pagination.page", {
+                current: meta.offset,
+                totalPages: meta.totalPages,
+              })}
+              {" · "}
+              {t("pagination.records", { count: meta.total })}
             </p>
 
             <Paginacion
@@ -346,6 +392,31 @@ const DestetesPage = () => {
           </div>
         )}
       </section>
+
+      <Modal
+        open={openDesteteForm}
+        onOpenChange={setOpenDesteteForm}
+        title={isEdit ? t("modals.editTitle") : t("modals.addTitle")}
+        description={
+          isEdit ? t("modals.editDescription") : t("modals.addDescription")
+        }
+        height="auto"
+        size="2xl"
+        showCloseButton={false}
+      >
+        <FormAddDestete
+          onSuccess={() => {
+            setOpenDesteteForm(false);
+          }}
+          onClose={() => {
+            setOpenDesteteForm(false);
+            setIsEdit(false);
+            setSelectedDestete(undefined);
+          }}
+          isEdit={isEdit}
+          destete={selectedDestete}
+        />
+      </Modal>
     </div>
   );
 };

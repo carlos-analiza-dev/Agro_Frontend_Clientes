@@ -7,6 +7,7 @@ import { Pencil, MapPin, Ruler, PawPrint, Trees } from "lucide-react";
 
 import SelectorEstadoPotrero from "./SelectorEstadoPotrero";
 import EstadosPotrerosBadge from "./EstadosPotrerosBadge";
+import { useTranslations } from "next-intl";
 
 interface Props {
   potreros: Potrero[] | undefined;
@@ -22,6 +23,7 @@ const CardsPotreros = ({
   handleEditPotrero,
   onChangeEstado,
 }: Props) => {
+  const t = useTranslations("cardsPotreros");
   const potrerosFiltrados = potreros ?? [];
 
   if (potrerosFiltrados.length === 0) {
@@ -29,10 +31,10 @@ const CardsPotreros = ({
       <div className="flex flex-col items-center justify-center rounded-xl border border-dashed py-12 text-center">
         <Trees className="mb-3 h-10 w-10 text-muted-foreground" />
 
-        <p className="font-medium">No se encontraron potreros</p>
+        <p className="font-medium">{t("emptyTitle")}</p>
 
         <p className="mt-1 text-sm text-muted-foreground">
-          No hay potreros registrados para mostrar.
+          {t("emptyDescription")}
         </p>
       </div>
     );
@@ -52,7 +54,7 @@ const CardsPotreros = ({
               </h3>
 
               <p className="mt-1 text-sm text-muted-foreground">
-                {potrero.tipo_pastura || "Sin pastura registrada"}
+                {potrero.tipo_pastura || t("sinPastura")}
               </p>
             </div>
 
@@ -63,7 +65,7 @@ const CardsPotreros = ({
               onClick={() => handleEditPotrero(potrero)}
             >
               <Pencil className="h-4 w-4" />
-              <span className="sr-only">Editar potrero</span>
+              <span className="sr-only">{t("editarPotrero")}</span>
             </Button>
           </div>
 
@@ -72,7 +74,7 @@ const CardsPotreros = ({
 
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">
-                {potrero.finca?.nombre_finca ?? "Sin finca"}
+                {potrero.finca?.nombre_finca ?? t("sinFinca")}
               </p>
 
               {potrero.finca?.abreviatura && (
@@ -87,18 +89,18 @@ const CardsPotreros = ({
             <div className="rounded-lg bg-muted/50 p-3">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Ruler className="h-4 w-4" />
-                <span className="text-xs">Área</span>
+                <span className="text-xs">{t("area")}</span>
               </div>
 
               <p className="mt-1 font-semibold">
-                {Number(potrero.area_hectareas).toFixed(2)} ha
+                {Number(potrero.area_hectareas).toFixed(2)} {t("unidadArea")}
               </p>
             </div>
 
             <div className="rounded-lg bg-muted/50 p-3">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <PawPrint className="h-4 w-4" />
-                <span className="text-xs">Animales</span>
+                <span className="text-xs">{t("animales")}</span>
               </div>
 
               <p className="mt-1 font-semibold">
@@ -110,7 +112,7 @@ const CardsPotreros = ({
           {/* Especies */}
           <div className="mt-4">
             <p className="mb-2 text-xs font-medium text-muted-foreground">
-              Especies manejadas
+              {t("especiesManejadas")}
             </p>
 
             <div className="flex flex-wrap gap-1.5">
@@ -122,21 +124,23 @@ const CardsPotreros = ({
                 ))
               ) : (
                 <span className="text-xs text-muted-foreground">
-                  Sin especies registradas
+                  {t("sinEspecies")}
                 </span>
               )}
             </div>
           </div>
 
           <div className="mt-4 flex items-center justify-between border-t pt-3">
-            <span className="text-sm text-muted-foreground">Estado actual</span>
+            <span className="text-sm text-muted-foreground">
+              {t("estadoActual")}
+            </span>
 
             <div>{EstadosPotrerosBadge(potrero.estado)}</div>
           </div>
 
           <div className="mt-3 border-t pt-3">
             <p className="mb-2 text-xs font-medium text-muted-foreground">
-              Cambiar estado del potrero
+              {t("cambiarEstado")}
             </p>
 
             <SelectorEstadoPotrero

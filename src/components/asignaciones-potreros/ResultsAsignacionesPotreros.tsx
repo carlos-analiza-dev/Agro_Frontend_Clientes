@@ -9,6 +9,7 @@ import {
 
 import Paginacion from "@/components/generics/Paginacion";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 interface Props {
   asignaciones: ResponseAsignacionPotrerosInterface | undefined;
@@ -19,13 +20,6 @@ interface Props {
   handelCambiarPotrero: (asignacion: PotreroAsignacion) => void;
 }
 
-const formatearFecha = (fecha?: string | null) => {
-  if (!fecha) return "Sin fecha";
-
-  const [year, month, day] = fecha.split("-");
-  return `${day}/${month}/${year}`;
-};
-
 const ResultsAsignacionesPotreros = ({
   asignaciones,
   isMobile,
@@ -34,6 +28,15 @@ const ResultsAsignacionesPotreros = ({
   handelEditAsignacion,
   handelCambiarPotrero,
 }: Props) => {
+  const t = useTranslations("resultsAsignacionesPotreros");
+
+  const formatearFecha = (fecha?: string | null) => {
+    if (!fecha) return t("sinFecha");
+
+    const [year, month, day] = fecha.split("-");
+    return `${day}/${month}/${year}`;
+  };
+
   const data = asignaciones?.data ?? [];
   const totalPages = asignaciones?.meta?.totalPages ?? 1;
   const total = asignaciones?.meta?.total ?? 0;
@@ -42,9 +45,9 @@ const ResultsAsignacionesPotreros = ({
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-12 text-center">
         <PawPrint className="mb-3 h-10 w-10 text-muted-foreground" />
-        <p className="font-medium">No hay animales asignados</p>
+        <p className="font-medium">{t("emptyTitle")}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          No se encontraron asignaciones para el potrero seleccionado.
+          {t("emptyDescription")}
         </p>
       </div>
     );
@@ -63,11 +66,12 @@ const ResultsAsignacionesPotreros = ({
                 <div className="min-w-0">
                   <p className="font-semibold">
                     {asignacion.animal?.nombre_animal?.trim() ||
-                      "Animal sin nombre"}
+                      t("animalSinNombre")}
                   </p>
 
                   <p className="text-sm text-muted-foreground">
-                    Identificador: {asignacion.animal?.identificador ?? "N/A"}
+                    {t("identificador")}:{" "}
+                    {asignacion.animal?.identificador ?? "N/A"}
                   </p>
                 </div>
 
@@ -78,19 +82,19 @@ const ResultsAsignacionesPotreros = ({
                       : "bg-muted text-muted-foreground"
                   }`}
                 >
-                  {asignacion.activo ? "Activo" : "Finalizado"}
+                  {asignacion.activo ? t("activo") : t("finalizado")}
                 </span>
               </div>
 
               <div className="flex items-center gap-2 text-sm">
                 <Fence className="h-4 w-4 text-muted-foreground" />
-                <span>{asignacion.potrero?.nombre ?? "Sin potrero"}</span>
+                <span>{asignacion.potrero?.nombre ?? t("sinPotrero")}</span>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <p className="text-xs text-muted-foreground">
-                    Fecha de entrada
+                    {t("fechaEntrada")}
                   </p>
                   <p className="text-sm font-medium">
                     {formatearFecha(asignacion.fecha_entrada)}
@@ -99,7 +103,7 @@ const ResultsAsignacionesPotreros = ({
 
                 <div>
                   <p className="text-xs text-muted-foreground">
-                    Fecha de salida
+                    {t("fechaSalida")}
                   </p>
                   <p className="text-sm font-medium">
                     {formatearFecha(asignacion.fecha_salida)}
@@ -122,7 +126,7 @@ const ResultsAsignacionesPotreros = ({
                   onClick={() => handelCambiarPotrero(asignacion)}
                 >
                   <ArrowRightLeft className="mr-2 h-4 w-4" />
-                  Cambiar potrero
+                  {t("cambiarPotrero")}
                 </Button>
 
                 <Button
@@ -132,7 +136,7 @@ const ResultsAsignacionesPotreros = ({
                   onClick={() => handelEditAsignacion(asignacion)}
                 >
                   <Pencil className="mr-2 h-4 w-4" />
-                  Editar
+                  {t("editar")}
                 </Button>
               </div>
             </div>
@@ -143,14 +147,22 @@ const ResultsAsignacionesPotreros = ({
           <table className="w-full text-sm">
             <thead className="bg-muted/50">
               <tr className="border-b text-left">
-                <th className="px-4 py-3 font-medium">Animal</th>
-                <th className="px-4 py-3 font-medium">Identificador</th>
-                <th className="px-4 py-3 font-medium">Sexo</th>
-                <th className="px-4 py-3 font-medium">Potrero</th>
-                <th className="px-4 py-3 font-medium">Entrada</th>
-                <th className="px-4 py-3 font-medium">Salida</th>
-                <th className="px-4 py-3 font-medium">Estado</th>
-                <th className="px-4 py-3 text-center font-medium">Acciones</th>
+                <th className="px-4 py-3 font-medium">{t("headers.animal")}</th>
+                <th className="px-4 py-3 font-medium">
+                  {t("headers.identificador")}
+                </th>
+                <th className="px-4 py-3 font-medium">{t("headers.sexo")}</th>
+                <th className="px-4 py-3 font-medium">
+                  {t("headers.potrero")}
+                </th>
+                <th className="px-4 py-3 font-medium">
+                  {t("headers.entrada")}
+                </th>
+                <th className="px-4 py-3 font-medium">{t("headers.salida")}</th>
+                <th className="px-4 py-3 font-medium">{t("headers.estado")}</th>
+                <th className="px-4 py-3 text-center font-medium">
+                  {t("headers.acciones")}
+                </th>
               </tr>
             </thead>
 
@@ -162,7 +174,7 @@ const ResultsAsignacionesPotreros = ({
                 >
                   <td className="px-4 py-3 font-medium">
                     {asignacion.animal?.nombre_animal?.trim() ||
-                      "Animal sin nombre"}
+                      t("animalSinNombre")}
                   </td>
 
                   <td className="px-4 py-3">
@@ -174,7 +186,7 @@ const ResultsAsignacionesPotreros = ({
                   </td>
 
                   <td className="px-4 py-3">
-                    {asignacion.potrero?.nombre ?? "Sin potrero"}
+                    {asignacion.potrero?.nombre ?? t("sinPotrero")}
                   </td>
 
                   <td className="px-4 py-3">
@@ -193,7 +205,7 @@ const ResultsAsignacionesPotreros = ({
                           : "bg-muted text-muted-foreground"
                       }`}
                     >
-                      {asignacion.activo ? "Activo" : "Finalizado"}
+                      {asignacion.activo ? t("activo") : t("finalizado")}
                     </span>
                   </td>
 
@@ -203,7 +215,7 @@ const ResultsAsignacionesPotreros = ({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        title="Cambiar de potrero"
+                        title={t("cambiarPotrero")}
                         disabled={!asignacion.activo}
                         onClick={() => handelCambiarPotrero(asignacion)}
                       >
@@ -214,7 +226,7 @@ const ResultsAsignacionesPotreros = ({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        title="Editar asignación"
+                        title={t("editarAsignacion")}
                         onClick={() => handelEditAsignacion(asignacion)}
                       >
                         <Pencil className="h-4 w-4" />
@@ -230,9 +242,12 @@ const ResultsAsignacionesPotreros = ({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
-          Página {asignaciones?.meta?.offset ?? currentPage} de {totalPages}
+          {t("paginacion.pagina", {
+            current: asignaciones?.meta?.offset ?? currentPage,
+            total: totalPages,
+          })}
           {" · "}
-          {total} asignaciones registradas
+          {t("paginacion.registradas", { count: total })}
         </p>
 
         {totalPages > 1 && (

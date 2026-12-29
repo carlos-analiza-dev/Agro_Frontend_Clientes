@@ -4,8 +4,10 @@ import SkeletonCard from "@/components/generics/SkeletonCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import useGetAsignacionPotreroById from "@/hooks/asignacion-potreros/useGetAsignacionPotreroById";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 const CambiarPotrero = () => {
+  const t = useTranslations("cambiarPotreroPage");
   const searchParams = useSearchParams();
   const asignacionId = searchParams.get("id") ?? "";
   const {
@@ -18,9 +20,7 @@ const CambiarPotrero = () => {
   if (!asignacionId) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-sm text-destructive">
-          No se proporcionó el identificador de la asignacion.
-        </p>
+        <p className="text-sm text-destructive">{t("missingId")}</p>
       </div>
     );
   }
@@ -32,9 +32,7 @@ const CambiarPotrero = () => {
   if (isError || !asingacion) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-sm text-destructive">
-          No se pudo encontrar la asignacion solicitada.
-        </p>
+        <p className="text-sm text-destructive">{t("notFound")}</p>
       </div>
     );
   }
@@ -43,14 +41,14 @@ const CambiarPotrero = () => {
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 py-4">
         <div className="mb-6 flex items-center gap-3">
-          <h1 className="text-2xl font-bold">Cambiar Potrero</h1>
+          <h1 className="text-2xl font-bold">{t("title")}</h1>
         </div>
 
         <Card className="border-t-4 border-t-primary shadow-lg">
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Editando Potrero Asignado</CardTitle>
+            <CardTitle className="text-lg">{t("cardTitle")}</CardTitle>
             <p className="text-sm text-muted-foreground">
-              Completa los datos para editar la asignacion del potrero.
+              {t("cardDescription")}
             </p>
           </CardHeader>
 

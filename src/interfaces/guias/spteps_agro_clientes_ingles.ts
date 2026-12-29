@@ -79,6 +79,179 @@ export const agroClientesStepsEnglish: Record<string, TourStep[]> = {
       description: "Press this button to register a new farm in the system.",
     },
   ],
+  "/potreros": [
+    {
+      target: "potreros-container",
+      title: "Paddock Management",
+      description:
+        "Here you can manage your paddocks, grazing areas, and rotations across your farms.",
+    },
+    {
+      target: "potreros-header",
+      title: "Paddock Header",
+      description:
+        "Find the title and general description of the paddock management module.",
+    },
+    {
+      target: "potreros-estadisticas",
+      title: "Paddock Statistics",
+      description: "View a summary of your paddocks' status and distribution.",
+    },
+    {
+      target: "potreros-tabs-navigation",
+      title: "Paddock Navigation",
+      description:
+        "Use these tabs to access the summary, list, map, rotations, and assignments.",
+    },
+    {
+      target: "potreros-tab-resumen",
+      title: "Summary",
+      description:
+        "View general information about your paddocks and upcoming rotations.",
+    },
+    {
+      target: "potreros-tab-listado",
+      title: "Paddock List",
+      description: "Access the list of paddocks registered on your farms.",
+    },
+    {
+      target: "potreros-tab-mapa",
+      title: "Paddock Map",
+      description: "View your paddocks and their defined areas on a map.",
+    },
+    {
+      target: "potreros-tab-rotaciones",
+      title: "Rotations",
+      description: "Manage grazing and resting periods for your paddocks.",
+    },
+    {
+      target: "potreros-tab-asignaciones",
+      title: "Assignments",
+      description: "View and manage the animals assigned to each paddock.",
+    },
+    {
+      target: "potreros-content-resumen",
+      title: "Summary Dashboard",
+      description:
+        "Find relevant information about your paddock management in this section.",
+    },
+    {
+      target: "potreros-resumen-estados",
+      title: "Paddock Statuses",
+      description:
+        "See how many paddocks are available, occupied, resting, or under maintenance.",
+    },
+    {
+      target: "potreros-resumen-rotaciones",
+      title: "Upcoming Rotations",
+      description:
+        "Review scheduled rotations to help organize your animals' movements.",
+    },
+    {
+      target: "potreros-recientes-card",
+      title: "Recent Paddocks",
+      description:
+        "Quickly view the most recently registered paddocks on your farms.",
+    },
+    {
+      target: "potreros-content-listado",
+      title: "Paddock Management",
+      description:
+        "From here, you can view, search, filter, and manage your paddocks.",
+    },
+    {
+      target: "potreros-nuevo-btn",
+      title: "Register Paddock",
+      description:
+        "Click this button to register a new paddock on one of your farms.",
+    },
+    {
+      target: "potreros-filtros",
+      title: "Paddock Filters",
+      description: "Use the filters to find paddocks by farm and status.",
+    },
+    {
+      target: "potreros-busqueda",
+      title: "Search Paddocks",
+      description: "Enter a paddock name to find it quickly.",
+    },
+    {
+      target: "potreros-filtro-finca",
+      title: "Filter by Farm",
+      description: "Select a farm to view only the paddocks that belong to it.",
+    },
+    {
+      target: "potreros-filtro-estado",
+      title: "Filter by Status",
+      description:
+        "Filter paddocks by availability, occupancy, resting, or maintenance status.",
+    },
+    {
+      target: "potreros-tabla-container",
+      title: "Paddock Results",
+      description:
+        "This section displays the paddocks that match your selected filters.",
+    },
+    {
+      target: "potreros-content-mapa",
+      title: "Geographic View",
+      description:
+        "Access the map to identify the location and distribution of your paddocks.",
+    },
+    {
+      target: "potreros-mapa-container",
+      title: "Interactive Map",
+      description:
+        "Explore your paddock areas and view their distribution across the farm.",
+    },
+    {
+      target: "potreros-content-rotaciones",
+      title: "Rotation Management",
+      description:
+        "View and manage grazing and resting cycles for your paddocks.",
+    },
+    {
+      target: "potreros-nueva-rotacion-btn",
+      title: "Register Rotation",
+      description: "Click this button to schedule a new paddock rotation.",
+    },
+    {
+      target: "potreros-rotaciones-resultados",
+      title: "Rotation List",
+      description:
+        "View registered rotations, including their dates and statuses.",
+    },
+    {
+      target: "potreros-content-asignaciones",
+      title: "Assignment Management",
+      description:
+        "Manage the relationship between your animals and the paddocks where they are located.",
+    },
+    {
+      target: "potreros-nueva-asignacion-btn",
+      title: "Assign Animals",
+      description:
+        "Use this button to register one or more animals in a paddock.",
+    },
+    {
+      target: "potreros-asignaciones-filtro",
+      title: "Filter Assignments",
+      description:
+        "Select a paddock to view its corresponding animal assignments.",
+    },
+    {
+      target: "potreros-asignaciones-select",
+      title: "Select Paddock",
+      description:
+        "Choose the paddock whose animal assignments you want to view.",
+    },
+    {
+      target: "potreros-asignaciones-resultados",
+      title: "Assigned Animals",
+      description:
+        "View the animals assigned to your paddocks and manage their movements.",
+    },
+  ],
   "/cultivos": [
     {
       target: "id-cultivo-container",
@@ -1766,6 +1939,50 @@ export const agroClientesStepsEnglish: Record<string, TourStep[]> = {
       title: "Birth Summary",
       description:
         "Here you can check additional information and details of the registered births.",
+    },
+  ],
+  "/destetes": [
+    {
+      target: "destetes-header",
+      title: "Weaning Management",
+      description:
+        "From here you can schedule, view, and monitor the weaning of your animals.",
+    },
+    {
+      target: "destetes-nuevo-btn",
+      title: "New Weaning",
+      description:
+        "Use this button to schedule a new weaning record for one of your animals.",
+    },
+    {
+      target: "destetes-filtros",
+      title: "Search Filters",
+      description:
+        "Use the filters to search for weaning records by status or animal information.",
+    },
+    {
+      target: "destetes-resumen",
+      title: "Weaning Summary",
+      description:
+        "Here you can check the main statistics of your registered weaning records.",
+    },
+    {
+      target: "destetes-lista",
+      title: "Registered Weaning Records",
+      description:
+        "In this section you can view scheduled, completed, or canceled weaning records.",
+    },
+    {
+      target: "destetes-marcar-btn",
+      title: "Mark Weaning as Completed",
+      description:
+        "Use this option after completing the weaning process to record the animal's weaning date and weight.",
+    },
+    {
+      target: "destetes-edit-btn",
+      title: "Edit Weaning Record",
+      description:
+        "Use this button to update the information of a scheduled weaning record.",
     },
   ],
   "/perfil": [

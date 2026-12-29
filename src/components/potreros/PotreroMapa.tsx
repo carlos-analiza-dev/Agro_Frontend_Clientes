@@ -24,6 +24,7 @@ import { useMemo } from "react";
 import { booleanIntersects } from "@turf/boolean-intersects";
 import { lineString, point, polygon } from "@turf/helpers";
 import type { Feature, Polygon as GeoPolygon, Position } from "geojson";
+import { useTranslations } from "next-intl";
 
 interface Props {
   geometria?: GeometriaPotreroInterface;
@@ -113,6 +114,8 @@ const PotreroMapa = ({
   fincaId,
   potreroId,
 }: Props) => {
+  const t = useTranslations("potreroMapa");
+
   const [latitudManual, setLatitudManual] = useState("");
   const [longitudManual, setLongitudManual] = useState("");
   const { data: potreros } = useGetPotrerosByFinca(fincaId);
@@ -243,9 +246,7 @@ const PotreroMapa = ({
       setErrorGeometria("");
 
       if (!coordenadaValida(latitud, longitud)) {
-        setErrorGeometria(
-          "Ingresa coordenadas válidas. La latitud debe estar entre -90 y 90 y la longitud entre -180 y 180.",
-        );
+        setErrorGeometria(t("errors.invalidCoords"));
         return false;
       }
 
@@ -259,9 +260,7 @@ const PotreroMapa = ({
       );
 
       if (puntoOcupado) {
-        setErrorGeometria(
-          "Este punto pertenece al área de otro potrero. Selecciona otra ubicación.",
-        );
+        setErrorGeometria(t("errors.pointOccupied"));
         return false;
       }
 
@@ -278,9 +277,7 @@ const PotreroMapa = ({
         );
 
         if (segmentoOcupado) {
-          setErrorGeometria(
-            "El perímetro no puede atravesar ni tocar otro potrero.",
-          );
+          setErrorGeometria(t("errors.segmentOccupied"));
           return false;
         }
       }
@@ -298,9 +295,7 @@ const PotreroMapa = ({
         );
 
         if (existeInterseccion) {
-          setErrorGeometria(
-            "El área del nuevo potrero se superpone con otro potrero existente.",
-          );
+          setErrorGeometria(t("errors.polygonOverlap"));
           return false;
         }
       }
@@ -309,7 +304,7 @@ const PotreroMapa = ({
 
       return true;
     },
-    [actualizarPoligono, potrerosExistentes],
+    [actualizarPoligono, potrerosExistentes, t],
   );
 
   const manejarClic = useCallback(
@@ -352,7 +347,7 @@ const PotreroMapa = ({
               : "border bg-background hover:bg-muted"
           }`}
         >
-          Dibujar perímetro
+          {t("buttons.drawPerimeter")}
         </button>
 
         <button
@@ -364,7 +359,7 @@ const PotreroMapa = ({
               : "border bg-background hover:bg-muted"
           }`}
         >
-          Agregar marcadores
+          {t("buttons.addMarkers")}
         </button>
 
         <button
@@ -373,7 +368,7 @@ const PotreroMapa = ({
           onClick={deshacerPunto}
           className="rounded-md border px-3 py-2 text-sm disabled:opacity-40"
         >
-          Deshacer punto
+          {t("buttons.undoPoint")}
         </button>
 
         <button
@@ -382,22 +377,19 @@ const PotreroMapa = ({
           onClick={limpiarPoligono}
           className="rounded-md border border-red-200 px-3 py-2 text-sm text-red-600 disabled:opacity-40"
         >
-          Limpiar perímetro
+          {t("buttons.clearPerimeter")}
         </button>
       </div>
 
       <div className="rounded-lg border bg-muted/30 p-3">
         {modo === "POLIGONO" ? (
-          <p className="text-sm text-muted-foreground">
-            Haz clic sobre el mapa para agregar los vértices del potrero.
-            Necesitas al menos 3 puntos.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("hints.polygon")}</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             <input
               value={nombreMarcador}
               onChange={(event) => setNombreMarcador(event.target.value)}
-              placeholder="Nombre del marcador"
+              placeholder={t("marker.namePlaceholder")}
               className="h-10 rounded-md border bg-background px-3 text-sm"
             />
 
@@ -406,18 +398,18 @@ const PotreroMapa = ({
               onChange={(event) => setTipoMarcador(event.target.value)}
               className="h-10 rounded-md border bg-background px-3 text-sm"
             >
-              <option value="GENERAL">General</option>
-              <option value="BEBEDERO">Bebedero</option>
-              <option value="COMEDERO">Comedero</option>
-              <option value="ENTRADA">Entrada</option>
-              <option value="SALIDA">Salida</option>
-              <option value="AGUA">Fuente de agua</option>
-              <option value="OTRO">Otro</option>
+              <option value="GENERAL">{t("marker.types.GENERAL")}</option>
+              <option value="BEBEDERO">{t("marker.types.BEBEDERO")}</option>
+              <option value="COMEDERO">{t("marker.types.COMEDERO")}</option>
+              <option value="ENTRADA">{t("marker.types.ENTRADA")}</option>
+              <option value="SALIDA">{t("marker.types.SALIDA")}</option>
+              <option value="AGUA">{t("marker.types.AGUA")}</option>
+              <option value="OTRO">{t("marker.types.OTRO")}</option>
             </select>
 
             {!nombreMarcador.trim() && (
               <p className="text-xs text-muted-foreground sm:col-span-2">
-                Escribe el nombre del marcador antes de hacer clic en el mapa.
+                {t("hints.markerNameRequired")}
               </p>
             )}
           </div>
@@ -427,18 +419,17 @@ const PotreroMapa = ({
       {modo === "POLIGONO" && (
         <div className="space-y-3 rounded-lg border p-4">
           <div>
-            <h4 className="text-sm font-semibold">
-              Agregar vértice manualmente
-            </h4>
+            <h4 className="text-sm font-semibold">{t("manual.title")}</h4>
             <p className="text-xs text-muted-foreground">
-              Ingresa las coordenadas geográficas del punto que deseas agregar
-              al perímetro.
+              {t("manual.description")}
             </p>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <div className="space-y-1">
-              <label className="text-xs font-medium">Latitud</label>
+              <label className="text-xs font-medium">
+                {t("manual.latitude")}
+              </label>
               <input
                 type="number"
                 step="any"
@@ -446,13 +437,15 @@ const PotreroMapa = ({
                 max="90"
                 value={latitudManual}
                 onChange={(event) => setLatitudManual(event.target.value)}
-                placeholder="Ej. 14.100000"
+                placeholder={t("manual.latitudePlaceholder")}
                 className="h-10 w-full rounded-md border bg-background px-3 text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-medium">Longitud</label>
+              <label className="text-xs font-medium">
+                {t("manual.longitude")}
+              </label>
               <input
                 type="number"
                 step="any"
@@ -460,7 +453,7 @@ const PotreroMapa = ({
                 max="180"
                 value={longitudManual}
                 onChange={(event) => setLongitudManual(event.target.value)}
-                placeholder="Ej. -87.216700"
+                placeholder={t("manual.longitudePlaceholder")}
                 className="h-10 w-full rounded-md border bg-background px-3 text-sm"
               />
             </div>
@@ -481,14 +474,11 @@ const PotreroMapa = ({
               }}
               className="h-10 rounded-md bg-teal-600 px-4 text-sm font-medium text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Agregar punto
+              {t("manual.addPoint")}
             </button>
           </div>
 
-          <p className="text-xs text-muted-foreground">
-            También puedes seleccionar directamente la ubicación haciendo clic
-            sobre el mapa.
-          </p>
+          <p className="text-xs text-muted-foreground">{t("manual.hint")}</p>
         </div>
       )}
 
@@ -508,7 +498,7 @@ const PotreroMapa = ({
           ref={mapaRef}
         >
           <LayersControl position="topright">
-            <LayersControl.BaseLayer checked name="Satélite">
+            <LayersControl.BaseLayer checked name={t("layers.satellite")}>
               <TileLayer
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                 attribution="Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics"
@@ -517,7 +507,7 @@ const PotreroMapa = ({
               />
             </LayersControl.BaseLayer>
 
-            <LayersControl.BaseLayer name="Calles">
+            <LayersControl.BaseLayer name={t("layers.streets")}>
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 attribution="&copy; OpenStreetMap contributors"
@@ -526,7 +516,7 @@ const PotreroMapa = ({
               />
             </LayersControl.BaseLayer>
 
-            <LayersControl.Overlay checked name="Etiquetas">
+            <LayersControl.Overlay checked name={t("layers.labels")}>
               <TileLayer
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
                 maxNativeZoom={18}
@@ -560,9 +550,16 @@ const PotreroMapa = ({
                 <Popup>
                   <div className="space-y-1">
                     <strong>{potrero.nombre}</strong>
-                    <p>Área: {potrero.area_hectareas} ha</p>
-                    <p>Estado: {potrero.estado}</p>
-                    <p>Pastura: {potrero.tipo_pastura || "No especificada"}</p>
+                    <p>
+                      {t("popup.area")}: {potrero.area_hectareas} ha
+                    </p>
+                    <p>
+                      {t("popup.status")}: {potrero.estado}
+                    </p>
+                    <p>
+                      {t("popup.pasture")}:{" "}
+                      {potrero.tipo_pastura || t("popup.pastureNotSpecified")}
+                    </p>
                   </div>
                 </Popup>
               </Polygon>
@@ -581,9 +578,9 @@ const PotreroMapa = ({
               }}
             >
               <Popup>
-                <strong>{centro?.nombre || "Finca"}</strong>
+                <strong>{centro?.nombre || t("popup.farm")}</strong>
                 <br />
-                Ubicación de referencia
+                {t("popup.referenceLocation")}
                 <br />
                 {centroFinca[0].toFixed(6)}, {centroFinca[1].toFixed(6)}
               </Popup>
@@ -624,10 +621,16 @@ const PotreroMapa = ({
             >
               <Popup>
                 <div className="space-y-1">
-                  <strong>Vértice {index + 1}</strong>
+                  <strong>
+                    {t("popup.vertex")} {index + 1}
+                  </strong>
 
-                  <p>Latitud: {punto[0].toFixed(7)}</p>
-                  <p>Longitud: {punto[1].toFixed(7)}</p>
+                  <p>
+                    {t("popup.latitude")}: {punto[0].toFixed(7)}
+                  </p>
+                  <p>
+                    {t("popup.longitude")}: {punto[1].toFixed(7)}
+                  </p>
                 </div>
               </Popup>
             </CircleMarker>
@@ -651,7 +654,7 @@ const PotreroMapa = ({
                   <br />
                   {potrero.nombre}
                   <br />
-                  {marcador.tipo || "GENERAL"}
+                  {marcador.tipo || t("marker.types.GENERAL")}
                 </Popup>
               </CircleMarker>
             )),
@@ -672,7 +675,7 @@ const PotreroMapa = ({
               <Popup>
                 <strong>{marcador.nombre}</strong>
                 <br />
-                {marcador.tipo || "GENERAL"}
+                {marcador.tipo || t("marker.types.GENERAL")}
                 <br />
                 {marcador.latitud.toFixed(6)}, {marcador.longitud.toFixed(6)}
               </Popup>
@@ -683,28 +686,26 @@ const PotreroMapa = ({
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border p-3">
-          <p className="text-sm text-muted-foreground">Vértices registrados</p>
+          <p className="text-sm text-muted-foreground">{t("stats.vertices")}</p>
           <p className="text-xl font-semibold">{puntos.length}</p>
           <p className="text-xs text-muted-foreground">
             {puntos.length >= 3
-              ? "Perímetro válido"
-              : "Agrega al menos 3 puntos"}
+              ? t("stats.validPerimeter")
+              : t("stats.minPoints")}
           </p>
         </div>
 
         <div className="rounded-lg border p-3">
-          <p className="text-sm text-muted-foreground">
-            Marcadores registrados
-          </p>
+          <p className="text-sm text-muted-foreground">{t("stats.markers")}</p>
           <p className="text-xl font-semibold">{marcadores.length}</p>
         </div>
 
         <div className="rounded-lg border p-3">
           <p className="text-sm text-muted-foreground">
-            Ubicación de referencia
+            {t("stats.referenceLocation")}
           </p>
           <p className="text-sm font-semibold">
-            {centro?.nombre || "Honduras"}
+            {centro?.nombre || t("stats.defaultLocation")}
           </p>
           <p className="text-xs text-muted-foreground">
             {(centroFinca ?? posicionInicial)[0].toFixed(5)},{" "}
@@ -715,7 +716,7 @@ const PotreroMapa = ({
 
       {marcadores.length > 0 && (
         <div className="space-y-2">
-          <h4 className="text-sm font-semibold">Marcadores del potrero</h4>
+          <h4 className="text-sm font-semibold">{t("markersList.title")}</h4>
 
           {marcadores.map((marcador, index) => (
             <div
@@ -735,7 +736,7 @@ const PotreroMapa = ({
                 onClick={() => eliminarMarcador(index)}
                 className="text-sm text-red-600 hover:underline"
               >
-                Eliminar
+                {t("markersList.delete")}
               </button>
             </div>
           ))}
