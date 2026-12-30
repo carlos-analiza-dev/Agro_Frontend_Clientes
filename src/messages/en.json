@@ -14752,6 +14752,7 @@
       "completed": "Completed",
       "cancelled": "Cancelled"
     },
+    "estadisticasButton": "Statistics",
     "statusFilter": {
       "title": "Weaning statuses",
       "description": "Select a status to filter the records."
@@ -14777,6 +14778,9 @@
       "addTitle": "Add Weaning",
       "editDescription": "Here you can edit the weaning date and data for your animals",
       "addDescription": "Here you can enter the weaning date and data for your animals"
+    },
+    "modalsEstadisticas": {
+      "estadisticaTitle": "Weaning Statistics"
     },
     "toasts": {
       "updateSuccess": "Weaning updated successfully.",
@@ -14899,5 +14903,70 @@
     "title": "Editing Weaning",
     "cardTitle": "Edit Weaning",
     "cardDescription": "Here you can edit the weaning date and its details."
+  },
+   "estadisticasDestete": {
+    "locale": "en-US",
+    "title": "Weaning analysis",
+    "description": "Indicators, behavior, and evolution of registered weanings.",
+    "kg": "{weight} kg",
+    "stats": {
+      "total": "Total weanings",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "averages": {
+      "weight": "Overall average weight",
+      "compliance": "Compliance percentage"
+    },
+    "filters": {
+      "title": "Analysis filters",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "farm": "Farm",
+      "farmPlaceholder": "Select farm",
+      "allFarms": "All farms",
+      "farmFallback": "Farm",
+      "clear": "Clear filters"
+    },
+    "charts": {
+      "noData": "No data available.",
+      "quantity": "Quantity",
+      "byStatus": {
+        "title": "Distribution by status",
+        "description": "Number of weanings according to their current status."
+      },
+      "byType": {
+        "title": "Distribution by weaning type",
+        "description": "Comparison of the registered weaning types."
+      },
+      "monthly": {
+        "title": "Monthly weaning evolution",
+        "description": "Monthly behavior of total, completed, and scheduled weanings.",
+        "noData": "No monthly information available.",
+        "total": "Total",
+        "completed": "Completed",
+        "scheduled": "Scheduled"
+      }
+    },
+    "weightBySpecies": {
+      "title": "Average weight by species",
+      "description": "Comparison of the weight recorded at weaning time by species.",
+      "chartTitle": "Average weight in kilograms",
+      "noData": "No weaning weights registered.",
+      "averageWeight": "Average weight",
+      "totalWeanings": "Total weanings",
+      "weaningsCount": "{count} weaning(s) registered"
+    },
+    "estados": {
+      "PROGRAMADO": "Scheduled",
+      "REALIZADO": "Completed",
+      "CANCELADO": "Cancelled"
+    },
+    "tipos": {
+      "NATURAL": "Natural",
+      "ARTIFICIAL": "Artificial",
+      "GRADUAL": "Gradual"
+    }
   }
 }

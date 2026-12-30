@@ -14754,6 +14754,7 @@
       "completed": "Realizados",
       "cancelled": "Cancelados"
     },
+    "estadisticasButton": "Estadisticas",
     "statusFilter": {
       "title": "Estados de destete",
       "description": "Selecciona un estado para filtrar los registros."
@@ -14779,6 +14780,9 @@
       "addTitle": "Agregar Destete",
       "editDescription": "Aquí podrás editar la fecha y datos de destete de tus animales",
       "addDescription": "Aquí podrás ingresar la fecha y datos de destete de tus animales"
+    },
+    "modalsEstadisticas": {
+      "estadisticaTitle": "Estadisticas de Destetes"
     },
     "toasts": {
       "updateSuccess": "El destete se ha actualizado correctamente.",
@@ -14901,6 +14905,71 @@
     "title": "Editando el Destete",
     "cardTitle": "Editar Destete",
     "cardDescription": "Aquí podrás editar la fecha del destete y datos del mismo."
+  },
+   "estadisticasDestete": {
+    "locale": "es-HN",
+    "title": "Análisis de destetes",
+    "description": "Indicadores, comportamiento y evolución de los destetes registrados.",
+    "kg": "{weight} kg",
+    "stats": {
+      "total": "Total de destetes",
+      "scheduled": "Programados",
+      "completed": "Realizados",
+      "cancelled": "Cancelados"
+    },
+    "averages": {
+      "weight": "Peso promedio general",
+      "compliance": "Porcentaje de cumplimiento"
+    },
+    "filters": {
+      "title": "Filtros de análisis",
+      "startDate": "Fecha inicial",
+      "endDate": "Fecha final",
+      "farm": "Finca",
+      "farmPlaceholder": "Seleccionar finca",
+      "allFarms": "Todas las fincas",
+      "farmFallback": "Finca",
+      "clear": "Limpiar filtros"
+    },
+    "charts": {
+      "noData": "No hay datos disponibles.",
+      "quantity": "Cantidad",
+      "byStatus": {
+        "title": "Distribución por estado",
+        "description": "Cantidad de destetes según su estado actual."
+      },
+      "byType": {
+        "title": "Distribución por tipo de destete",
+        "description": "Comparación de los tipos de destete registrados."
+      },
+      "monthly": {
+        "title": "Evolución mensual de destetes",
+        "description": "Comportamiento mensual de los destetes totales, realizados y programados.",
+        "noData": "No hay información mensual disponible.",
+        "total": "Total",
+        "completed": "Realizados",
+        "scheduled": "Programados"
+      }
+    },
+    "weightBySpecies": {
+      "title": "Peso promedio por especie",
+      "description": "Comparación del peso registrado al momento del destete por especie.",
+      "chartTitle": "Promedio de peso en kilogramos",
+      "noData": "No hay pesos de destete registrados.",
+      "averageWeight": "Peso promedio",
+      "totalWeanings": "Total de destetes",
+      "weaningsCount": "{count} destete(s) registrado(s)"
+    },
+    "estados": {
+      "PROGRAMADO": "Programado",
+      "REALIZADO": "Realizado",
+      "CANCELADO": "Cancelado"
+    },
+    "tipos": {
+      "NATURAL": "Natural",
+      "ARTIFICIAL": "Artificial",
+      "GRADUAL": "Gradual"
+    }
   }
 }
 

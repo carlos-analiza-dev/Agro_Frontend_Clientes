@@ -1,6 +1,13 @@
 "use client";
 import { useState } from "react";
-import { Baby, CheckCircle2, Clock3, Search, XCircle } from "lucide-react";
+import {
+  Baby,
+  ChartColumn,
+  CheckCircle2,
+  Clock3,
+  Search,
+  XCircle,
+} from "lucide-react";
 
 import ButtonAdd from "@/components/generics/ButtonAdd";
 import TitlePage from "@/components/generics/TitlePage";
@@ -24,6 +31,7 @@ import { Destete } from "@/api/destetes/interfaces/obtener-destetes.interface";
 import { isAxiosError } from "axios";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import EstadisticasDestete from "./ui/EstadisticasDestete";
 
 const DestetesPage = () => {
   const t = useTranslations("destetesPage");
@@ -34,6 +42,7 @@ const DestetesPage = () => {
   const [estado, setEstado] = useState<EstadoDestete | "todos">(
     EstadoDestete.PROGRAMADO,
   );
+  const [viewStatics, setViewStatics] = useState(false);
   const [openDesteteForm, setOpenDesteteForm] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const [selectedDestete, setSelectedDestete] = useState<Destete | undefined>(
@@ -123,6 +132,14 @@ const DestetesPage = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["destetes"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["analisis-destete"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["destete-peso-promedio"],
       });
 
       toast.success(t("toasts.updateSuccess"));
@@ -280,11 +297,20 @@ const DestetesPage = () => {
       </Card>
 
       <div className="space-y-4">
-        <div>
-          <h3 className="font-semibold">{t("statusFilter.title")}</h3>
-          <p className="text-xs text-muted-foreground">
-            {t("statusFilter.description")}
-          </p>
+        <div className="block md:flex md:justify-between items-center">
+          <div>
+            <h3 className="font-semibold">{t("statusFilter.title")}</h3>
+            <p className="text-xs text-muted-foreground">
+              {t("statusFilter.description")}
+            </p>
+          </div>
+          <ButtonAdd
+            id="destetes-estadisticas-btn"
+            title={t("estadisticasButton")}
+            Icon={ChartColumn}
+            action={() => setViewStatics(true)}
+            className="bg-sky-600 hover:bg-sky-700"
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -416,6 +442,16 @@ const DestetesPage = () => {
           isEdit={isEdit}
           destete={selectedDestete}
         />
+      </Modal>
+
+      <Modal
+        open={viewStatics}
+        onOpenChange={setViewStatics}
+        title={t("modalsEstadisticas.estadisticaTitle")}
+        height="auto"
+        size="4xl"
+      >
+        <EstadisticasDestete />
       </Modal>
     </div>
   );
